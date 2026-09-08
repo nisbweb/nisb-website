@@ -24,7 +24,7 @@ export const AWARDS_DATA: AwardItem[] = [
   {
     id: 'merwin',
     year: '2018–2026',
-    category: 'GLOBAL SCHOLARSHIP',
+    category: 'GLOBAL PREMIER SCHOLARSHIP',
     title: 'Richard E. Merwin Global Scholarship (REM)',
     issuer: 'IEEE Computer Society (Global HQ)',
     description:
@@ -312,7 +312,7 @@ export const AWARDS_DATA: AwardItem[] = [
 ];
 
 const YEAR_FILTERS = [
-  { id: 'ALL', label: 'All Distinctions' },
+  { id: 'ALL', label: 'All Honours' },
   { id: 'Scholarships', label: '⭐ Scholarships' },
   { id: '2025', label: '2025' },
   { id: '2024', label: '2024' },
@@ -321,27 +321,41 @@ const YEAR_FILTERS = [
   { id: 'Legacy', label: 'Legacy (2011–15)' },
 ];
 
+const metalGradients = {
+  gold: 'from-amber-400/20 via-yellow-500/5 to-transparent border-amber-400/35 hover:border-amber-300/70',
+  platinum: 'from-slate-200/15 via-white/5 to-transparent border-white/20 hover:border-white/50',
+  sapphire: 'from-sky-500/20 via-blue-500/5 to-transparent border-sky-400/35 hover:border-sky-300/70',
+  emerald: 'from-emerald-500/20 via-teal-500/5 to-transparent border-emerald-400/35 hover:border-emerald-300/70',
+  bronze: 'from-rose-500/15 via-orange-500/5 to-transparent border-rose-400/30 hover:border-rose-300/60',
+};
+
+const metalTagColors = {
+  gold: 'text-amber-300 bg-amber-400/15 border-amber-400/40',
+  platinum: 'text-slate-200 bg-white/10 border-white/25',
+  sapphire: 'text-sky-300 bg-sky-400/15 border-sky-400/40',
+  emerald: 'text-emerald-300 bg-emerald-400/15 border-emerald-400/40',
+  bronze: 'text-rose-300 bg-rose-400/15 border-rose-400/40',
+};
+
 // ─────────────────────────────────────────────────────────────
-// 3D TACTILE VAULT CARD WITH REAL-TIME MOUSE REFLECTION
+// FEATURED HERO BENTO CARD: RICHARD E. MERWIN GLOBAL SCHOLARSHIP
 // ─────────────────────────────────────────────────────────────
-function VaultAwardCard({ award, index }: { award: AwardItem; index: number }) {
+function FeaturedMerwinCard({ award }: { award: AwardItem }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const mouseXSpring = useSpring(x, { stiffness: 220, damping: 20 });
-  const mouseYSpring = useSpring(y, { stiffness: 220, damping: 20 });
+  const mouseXSpring = useSpring(x, { stiffness: 200, damping: 25 });
+  const mouseYSpring = useSpring(y, { stiffness: 200, damping: 25 });
 
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['10deg', '-10deg']);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-10deg', '10deg']);
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['5deg', '-5deg']);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-5deg', '5deg']);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = cardRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    x.set((mouseX / rect.width) - 0.5);
-    y.set((mouseY / rect.height) - 0.5);
+    x.set((e.clientX - rect.left) / rect.width - 0.5);
+    y.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
   const handleMouseLeave = () => {
@@ -349,21 +363,111 @@ function VaultAwardCard({ award, index }: { award: AwardItem; index: number }) {
     y.set(0);
   };
 
-  // Bespoke Metal Styling Tokens
-  const metalGradients = {
-    gold: 'from-amber-400/20 via-yellow-500/5 to-transparent border-amber-400/30 hover:border-amber-300/60',
-    platinum: 'from-slate-200/15 via-white/5 to-transparent border-white/20 hover:border-white/50',
-    sapphire: 'from-sky-500/20 via-blue-500/5 to-transparent border-sky-400/30 hover:border-sky-300/60',
-    emerald: 'from-emerald-500/20 via-teal-500/5 to-transparent border-emerald-400/30 hover:border-emerald-300/60',
-    bronze: 'from-rose-500/15 via-orange-500/5 to-transparent border-rose-400/25 hover:border-rose-300/50',
+  return (
+    <motion.div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+      className="col-span-1 md:col-span-2 lg:col-span-3 rounded-[32px] bg-gradient-to-br from-[#121624] via-[#0a0d17] to-[#04060c] border border-amber-400/40 p-7 sm:p-9 md:p-10 shadow-[0_25px_70px_rgba(0,0,0,0.9)] relative overflow-hidden group transition-all duration-300"
+    >
+      {/* Ambient background light pool */}
+      <div className="absolute -top-24 -right-24 w-80 h-80 bg-amber-400/10 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
+
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Left Column: Citation & Accolade Info */}
+        <div className="lg:col-span-5 space-y-4">
+          <div className="flex items-center gap-2.5">
+            <span className="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-[10px] font-mono text-amber-300 font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <span>👑</span>
+              <span>Global Premier Distinction</span>
+            </span>
+            <span className="text-xs font-mono text-white/50">{award.year}</span>
+          </div>
+
+          <div>
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black font-display uppercase tracking-tight text-white leading-tight">
+              {award.title}
+            </h3>
+            <p className="text-xs font-mono text-amber-300/80 mt-1 font-semibold">
+              {award.issuer}
+            </p>
+          </div>
+
+          <p className="text-xs sm:text-sm text-white/70 font-sans leading-relaxed">
+            {award.description}
+          </p>
+
+          <div className="pt-3 flex items-center gap-3">
+            <span className="text-[11px] font-mono font-bold text-amber-300 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-amber-400/20">
+              5 International Laureates
+            </span>
+            <span className="text-xs font-mono text-white/40">NISB Chapter Record</span>
+          </div>
+        </div>
+
+        {/* Right Column: 5 Laureates Displayed in Full Dignity */}
+        <div className="lg:col-span-7 space-y-3">
+          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/40 font-bold block">
+            NISB Laureates Roster
+          </span>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {award.honourees?.map((laureate, idx) => {
+              const [name, tenure] = laureate.split(' — ');
+              return (
+                <div
+                  key={idx}
+                  className="p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-amber-400/40 transition-all group/chip"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-amber-400 text-xs">★</span>
+                    <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-white/10 text-white/70">
+                      {idx === 4 ? 'Current Laureate' : `Laureate #${idx + 1}`}
+                    </span>
+                  </div>
+
+                  <h5 className="text-sm font-bold text-white mt-1.5 font-display group-hover/chip:text-amber-200 transition-colors">
+                    {name}
+                  </h5>
+
+                  <p className="text-[10px] font-mono text-white/50 mt-0.5">
+                    {tenure}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// REGULAR TACTILE VAULT CARD WITH REAL-TIME 3D PARALLAX
+// ─────────────────────────────────────────────────────────────
+function RegularAwardCard({ award, index }: { award: AwardItem; index: number }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const mouseXSpring = useSpring(x, { stiffness: 220, damping: 20 });
+  const mouseYSpring = useSpring(y, { stiffness: 220, damping: 20 });
+
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['7deg', '-7deg']);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-7deg', '7deg']);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = cardRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    x.set((e.clientX - rect.left) / rect.width - 0.5);
+    y.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
-  const metalTagColors = {
-    gold: 'text-amber-300 bg-amber-400/10 border-amber-400/30',
-    platinum: 'text-slate-200 bg-white/10 border-white/20',
-    sapphire: 'text-sky-300 bg-sky-400/10 border-sky-400/30',
-    emerald: 'text-emerald-300 bg-emerald-400/10 border-emerald-400/30',
-    bronze: 'text-rose-300 bg-rose-400/10 border-rose-400/30',
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
   };
 
   return (
@@ -376,24 +480,16 @@ function VaultAwardCard({ award, index }: { award: AwardItem; index: number }) {
         rotateY,
         transformStyle: 'preserve-3d',
       }}
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '150px' }}
-      transition={{ duration: 0.5, delay: index * 0.05 }}
-      className={`group relative rounded-[28px] bg-gradient-to-br from-[#0c0f18] to-[#06080e] border ${metalGradients[award.metal]} p-7 flex flex-col justify-between overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.85)] hover:shadow-[0_25px_60px_rgba(0,0,0,0.95)] transition-all duration-300`}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.35 }}
+      className={`group relative rounded-[26px] bg-gradient-to-br from-[#0c0f18] to-[#06080e] border ${metalGradients[award.metal]} p-6 md:p-7 flex flex-col justify-between overflow-hidden shadow-[0_15px_40px_rgba(0,0,0,0.7)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.9)] transition-all duration-300`}
     >
-      {/* Background Architectural Index Watermark */}
-      <span className="absolute -top-4 -right-2 text-[80px] font-display font-black text-white/[0.03] select-none pointer-events-none group-hover:text-white/[0.06] transition-colors leading-none">
+      {/* Architectural Index Watermark */}
+      <span className="absolute -top-3 -right-1 text-[70px] font-display font-black text-white/[0.03] select-none pointer-events-none group-hover:text-white/[0.06] transition-colors leading-none">
         {String(index + 1).padStart(2, '0')}
       </span>
-
-      {/* Dynamic Cursor Light Glint */}
-      <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-        style={{
-          background: 'radial-gradient(circle at center, rgba(255,255,255,0.08) 0%, transparent 70%)',
-        }}
-      />
 
       <div className="space-y-4 relative z-10">
         {/* Card Header: Year Pill & Category */}
@@ -402,39 +498,32 @@ function VaultAwardCard({ award, index }: { award: AwardItem; index: number }) {
             {award.year}
           </span>
 
-          <span className="text-[9px] font-mono tracking-[0.2em] text-white/40 uppercase font-semibold">
+          <span className="text-[9px] font-mono tracking-[0.2em] text-white/40 uppercase font-semibold truncate">
             {award.category}
           </span>
         </div>
 
-        {/* Sculptural Laurel Medal Icon */}
-        <div className="w-10 h-10 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-white/80 group-hover:scale-110 group-hover:text-white transition-all duration-300 shadow-sm">
-          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 2l2.4 4.86L20 7.64l-3.6 3.51.85 4.96L12 13.77l-4.25 2.34.85-4.96L5 7.64l5.6-.78L12 2z" />
-          </svg>
-        </div>
-
-        {/* Award Title & Issuer */}
+        {/* Title & Issuer */}
         <div>
-          <h4 className="text-lg sm:text-xl font-black font-display uppercase tracking-tight text-white group-hover:text-[var(--star-white)] transition-colors leading-snug">
+          <h4 className="text-lg sm:text-xl font-black font-display uppercase tracking-tight text-white group-hover:text-white transition-colors leading-snug">
             {award.title}
           </h4>
-          <p className="text-xs font-mono text-white/50 mt-1.5 flex items-center gap-1.5">
+          <p className="text-xs font-mono text-white/50 mt-1 flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
             <span>{award.issuer}</span>
           </p>
         </div>
 
         {/* Narrative Description */}
-        <p className="text-xs text-white/70 font-sans leading-relaxed pt-1">
+        <p className="text-xs text-white/70 font-sans leading-relaxed">
           {award.description}
         </p>
 
         {/* Honourees / Individual Citations */}
-        {award.honourees && award.honourees.length > 0 && award.id !== 'merwin' && (
+        {award.honourees && award.honourees.length > 0 && (
           <div className="pt-3 border-t border-white/10">
             <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-amber-300/80 font-bold block mb-1">
-              Laureate Distinction:
+              Recipient Citation:
             </span>
             <div className="text-[11px] font-mono text-white/90 bg-white/[0.04] border border-white/10 px-3 py-1.5 rounded-xl flex items-center gap-2">
               <span className="text-amber-400">★</span>
@@ -454,11 +543,10 @@ function VaultAwardCard({ award, index }: { award: AwardItem; index: number }) {
 }
 
 // ─────────────────────────────────────────────────────────────
-// MAIN ARTIST-DIRECTED AWARDS SECTION
+// MAIN UNIFIED AWARDS SECTION (ONE SINGLE COHESIVE SECTION)
 // ─────────────────────────────────────────────────────────────
 export default function AwardsSection() {
   const [selectedFilter, setSelectedFilter] = useState<string>('ALL');
-  const [activeLaureateIdx, setActiveLaureateIdx] = useState<number | null>(null);
 
   const filteredAwards = useMemo(() => {
     return AWARDS_DATA.filter((award) => {
@@ -495,226 +583,110 @@ export default function AwardsSection() {
     });
   }, [selectedFilter]);
 
-  const merwinAward = AWARDS_DATA.find((a) => a.id === 'merwin');
-
   return (
     <section
       id="awards"
-      className="premium-section py-20 md:py-32 bg-[#04060a] text-[#f4f4f7] relative overflow-hidden border-b border-white/[0.08]"
+      className="premium-section py-20 md:py-28 bg-[#05070c] text-[#f4f4f7] relative overflow-hidden border-b border-white/[0.08]"
     >
-      {/* Dynamic Ambient Optical Atmosphere */}
-      <div className="absolute top-1/4 right-0 w-[700px] h-[500px] bg-gradient-to-b from-amber-500/[0.06] to-transparent rounded-full blur-[180px] pointer-events-none" />
-      <div className="absolute bottom-1/4 left-0 w-[700px] h-[500px] bg-gradient-to-t from-sky-500/[0.05] to-transparent rounded-full blur-[180px] pointer-events-none" />
+      {/* Restrained Subtle Atmosphere */}
+      <div className="absolute top-0 right-1/4 w-[600px] h-[350px] bg-amber-500/[0.04] rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-[600px] h-[350px] bg-sky-500/[0.03] rounded-full blur-[160px] pointer-events-none" />
 
-      <div className="max-w-[88rem] mx-auto px-4 md:px-10 relative z-10 space-y-16">
-        {/* ── 1. CINEMATIC MONUMENTAL HEADER ── */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/[0.08]">
-          <div className="space-y-4 max-w-3xl">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-amber-300 font-bold">
-                The Vault of Accolades • Est. 1999
+      <div className="max-w-[88rem] mx-auto px-4 md:px-10 relative z-10 space-y-10">
+        {/* ── UNIFIED EDITORIAL HEADER ── */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/[0.08]">
+          <div className="max-w-3xl space-y-3">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-amber-400" />
+              <span className="text-[11px] font-mono font-bold tracking-[0.25em] uppercase text-amber-300">
+                Hall of Distinction • 1999–2026
               </span>
             </div>
-
-            <h2 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase font-display tracking-tight text-white leading-none">
-              Awards &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-white to-amber-400">Honours</span>
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase font-display tracking-tight text-white leading-none">
+              Awards &amp; Honours
             </h2>
-
-            <p className="text-sm sm:text-base text-white/60 font-sans leading-relaxed max-w-2xl">
-              From global IEEE Computer Society distinctions to regional large student branch championships, explore twenty-five years of unrelenting engineering distinction.
+            <p className="text-xs sm:text-sm text-white/60 font-sans leading-relaxed max-w-2xl">
+              Celebrating over a quarter-century of recognized engineering excellence, leadership distinctions, and international student branch achievements.
             </p>
           </div>
 
-          {/* Quick Stat Badges */}
-          <div className="flex items-center gap-4 flex-wrap self-start lg:self-end">
-            <div className="px-5 py-3 rounded-2xl bg-gradient-to-br from-white/[0.06] to-white/[0.01] border border-white/15 backdrop-blur-md">
-              <span className="block text-2xl font-black font-display text-amber-300">5</span>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-white/50 font-semibold">Global Merwin Scholars</span>
+          {/* Quick Stat Counter */}
+          <div className="flex items-center gap-3 self-start lg:self-end">
+            <div className="px-4 py-2.5 rounded-2xl bg-white/[0.03] border border-white/10 font-mono text-xs text-white/70">
+              <span className="text-amber-300 font-bold text-sm mr-1">5</span> Merwin Scholars
             </div>
-            <div className="px-5 py-3 rounded-2xl bg-gradient-to-br from-white/[0.06] to-white/[0.01] border border-white/15 backdrop-blur-md">
-              <span className="block text-2xl font-black font-display text-white">21+</span>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-white/50 font-semibold">Section &amp; Global Awards</span>
+            <div className="px-4 py-2.5 rounded-2xl bg-white/[0.03] border border-white/10 font-mono text-xs text-white/70">
+              <span className="text-white font-bold text-sm mr-1">21+</span> Accolades
             </div>
           </div>
         </div>
 
-        {/* ── 2. HERO MONUMENT: RICHARD E. MERWIN GLOBAL SCHOLARSHIP LAUREATES VAULT ── */}
-        {merwinAward && (
-          <div className="relative rounded-[36px] bg-gradient-to-br from-[#0e1322] via-[#090d16] to-[#04060b] border border-amber-400/30 p-8 sm:p-12 md:p-14 shadow-[0_30px_90px_rgba(0,0,0,0.95)] overflow-hidden group">
-            {/* Ambient Radial Foil Glint */}
-            <div className="absolute -top-32 -right-32 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-1000" />
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
-              {/* Left Column: Monument Citation */}
-              <div className="lg:col-span-5 space-y-6">
-                <div className="flex items-center gap-3">
-                  <span className="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-400/20 to-yellow-500/20 border border-amber-400/40 text-[10px] font-mono font-bold text-amber-300 uppercase tracking-widest flex items-center gap-1.5">
-                    <span>👑</span>
-                    <span>Global Premier Distinction</span>
-                  </span>
-                  <span className="text-xs font-mono text-white/40">2018–2026</span>
-                </div>
-
-                <div className="space-y-2">
-                  <h3 className="text-3xl sm:text-4xl md:text-5xl font-black font-display uppercase tracking-tight text-white leading-tight">
-                    Richard E. Merwin Scholarship
-                  </h3>
-                  <p className="text-xs sm:text-sm font-mono text-amber-300/90 font-semibold">
-                    IEEE Computer Society (Global Headquarters)
-                  </p>
-                </div>
-
-                <p className="text-xs sm:text-sm text-white/70 font-sans leading-relaxed">
-                  The most prestigious student accolade conferred worldwide by the IEEE Computer Society. Recognizes peerless academic standing, branch stewardship, and technical contribution.
-                </p>
-
-                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
-                  <div>
-                    <span className="text-[9px] font-mono uppercase tracking-widest text-white/40 block">
-                      Total NISB Recipients
-                    </span>
-                    <span className="text-xl font-bold font-display text-white">
-                      5 International Laureates
-                    </span>
-                  </div>
-                  <div className="text-2xl">🎖️</div>
-                </div>
-              </div>
-
-              {/* Right Column: Interactive Constellation of all 5 Merwin Laureates */}
-              <div className="lg:col-span-7 space-y-4">
-                <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-amber-300 font-bold">
-                    Laureates Hall of Honor
-                  </span>
-                  <span className="text-[10px] font-mono text-white/40">
-                    Hover card to spotlight
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {merwinAward.honourees?.map((laureate, idx) => {
-                    const [name, tenure] = laureate.split(' — ');
-                    const isHovered = activeLaureateIdx === idx;
-                    return (
-                      <div
-                        key={idx}
-                        onMouseEnter={() => setActiveLaureateIdx(idx)}
-                        onMouseLeave={() => setActiveLaureateIdx(null)}
-                        className={`p-4 rounded-2xl border transition-all duration-300 cursor-pointer ${
-                          isHovered
-                            ? 'bg-amber-400/15 border-amber-400 shadow-[0_0_25px_rgba(245,158,11,0.3)] scale-[1.02]'
-                            : 'bg-white/[0.03] border-white/10 hover:border-amber-400/40 hover:bg-white/[0.06]'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="text-amber-400 text-sm font-bold">★</span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-white/80 font-semibold">
-                            {idx === 4 ? 'Current Laureate' : `Laureate #${idx + 1}`}
-                          </span>
-                        </div>
-
-                        <h5 className="text-base font-bold text-white mt-2 font-display">
-                          {name}
-                        </h5>
-
-                        <p className="text-[11px] font-mono text-white/60 mt-0.5">
-                          {tenure}
-                        </p>
-                      </div>
-                    );
-                  })}
-
-                  {/* Bangalore Section Student Scholarship Feature Card */}
-                  <div className="p-4 rounded-2xl bg-gradient-to-r from-sky-500/10 to-blue-500/5 border border-sky-400/30 hover:border-sky-400 transition-all sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span className="text-sky-400">◆</span>
-                        <span className="text-sm font-bold text-white font-display">
-                          Madhusudan Joshi
-                        </span>
-                        <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-sky-400/20 text-sky-300 font-bold">
-                          Chairperson (2021–22)
-                        </span>
-                      </div>
-                      <p className="text-xs font-mono text-sky-200/70">
-                        IEEE Bangalore Section Student Scholarship Recipient
-                      </p>
-                    </div>
-
-                    <div className="text-right">
-                      <span className="text-[10px] font-mono text-white/50 uppercase tracking-widest block">Session</span>
-                      <span className="text-xs font-mono font-bold text-white">2021–22</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* ── 3. INTERACTIVE CATEGORY RUNWAY & SEARCH FILTERS ── */}
-        <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-2 flex-wrap">
-              {YEAR_FILTERS.map((f) => {
-                const isActive = selectedFilter === f.id;
-                return (
-                  <button
-                    key={f.id}
-                    onClick={() => setSelectedFilter(f.id)}
-                    className={`px-4 py-2 rounded-full text-xs font-mono tracking-wider transition-all duration-300 border ${
-                      isActive
-                        ? 'bg-[var(--star-white)] text-[var(--void)] font-black border-white shadow-[0_0_20px_rgba(255,255,255,0.4)] scale-105'
-                        : 'bg-white/[0.03] text-white/70 border-white/10 hover:bg-white/10 hover:text-white'
-                    }`}
-                  >
-                    {f.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <span className="text-xs font-mono text-white/40 font-medium">
-              Showing {filteredAwards.length} of {AWARDS_DATA.length} distinctions
+        {/* ── UNIFIED FILTER CONTROLS ── */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/40 mr-1 font-bold">
+              Filter:
             </span>
+            {YEAR_FILTERS.map((f) => {
+              const isActive = selectedFilter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  onClick={() => setSelectedFilter(f.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all duration-200 border ${
+                    isActive
+                      ? 'bg-white text-black font-extrabold border-white shadow-md scale-105'
+                      : 'bg-white/[0.03] text-white/70 border-white/10 hover:bg-white/10 hover:text-white'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
           </div>
 
-          {/* ── 4. RESPONSIVE 3D TACTILE EXHIBITION MASONRY / GRID ── */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            <AnimatePresence mode="popLayout">
-              {filteredAwards.map((award, idx) => (
-                <VaultAwardCard key={award.id} award={award} index={idx} />
-              ))}
-            </AnimatePresence>
-          </div>
+          <span className="text-[11px] font-mono text-white/40">
+            Showing {filteredAwards.length} of {AWARDS_DATA.length} distinctions
+          </span>
         </div>
 
-        {/* ── 5. ARCHITECTURAL LEDGER MARQUEE ── */}
-        <div className="relative overflow-hidden py-5 border-y border-white/10 bg-gradient-to-r from-transparent via-white/[0.02] to-transparent rounded-2xl">
-          <div className="flex items-center gap-8 whitespace-nowrap animate-[marquee_30s_linear_infinite]">
+        {/* ── ONE SINGLE COHESIVE GRID (NO DUPLICATION, NO SEPARATE TOP SECTION) ── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AnimatePresence mode="popLayout">
+            {filteredAwards.map((award, idx) => {
+              // Merwin Scholarship is rendered as the premier Featured Bento Card inside the unified grid
+              if (award.id === 'merwin') {
+                return <FeaturedMerwinCard key={award.id} award={award} />;
+              }
+
+              // All other awards rendered as standard 3D tactile vault cards
+              return <RegularAwardCard key={award.id} award={award} index={idx} />;
+            })}
+          </AnimatePresence>
+        </div>
+
+        {/* ── BASE MARQUEE TICKER ── */}
+        <div className="relative overflow-hidden py-4 border-y border-white/[0.08] bg-white/[0.01] rounded-2xl">
+          <div className="flex items-center gap-8 whitespace-nowrap animate-[marquee_28s_linear_infinite]">
             {[
               'RICHARD E. MERWIN GLOBAL SCHOLARSHIP RECIPIENTS',
-              '✦',
+              '•',
               'OUTSTANDING LARGE STUDENT BRANCH BANGALORE SECTION',
-              '✦',
+              '•',
               'BEST STUDENT BRANCH CHAPTER CASS 2024',
-              '✦',
+              '•',
               'BEST STUDENT BRANCH CHAPTER GRSS 2024',
-              '✦',
+              '•',
               'OUTSTANDING STUDENT BRANCH CHAPTER CS 2025',
-              '✦',
+              '•',
               'TOP 25 STUDENT BRANCH BANGALORE SECTION',
-              '✦',
-              'IEEE MYSURU SUBSECTION EXCELLENCE',
-              '✦',
+              '•',
               '25+ YEARS OF CONTINUOUS RECOGNIZED ENGINEERING DISTINCTION',
-              '✦',
+              '•',
             ].map((text, idx) => (
               <span
                 key={idx}
-                className="text-xs font-mono font-bold tracking-[0.25em] text-white/40 uppercase hover:text-white transition-colors"
+                className="text-[11px] font-mono font-medium tracking-[0.2em] text-white/40 uppercase"
               >
                 {text}
               </span>
