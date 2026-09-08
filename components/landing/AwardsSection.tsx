@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
-interface AwardItem {
+export interface AwardItem {
   id: string;
   year: string;
   category: string;
@@ -15,7 +16,7 @@ interface AwardItem {
   honourees?: string[];
 }
 
-const AWARDS: AwardItem[] = [
+export const AWARDS_DATA: AwardItem[] = [
   // ─────────────────────────────────────────────
   // GLOBAL & MAJOR DISTINCTIONS
   // ─────────────────────────────────────────────
@@ -24,9 +25,9 @@ const AWARDS: AwardItem[] = [
     year: '2018–2026',
     category: 'GLOBAL DISTINCTION',
     title: 'Richard E. Merwin Scholarship (REM)',
-    issuer: 'IEEE Computer Society',
+    issuer: 'IEEE Computer Society (Global)',
     description:
-      'Prestigious global scholarship earned by 5 outstanding NISB student leaders recognizing exceptional technical promise and IEEE involvement.',
+      'The highest worldwide student distinction awarded by the IEEE Computer Society. Recognizes exceptional student branch leaders for academic standing, sustained branch vitality, and pioneering technical stewardship.',
     honourees: [
       'Sriharsha M — CS Chairperson (2018–19)',
       'Varun Bheemiah — CS Chairperson (2019–20)',
@@ -36,7 +37,7 @@ const AWARDS: AwardItem[] = [
     ],
     highlight: true,
     type: 'global',
-    accent: '#f59e0b',
+    accent: '#d4af37',
   },
   {
     id: 'bangalore-scholarship',
@@ -45,11 +46,11 @@ const AWARDS: AwardItem[] = [
     title: 'IEEE Bangalore Section Student Scholarship',
     issuer: 'IEEE Bangalore Section',
     description:
-      'Awarded to Madhusudan Joshi (Chairperson 2021–22) in recognition of academic distinction, student branch leadership, and high-impact volunteer commitment.',
+      'Awarded to Madhusudan Joshi in recognition of outstanding academic distinction, student branch leadership, and high-impact volunteer commitment across regional initiatives.',
     honourees: ['Madhusudan Joshi — Chairperson (2021–22)'],
     highlight: true,
     type: 'individual',
-    accent: '#10b981',
+    accent: '#38bdf8',
   },
   {
     id: 'top25',
@@ -58,7 +59,7 @@ const AWARDS: AwardItem[] = [
     title: 'Top 25 Student Branch Recognition',
     issuer: 'IEEE Bangalore Section',
     description:
-      'NISB was awarded the Certificate of Achievement recognizing its ranking among the Top 25 Student Branches across the section.',
+      'NISB was awarded the official Certificate of Achievement recognizing its ranking among the Top 25 Student Branches across the entire Bangalore Section.',
     highlight: true,
     type: 'global',
     accent: '#38bdf8',
@@ -73,59 +74,23 @@ const AWARDS: AwardItem[] = [
       'Secured a Top 3 regional position with a record active membership strength of 316 dedicated student engineers.',
     highlight: true,
     type: 'global',
-    accent: '#a855f7',
+    accent: '#c084fc',
   },
 
   // ─────────────────────────────────────────────
   // STUDENT BRANCH EXCELLENCE
   // ─────────────────────────────────────────────
   {
-    id: 'best-sb-2011',
-    year: '2011',
+    id: 'mysuru-sb-2025',
+    year: '2025',
     category: 'BRANCH EXCELLENCE',
-    title: 'Best Student Branch Award',
-    issuer: 'IEEE',
+    title: 'Outstanding Large Student Branch Award',
+    issuer: 'IEEE Mysuru Subsection AGM',
     description:
-      'Recognized NISB for stellar operational vitality, high-impact student engagement, and pioneering technical initiatives.',
+      'NISB was honoured for its continuous regional mentorship, hackathons, cross-college technical symposia, and high volunteer engagement.',
     highlight: true,
     type: 'branch',
-    accent: '#10b981',
-  },
-  {
-    id: 'out-sb-2013',
-    year: '2013',
-    category: 'BRANCH EXCELLENCE',
-    title: 'Outstanding Student Branch Award',
-    issuer: 'IEEE',
-    description:
-      'Honoured NISB for sustained technical excellence, student leadership development, and exemplary symposium organization.',
-    highlight: true,
-    type: 'branch',
-    accent: '#06b6d4',
-  },
-  {
-    id: 'large-sb-2015',
-    year: '2015',
-    category: 'BRANCH EXCELLENCE',
-    title: 'Best Large Student Branch Award',
-    issuer: 'IEEE',
-    description:
-      'Distinguished as the premier large student branch across the region for expansive research projects and community fests.',
-    highlight: true,
-    type: 'branch',
-    accent: '#ec4899',
-  },
-  {
-    id: 'large-sb-2018-19',
-    year: '2018–19',
-    category: 'BRANCH EXCELLENCE',
-    title: 'Best Large Outstanding Student Branch',
-    issuer: 'IEEE',
-    description:
-      'Recognized for exceptional contribution, record participant turnout, and sustained operational excellence.',
-    highlight: true,
-    type: 'branch',
-    accent: '#f43f5e',
+    accent: '#eab308',
   },
   {
     id: 'large-sb-2023-24',
@@ -134,22 +99,58 @@ const AWARDS: AwardItem[] = [
     title: 'Outstanding Large Student Branch Award',
     issuer: 'IEEE Bangalore Section',
     description:
-      'NISB was felicitated with the Outstanding Large Student Branch trophy at the annual section awards banquet in 2024.',
+      'NISB was felicitated with the Outstanding Large Student Branch trophy at the annual section awards banquet in recognition of record-setting activity.',
     highlight: true,
     type: 'branch',
-    accent: '#3b82f6',
+    accent: '#60a5fa',
   },
   {
-    id: 'mysuru-sb-2025',
-    year: '2025',
+    id: 'large-sb-2018-19',
+    year: '2018–19',
     category: 'BRANCH EXCELLENCE',
-    title: 'Outstanding Large Student Branch Award',
-    issuer: 'IEEE Mysuru Subsection AGM',
+    title: 'Best Large Outstanding Student Branch',
+    issuer: 'IEEE Bangalore Section',
     description:
-      'NISB was honoured for its continuous regional mentorship, hackathons, and high volunteer engagement at the 2025 AGM.',
+      'Recognized for exceptional branch vitality, technical symposium excellence, and impactful volunteer development.',
     highlight: true,
     type: 'branch',
-    accent: '#eab308',
+    accent: '#f87171',
+  },
+  {
+    id: 'large-sb-2015',
+    year: '2015',
+    category: 'BRANCH EXCELLENCE',
+    title: 'Best Large Student Branch Award',
+    issuer: 'IEEE Bangalore Section',
+    description:
+      'Distinguished as the premier large student branch across the region for expansive research projects, social drives, and inter-collegiate fests.',
+    highlight: true,
+    type: 'branch',
+    accent: '#ec4899',
+  },
+  {
+    id: 'out-sb-2013',
+    year: '2013',
+    category: 'BRANCH EXCELLENCE',
+    title: 'Outstanding Student Branch Award',
+    issuer: 'IEEE',
+    description:
+      'Honoured NISB for sustained technical excellence, student leadership development, and exemplary regional symposium organization.',
+    highlight: true,
+    type: 'branch',
+    accent: '#2dd4bf',
+  },
+  {
+    id: 'best-sb-2011',
+    year: '2011',
+    category: 'BRANCH EXCELLENCE',
+    title: 'Best Student Branch Award',
+    issuer: 'IEEE',
+    description:
+      'Recognized NISB for stellar operational vitality, high-impact student engagement, and pioneering technical workshops across Karnataka.',
+    highlight: true,
+    type: 'branch',
+    accent: '#34d399',
   },
 
   // ─────────────────────────────────────────────
@@ -162,45 +163,10 @@ const AWARDS: AwardItem[] = [
     title: 'Outstanding Digital Presence Award',
     issuer: 'IEEE Bangalore Section',
     description:
-      'Awarded for our state-of-the-art web portals, technical blogs, Tech & Tales podcasts, and digital ecosystem.',
+      'Awarded for our state-of-the-art web portals, technical publications, Substack blogs, and Tech & Tales podcasts.',
     highlight: true,
     type: 'chapter',
     accent: '#38bdf8',
-  },
-  {
-    id: 'cass-best-2024',
-    year: '2024',
-    category: 'CHAPTER EXCELLENCE',
-    title: 'Best Student Branch Chapter — CASS',
-    issuer: 'IEEE CASS Bangalore Chapter',
-    description:
-      'NISB CASS was recognized as the Best Student Branch Chapter for premier circuit design bootcamps and workshops.',
-    highlight: true,
-    type: 'chapter',
-    accent: '#f59e0b',
-  },
-  {
-    id: 'grss-best-2024',
-    year: '2024',
-    category: 'CHAPTER EXCELLENCE',
-    title: 'Best Student Branch Chapter — GRSS',
-    issuer: 'IEEE GRSS Bangalore Chapter',
-    description:
-      'NISB GRSS was awarded the Best Chapter distinction for pioneering remote sensing datathons and ISRO technical visits.',
-    highlight: true,
-    type: 'chapter',
-    accent: '#a855f7',
-  },
-  {
-    id: 'grss-large-2024',
-    year: '2024',
-    category: 'CHAPTER EXCELLENCE',
-    title: 'Largest Student Branch Chapter — GRSS',
-    issuer: 'IEEE GRSS Bangalore Chapter',
-    description:
-      'Recognized for cultivating the largest active student chapter focused on earth observation and geoscience analytics.',
-    type: 'chapter',
-    accent: '#10b981',
   },
   {
     id: 'cs-out-2025',
@@ -209,10 +175,45 @@ const AWARDS: AwardItem[] = [
     title: 'Outstanding Student Branch Chapter — CS',
     issuer: 'IEEE CS Bangalore Chapter',
     description:
-      'Recognized for exceptional MLOps bootcamps, open-source sprints, and competitive algorithmic leagues.',
+      'Recognized for exceptional MLOps bootcamps, open-source development leagues, and competitive algorithmic hackathons.',
     highlight: true,
     type: 'chapter',
     accent: '#06b6d4',
+  },
+  {
+    id: 'cass-best-2024',
+    year: '2024',
+    category: 'CHAPTER EXCELLENCE',
+    title: 'Best Student Branch Chapter — CASS',
+    issuer: 'IEEE CASS Bangalore Chapter',
+    description:
+      'NISB CASS was recognized as the Best Student Branch Chapter for premier circuit design bootcamps and hands-on VLSI workshops.',
+    highlight: true,
+    type: 'chapter',
+    accent: '#fbbf24',
+  },
+  {
+    id: 'grss-best-2024',
+    year: '2024',
+    category: 'CHAPTER EXCELLENCE',
+    title: 'Best Student Branch Chapter — GRSS',
+    issuer: 'IEEE GRSS Bangalore Chapter',
+    description:
+      'NISB GRSS was awarded the Best Chapter distinction for pioneering satellite remote sensing datathons and ISRO technical visits.',
+    highlight: true,
+    type: 'chapter',
+    accent: '#c084fc',
+  },
+  {
+    id: 'grss-large-2024',
+    year: '2024',
+    category: 'CHAPTER EXCELLENCE',
+    title: 'Largest Student Branch Chapter — GRSS',
+    issuer: 'IEEE GRSS Bangalore Chapter',
+    description:
+      'Recognized for cultivating the largest active student chapter focused on earth observation, satellite analytics, and climate sensing.',
+    type: 'chapter',
+    accent: '#4ade80',
   },
 
   // ─────────────────────────────────────────────
@@ -225,10 +226,10 @@ const AWARDS: AwardItem[] = [
     title: 'Best Faculty Advisor Award',
     issuer: 'IEEE CAS Bangalore Chapter',
     description:
-      'Dr. Shashidhara H R was honoured for extraordinary mentorship, academic guidance, and student research empowerment.',
+      'Dr. Shashidhara H R was honoured for extraordinary academic stewardship, research guidance, and sustained student branch empowerment.',
     highlight: true,
     type: 'individual',
-    accent: '#eab308',
+    accent: '#facc15',
   },
   {
     id: 'lead-mahima-2025',
@@ -237,10 +238,10 @@ const AWARDS: AwardItem[] = [
     title: 'Outstanding Student Volunteer Award',
     issuer: 'IEEE Bangalore Section',
     description:
-      'Mahima Shripad Hegde was recognized for exemplary student leadership and service to the IEEE engineering community.',
+      'Mahima Shripad Hegde was recognized for exemplary student leadership and dedicated service to the IEEE engineering community.',
     highlight: true,
     type: 'individual',
-    accent: '#ec4899',
+    accent: '#f472b6',
   },
   {
     id: 'lead-deepashree-2024',
@@ -251,7 +252,7 @@ const AWARDS: AwardItem[] = [
     description:
       'Deepashree was felicitated for outstanding dedication, technical leadership, and hardware project coordination.',
     type: 'individual',
-    accent: '#f59e0b',
+    accent: '#fbbf24',
   },
   {
     id: 'lead-namratha-2024',
@@ -260,9 +261,9 @@ const AWARDS: AwardItem[] = [
     title: 'Outstanding Student Volunteer Award',
     issuer: 'IEEE WIE Bangalore Section',
     description:
-      'Namratha Gopinath was honoured for impactful leadership as WIE Chairperson and driving community outreach drives.',
+      'Namratha Gopinath was honoured for impactful leadership as WIE Chairperson and driving technical literacy in rural schools.',
     type: 'individual',
-    accent: '#f43f5e',
+    accent: '#fb7185',
   },
   {
     id: 'lead-susha-2025',
@@ -271,7 +272,7 @@ const AWARDS: AwardItem[] = [
     title: 'Outstanding Student Volunteer Award',
     issuer: 'IEEE Mysuru Subsection',
     description:
-      'Susha Hegde was recognized for valuable contributions and high-energy volunteer coordination across subsection events.',
+      'Susha Hegde was recognized for valuable contributions and high-energy volunteer coordination across regional events.',
     type: 'individual',
     accent: '#38bdf8',
   },
@@ -284,23 +285,39 @@ const AWARDS: AwardItem[] = [
     description:
       'Shraddha Satish Amalkar was honoured for leadership and driving electronic design automation initiatives.',
     type: 'individual',
-    accent: '#3b82f6',
+    accent: '#60a5fa',
   },
 ];
 
+const YEAR_FILTERS = [
+  { id: 'ALL', label: 'All Honours' },
+  { id: 'Scholarships', label: '⭐ Scholarships' },
+  { id: '2025', label: '2025' },
+  { id: '2024', label: '2024' },
+  { id: '2023–24', label: '2023–24' },
+  { id: '2018–22', label: '2018–22' },
+  { id: 'Legacy', label: 'Legacy (2011–15)' },
+];
+
 export default function AwardsSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [selectedYearFilter, setSelectedYearFilter] = useState<string>('ALL');
+  const [selectedFilter, setSelectedFilter] = useState<string>('ALL');
 
-  const YEAR_FILTERS = ['ALL', '2025', '2024', '2023–24', '2018–22', 'Legacy', 'Scholarships'];
-
-  const displayedAwards = React.useMemo(() => {
-    return AWARDS.filter((award) => {
-      if (selectedYearFilter === 'ALL') return true;
-      if (selectedYearFilter === '2025') return award.year.includes('2025');
-      if (selectedYearFilter === '2024') return award.year.includes('2024');
-      if (selectedYearFilter === '2023–24') return award.year.includes('2023') || award.year.includes('2024');
-      if (selectedYearFilter === '2018–22')
+  const filteredAwards = useMemo(() => {
+    return AWARDS_DATA.filter((award) => {
+      if (selectedFilter === 'ALL') return true;
+      if (selectedFilter === 'Scholarships') {
+        return (
+          award.category.includes('SCHOLARSHIP') ||
+          award.id === 'merwin' ||
+          award.id === 'bangalore-scholarship'
+        );
+      }
+      if (selectedFilter === '2025') return award.year.includes('2025');
+      if (selectedFilter === '2024') return award.year.includes('2024');
+      if (selectedFilter === '2023–24') {
+        return award.year.includes('2023') || award.year.includes('2024');
+      }
+      if (selectedFilter === '2018–22') {
         return (
           award.year.includes('2018') ||
           award.year.includes('2019') ||
@@ -308,534 +325,243 @@ export default function AwardsSection() {
           award.year.includes('2021') ||
           award.year.includes('2022')
         );
-      if (selectedYearFilter === 'Legacy')
+      }
+      if (selectedFilter === 'Legacy') {
         return (
           award.year.includes('2011') ||
           award.year.includes('2013') ||
           award.year.includes('2015')
         );
-      if (selectedYearFilter === 'Scholarships')
-        return (
-          award.category.includes('SCHOLARSHIP') ||
-          award.id === 'merwin' ||
-          award.id === 'bangalore-scholarship'
-        );
+      }
       return true;
     });
-  }, [selectedYearFilter]);
+  }, [selectedFilter]);
 
-  const containerRef = useRef<HTMLDivElement>(null);
-  const cardNodesRef = useRef<(HTMLDivElement | null)[]>([]);
-
-  // Physics and continuous scroll offset state
-  const currentOffsetRef = useRef(0);
-  const targetOffsetRef = useRef(0);
-  const velocityRef = useRef(0);
-  const isDraggingRef = useRef(false);
-  const startXRef = useRef(0);
-  const lastXRef = useRef(0);
-  const lastTimeRef = useRef(0);
-
-  const totalCards = displayedAwards.length;
-  const totalCardsRef = useRef(totalCards);
-
-  useEffect(() => {
-    totalCardsRef.current = displayedAwards.length;
-    currentOffsetRef.current = 0;
-    targetOffsetRef.current = 0;
-    setActiveIndex(0);
-  }, [displayedAwards]);
-
-  // Helper: Shortest modular distance in circular array
-  const getShortestDiff = useCallback((target: number, current: number, total: number) => {
-    if (total <= 0) return 0;
-    let diff = (target - current) % total;
-    if (diff > total / 2) diff -= total;
-    if (diff < -total / 2) diff += total;
-    return diff;
-  }, []);
-
-  const activeIdxRef = useRef(0);
-  const isLoopRunningRef = useRef(false);
-  const isInViewRef = useRef(true);
-  const animIdRef = useRef<number | null>(null);
-
-  // Update card 3D transforms directly on DOM for 120fps smooth performance
-  const renderCards = useCallback(() => {
-    const total = totalCardsRef.current;
-    if (total === 0) return;
-
-    const offset = currentOffsetRef.current;
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const cardSpacing = isMobile ? 260 : 340;
-
-    let closestDist = Infinity;
-    let newActiveIdx = 0;
-
-    cardNodesRef.current.forEach((card, i) => {
-      if (!card || i >= total) return;
-
-      // Calculate relative circular distance to current offset
-      let rel = (i - offset) % total;
-      if (rel > total / 2) rel -= total;
-      if (rel < -total / 2) rel += total;
-
-      const absRel = Math.abs(rel);
-      if (absRel < closestDist) {
-        closestDist = absRel;
-        newActiveIdx = i;
-      }
-
-      // Dynamic 3D Coverflow curve positioning
-      const x = rel * cardSpacing;
-      // Parabolic depth curve
-      const z = -Math.min(absRel * 150, 650) + (absRel < 0.4 ? 35 : 0);
-      // Apple Coverflow dynamic 3D tilt facing center
-      const rotateY = Math.sign(-rel) * Math.min(absRel * 24, 38);
-      const scale = Math.max(0.70, 1 - absRel * 0.11 + (absRel < 0.3 ? 0.05 : 0));
-      const opacity = Math.max(0, 1 - absRel * 0.35);
-      const blur = isMobile ? 0 : Math.max(0, (absRel - 0.45) * 4);
-      const zIndex = Math.round((12 - Math.min(absRel, 12)) * 100);
-
-      // Apply transform & styling
-      card.style.transform = `translate3d(${x.toFixed(1)}px, 0px, ${z.toFixed(1)}px) rotateY(${rotateY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
-      card.style.opacity = opacity.toFixed(2);
-      if (!isMobile) {
-        card.style.filter = blur > 0.4 ? `blur(${blur.toFixed(1)}px)` : 'none';
-      }
-      card.style.zIndex = `${zIndex}`;
-      card.style.visibility = opacity > 0.02 ? 'visible' : 'hidden';
-
-      if (absRel < 0.45) {
-        card.classList.add('active-card-center');
-      } else {
-        card.classList.remove('active-card-center');
-      }
-    });
-
-    if (newActiveIdx !== activeIdxRef.current) {
-      activeIdxRef.current = newActiveIdx;
-      setActiveIndex(newActiveIdx);
-    }
-  }, []);
-
-  const startLoop = useCallback(() => {
-    if (isLoopRunningRef.current || !isInViewRef.current) return;
-    isLoopRunningRef.current = true;
-
-    const tick = () => {
-      if (!isInViewRef.current) {
-        isLoopRunningRef.current = false;
-        return;
-      }
-
-      // Apply momentum friction when user releases drag
-      if (!isDraggingRef.current) {
-        if (Math.abs(velocityRef.current) > 0.0005) {
-          targetOffsetRef.current += velocityRef.current;
-          velocityRef.current *= 0.90; // smooth friction
-        } else {
-          // Snap strictly to nearest integer card when velocity subsides
-          const currentTgt = targetOffsetRef.current;
-          const nearest = Math.round(currentTgt);
-          targetOffsetRef.current += (nearest - currentTgt) * 0.12;
-        }
-      }
-
-      // Smooth lerp of current offset towards target offset
-      const diff = targetOffsetRef.current - currentOffsetRef.current;
-      currentOffsetRef.current += diff * 0.14;
-
-      renderCards();
-
-      // If animation has settled and user is not dragging, stop the RAF loop!
-      const isSettled =
-        !isDraggingRef.current &&
-        Math.abs(velocityRef.current) < 0.0005 &&
-        Math.abs(diff) < 0.001;
-
-      if (!isSettled) {
-        animIdRef.current = requestAnimationFrame(tick);
-      } else {
-        isLoopRunningRef.current = false;
-      }
-    };
-
-    animIdRef.current = requestAnimationFrame(tick);
-  }, [renderCards]);
-
-  // Main Animation / Friction Deceleration Loop with Idle & Viewport detection
-  useEffect(() => {
-    renderCards();
-    startLoop();
-
-    const el = containerRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isInViewRef.current = entry.isIntersecting;
-        if (entry.isIntersecting) {
-          startLoop();
-        } else if (animIdRef.current) {
-          cancelAnimationFrame(animIdRef.current);
-          isLoopRunningRef.current = false;
-        }
-      },
-      { rootMargin: '200px' }
-    );
-
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      if (animIdRef.current) cancelAnimationFrame(animIdRef.current);
-    };
-  }, [renderCards, startLoop]);
-
-  // Navigate to specific card index smoothly
-  const navigateToIndex = useCallback((index: number) => {
-    const total = totalCardsRef.current;
-    if (total === 0) return;
-    const diff = getShortestDiff(index, targetOffsetRef.current, total);
-    targetOffsetRef.current += diff;
-    velocityRef.current = 0;
-    startLoop();
-  }, [getShortestDiff, startLoop]);
-
-  // Pointer / Drag Event Handlers
-  const handlePointerDown = (e: React.PointerEvent) => {
-    isDraggingRef.current = true;
-    startXRef.current = e.clientX;
-    lastXRef.current = e.clientX;
-    lastTimeRef.current = performance.now();
-    velocityRef.current = 0;
-    try {
-      (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
-    } catch { }
-    startLoop();
-  };
-
-  const handlePointerMove = (e: React.PointerEvent) => {
-    if (!isDraggingRef.current) return;
-    const now = performance.now();
-    const deltaX = e.clientX - lastXRef.current;
-    const deltaTime = Math.max(now - lastTimeRef.current, 1);
-
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const cardSpacing = isMobile ? 260 : 340;
-    const offsetDelta = -deltaX / cardSpacing;
-
-    targetOffsetRef.current += offsetDelta;
-    currentOffsetRef.current += offsetDelta;
-    velocityRef.current = (offsetDelta / deltaTime) * 16; // velocity momentum
-
-    lastXRef.current = e.clientX;
-    lastTimeRef.current = now;
-    startLoop();
-  };
-
-  const handlePointerUp = (e: React.PointerEvent) => {
-    if (!isDraggingRef.current) return;
-    isDraggingRef.current = false;
-    try {
-      (e.currentTarget as HTMLElement).releasePointerCapture?.(e.pointerId);
-    } catch { }
-
-    // If drag was very small, snap directly to nearest card
-    if (Math.abs(velocityRef.current) < 0.05) {
-      targetOffsetRef.current = Math.round(targetOffsetRef.current);
-    }
-    startLoop();
-  };
-
-  // Wheel interaction: gentle horizontal scroll with trackpad/mouse
-  const handleWheel = (e: React.WheelEvent) => {
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-      e.preventDefault();
-      targetOffsetRef.current += e.deltaX * 0.0025;
-      startLoop();
-    }
-  };
+  const merwinAward = AWARDS_DATA.find((a) => a.id === 'merwin');
 
   return (
     <section
       id="awards"
-      className="premium-section py-20 bg-[var(--void)] text-[var(--star-white)] relative overflow-hidden border-b border-[var(--border-main)] select-none"
+      className="premium-section py-20 md:py-28 bg-[#06080e] text-[#f4f4f7] relative overflow-hidden border-b border-white/[0.08]"
     >
-      {/* ── 3D VIEWPORT & CARD STYLING ── */}
-      <style jsx global>{`
-        .awards-3d-stage {
-          perspective: 1200px;
-          perspective-origin: 50% 50%;
-          transform-style: preserve-3d;
-          mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
-          -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
-        }
-        .awards-card-wrapper {
-          position: absolute;
-          width: 320px;
-          height: 420px;
-          left: 50%;
-          top: 50%;
-          margin-left: -160px;
-          margin-top: -210px;
-          transform-style: preserve-3d;
-          will-change: transform, opacity, filter;
-          cursor: grab;
-          -webkit-font-smoothing: antialiased;
-        }
-        @media (max-width: 768px) {
-          .awards-card-wrapper {
-            width: 260px;
-            height: 360px;
-            margin-left: -130px;
-            margin-top: -180px;
-          }
-        }
-        .awards-card-wrapper:active {
-          cursor: grabbing;
-        }
-        .awards-card-body {
-          width: 100%;
-          height: 100%;
-          border-radius: 24px;
-          background: linear-gradient(165deg, rgba(255, 255, 255, 0.07) 0%, rgba(10, 14, 26, 0.92) 100%);
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          backdrop-filter: blur(20px);
-          -webkit-backdrop-filter: blur(20px);
-          box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.8), inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
-          overflow: hidden;
-          position: relative;
-          transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
-        }
-        .awards-card-wrapper.active-card-center .awards-card-body {
-          border-color: rgba(56, 189, 248, 0.75);
-          box-shadow: 0 0 60px -5px rgba(56, 189, 248, 0.45), 0 35px 75px -15px rgba(0, 0, 0, 0.98), inset 0 0 25px rgba(255, 255, 255, 0.1);
-        }
-        .awards-card-wrapper.active-card-center .awards-holo-sheen {
-          opacity: 0.85;
-          animation: holoGlint 4s ease-in-out infinite;
-        }
-        @keyframes holoGlint {
-          0%, 100% { opacity: 0.3; }
-          50% { opacity: 0.9; }
-        }
-        .awards-card-wrapper:hover .awards-card-body {
-          border-color: rgba(255, 255, 255, 0.35);
-        }
-        .awards-holo-sheen {
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.08) 48%, rgba(255, 255, 255, 0.18) 50%, transparent 55%);
-          pointer-events: none;
-          opacity: 0.5;
-          transition: opacity 0.5s ease;
-        }
-      `}</style>
+      {/* Restrained Architectural Subtle Backlight (Zero blinding neon) */}
+      <div className="absolute top-0 right-1/4 w-[600px] h-[350px] bg-amber-500/[0.03] rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-[600px] h-[350px] bg-sky-500/[0.03] rounded-full blur-[160px] pointer-events-none" />
 
-      {/* Ambient background glows */}
-      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[var(--accent)]/8 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 left-0 w-[500px] h-[500px] bg-amber-500/6 rounded-full blur-[140px] pointer-events-none" />
-
-      <div className="max-w-[92rem] mx-auto space-y-8 px-4 md:px-10 relative z-10">
-        {/* ── STREAMLINED CLEAN HEADER ── */}
-        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 pb-6 border-b border-[var(--border-main)]">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-
+      <div className="max-w-[88rem] mx-auto px-4 md:px-10 relative z-10 space-y-12">
+        {/* ── 1. EDITORIAL HEADER ── */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/[0.08]">
+          <div className="max-w-3xl space-y-3">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-amber-400/80" />
+              <span className="text-[11px] font-mono font-bold tracking-[0.25em] uppercase text-amber-300/90">
+                Hall of Distinction • 1999–2026
+              </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-black uppercase font-display tracking-tight text-[var(--star-white)] leading-tight">
-              AWARDS &amp; <span className="text-[var(--accent)]">ACHIEVEMENTS</span>
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase font-display tracking-tight text-white leading-none">
+              Awards &amp; Honours
             </h2>
+            <p className="text-xs sm:text-sm text-white/55 font-sans leading-relaxed max-w-2xl">
+              Celebrating over a quarter-century of recognized engineering excellence, leadership distinctions, and international student branch achievements.
+            </p>
           </div>
 
-          {/* Clean Navigation Arrows & Drag Hint */}
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="text-[11px] font-mono text-white/40 hidden sm:inline-block pr-1">
-              DRAG TO SLIDE ⇄
-            </span>
-            <button
-              onClick={() => navigateToIndex((activeIndex - 1 + totalCards) % totalCards)}
-              className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-white flex items-center justify-center transition-transform active:scale-90"
-              aria-label="Previous Award"
-            >
-              ❮
-            </button>
-            <button
-              onClick={() => navigateToIndex((activeIndex + 1) % totalCards)}
-              className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-white flex items-center justify-center transition-transform active:scale-90"
-              aria-label="Next Award"
-            >
-              ❯
-            </button>
+          <div className="flex items-center gap-3 self-start lg:self-end">
+            <div className="px-4 py-2 rounded-2xl bg-white/[0.03] border border-white/10 font-mono text-xs text-white/70">
+              <span className="text-white font-bold text-sm">21+</span> Major IEEE Accolades
+            </div>
           </div>
         </div>
 
-        {/* ── INTERACTIVE FILTER BY YEAR & SCHOLARSHIPS ── */}
-        <div className="flex items-center gap-2 flex-wrap pt-1">
-          <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider pr-1">
-            FILTER:
-          </span>
-          {YEAR_FILTERS.map((yr) => {
-            const isSelected = selectedYearFilter === yr;
-            return (
-              <button
-                key={yr}
-                onClick={() => setSelectedYearFilter(yr)}
-                className={`px-3 py-1 rounded-full text-xs font-mono font-bold transition-all border ${
-                  isSelected
-                    ? 'bg-[var(--accent)] text-black border-[var(--accent)] shadow-[0_0_15px_var(--accent-glow)] scale-105'
-                    : 'bg-white/5 text-white/70 border-white/10 hover:bg-white/10 hover:text-white'
-                }`}
-              >
-                {yr === 'Scholarships' ? '⭐ Scholarships' : yr}
-              </button>
-            );
-          })}
-        </div>
+        {/* ── 2. PRESTIGE SPOTLIGHT: RICHARD E. MERWIN SCHOLARSHIP ── */}
+        {merwinAward && (
+          <div className="relative rounded-3xl bg-gradient-to-br from-[#0c0f18] via-[#090b12] to-[#05070c] border border-amber-400/25 p-6 sm:p-8 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.6)] overflow-hidden">
+            {/* Subtle Metallic Laurel Crest Watermark */}
+            <div className="absolute top-0 right-0 p-8 opacity-[0.04] pointer-events-none hidden md:block">
+              <svg className="w-80 h-80 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+            </div>
 
-        {/* ═════════════════════════════════════════════════════════════ */}
-        {/* ── SMOOTH DRAG-ONLY 3D SLIDER SHOWCASE ── */}
-        {/* ═════════════════════════════════════════════════════════════ */}
-        <div className="relative w-full py-4">
-          {/* Viewport for 3D Carousel (Drag from left to right to slide) */}
-          <div
-            ref={containerRef}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-            onWheel={handleWheel}
-            className="awards-3d-stage relative w-full h-[490px] sm:h-[530px] md:h-[570px] flex items-center justify-center overflow-hidden touch-pan-y"
-          >
-            {displayedAwards.map((award, i) => (
-              <div
-                key={award.id}
-                ref={(el) => {
-                  cardNodesRef.current[i] = el;
-                }}
-                onClick={() => navigateToIndex(i)}
-                className="awards-card-wrapper"
-              >
-                <div className="awards-card-body flex flex-col justify-between p-6 sm:p-7">
-                  <div className="awards-holo-sheen" />
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Left Column: Citation */}
+              <div className="lg:col-span-6 space-y-4">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-[10px] font-mono text-amber-300 font-bold uppercase tracking-widest">
+                    ★ Global Distinction
+                  </span>
+                  <span className="text-xs font-mono text-white/50">
+                    2018 – 2026
+                  </span>
+                </div>
 
-                  {/* Card Top: Highlighted Year & Category */}
-                  <div className="flex items-center justify-between z-10">
-                    <span
-                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-mono font-black tracking-widest uppercase border backdrop-blur-md transition-all duration-300 shadow-xl"
-                      style={{
-                        background: award.accent
-                          ? `linear-gradient(135deg, ${award.accent}40 0%, ${award.accent}18 100%)`
-                          : 'linear-gradient(135deg, rgba(56, 189, 248, 0.35) 0%, rgba(56, 189, 248, 0.15) 100%)',
-                        borderColor: award.accent ? `${award.accent}` : '#38bdf8',
-                        boxShadow: `0 0 20px -2px ${award.accent ? `${award.accent}80` : 'rgba(56, 189, 248, 0.7)'}, inset 0 0 14px ${award.accent ? `${award.accent}30` : 'rgba(56, 189, 248, 0.2)'}`,
-                      }}
-                    >
-                      <span
-                        className="w-2.5 h-2.5 rounded-full animate-pulse shadow-sm shrink-0"
-                        style={{
-                          backgroundColor: award.accent || '#38bdf8',
-                          boxShadow: `0 0 10px 2px ${award.accent || '#38bdf8'}`,
-                        }}
-                      />
-                      <span
-                        className="text-white font-black"
-                        style={{
-                          textShadow: `0 0 10px ${award.accent ? `${award.accent}cc` : 'rgba(56, 189, 248, 0.8)'}`,
-                        }}
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase font-display text-white tracking-tight leading-tight">
+                  Richard E. Merwin Scholarship (REM)
+                </h3>
+
+                <p className="text-xs font-mono text-amber-300/80 font-medium">
+                  Conferred by IEEE Computer Society (Global)
+                </p>
+
+                <p className="text-xs sm:text-sm text-white/70 font-sans leading-relaxed pt-1">
+                  The most prestigious worldwide student distinction awarded by the IEEE Computer Society. Recognizes peerless academic standing, branch stewardship, and technical contribution. NISB proudly holds 5 international laureates:
+                </p>
+              </div>
+
+              {/* Right Column: All 5 Laureates Displayed in Full Dignity (No cramped scrollbar) */}
+              <div className="lg:col-span-6 space-y-3">
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/40 font-bold block">
+                  NISB Merwin Laureates Roster
+                </span>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {merwinAward.honourees?.map((laureate, idx) => {
+                    const [name, role] = laureate.split(' — ');
+                    return (
+                      <div
+                        key={idx}
+                        className="p-3 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-amber-400/40 transition-all group"
                       >
-                        {award.year}
-                      </span>
-                    </span>
-                    <span className="text-[10px] font-mono tracking-widest text-white/80 uppercase font-bold px-2.5 py-1 rounded-md bg-white/10 border border-white/15 backdrop-blur-sm">
-                      {award.category.split(' ')[0]}
-                    </span>
-                  </div>
-
-                  {/* Card Middle: Imperial Laurel Crest & Typography */}
-                  <div className="my-auto space-y-3 z-10">
-                    {/* Imperial Laurel Wreath & Starburst Crest Medal */}
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500/25 via-[var(--accent)]/20 to-yellow-300/20 border border-amber-400/40 text-amber-300 flex items-center justify-center shadow-md">
-                      <svg className="w-6 h-6 drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                        {/* Laurel Wreath */}
-                        <path d="M7 19c-2-1.5-3-4-3-7 0-4 2-7 4-8" />
-                        <path d="M5 8c1 .5 2 1.5 2 3" />
-                        <path d="M4 13c1 .5 2 1.5 2 3" />
-                        <path d="M17 19c2-1.5 3-4 3-7 0-4-2-7-4-8" />
-                        <path d="M19 8c-1 .5-2 1.5-2 3" />
-                        <path d="M20 13c-1 .5-2 1.5-2 3" />
-                        {/* Central Starburst Medal */}
-                        <polygon points="12 4 14.5 9 20 9.5 16 13.5 17.5 19 12 16 6.5 19 8 13.5 4 9.5 9.5 9" fill="currentColor" stroke="none" opacity="0.9" />
-                        <circle cx="12" cy="12" r="1.8" fill="#ffffff" />
-                      </svg>
-                    </div>
-
-                    <div>
-                      <h3 className="text-lg sm:text-xl font-black uppercase font-display tracking-tight text-white leading-tight line-clamp-2">
-                        {award.title}
-                      </h3>
-                      <p className="text-xs font-mono text-[var(--accent)] font-semibold mt-1 truncate">
-                        {award.issuer}
-                      </p>
-                    </div>
-
-                    <p className="text-xs sm:text-sm font-sans text-white/80 leading-relaxed line-clamp-3">
-                      {award.description}
-                    </p>
-
-                    {/* Named Honourees Showcase (e.g. Richard E. Merwin winners & Bangalore Section Scholarship) */}
-                    {award.honourees && award.honourees.length > 0 && (
-                      <div className="pt-2 border-t border-white/10 space-y-1">
-                        <span className="text-[9px] font-mono text-amber-300 font-bold uppercase tracking-widest block">
-                          LAUREATES &amp; HONOUREES:
-                        </span>
-                        <div className="flex flex-col gap-1 max-h-[110px] overflow-y-auto pr-1">
-                          {award.honourees.map((hon, hIdx) => (
-                            <div
-                              key={hIdx}
-                              className="text-[10px] font-mono text-white/95 bg-white/[0.07] border border-amber-400/30 px-2 py-0.5 rounded flex items-center gap-1.5"
-                            >
-                              <span className="text-amber-400">★</span>
-                              <span>{hon}</span>
-                            </div>
-                          ))}
+                        <div className="flex items-center gap-2">
+                          <span className="text-amber-400 text-xs">★</span>
+                          <span className="text-xs font-bold text-white tracking-tight group-hover:text-amber-200 transition-colors">
+                            {name}
+                          </span>
                         </div>
+                        {role && (
+                          <p className="text-[10px] font-mono text-white/50 mt-1 pl-4">
+                            {role}
+                          </p>
+                        )}
                       </div>
-                    )}
-                  </div>
+                    );
+                  })}
 
-                  {/* Card Bottom: IEEE Distinction Badge */}
-                  <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-white/50 z-10">
-                    <span className="text-[var(--accent)] font-bold">◆ IEEE HONOUR</span>
-                    <span>NISB</span>
+                  {/* Bangalore Section Student Scholarship Feature */}
+                  <div className="p-3 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-sky-400/25 transition-all group sm:col-span-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sky-400 text-xs">◆</span>
+                        <span className="text-xs font-bold text-white tracking-tight group-hover:text-sky-200 transition-colors">
+                          Madhusudan Joshi
+                        </span>
+                        <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-sky-400/15 text-sky-300 font-bold">
+                          Chairperson (2021–22)
+                        </span>
+                      </div>
+                      <span className="text-[9px] font-mono text-white/40">2021–22</span>
+                    </div>
+                    <p className="text-[10px] font-mono text-sky-300/80 mt-1 pl-4">
+                      Recipient of the IEEE Bangalore Section Student Scholarship
+                    </p>
                   </div>
                 </div>
               </div>
-            ))}
+            </div>
+          </div>
+        )}
+
+        {/* ── 3. ARCHITECTURAL FILTER BAR ── */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/40 mr-1 font-bold">
+              Filter:
+            </span>
+            {YEAR_FILTERS.map((f) => {
+              const isActive = selectedFilter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  onClick={() => setSelectedFilter(f.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all duration-200 border ${
+                    isActive
+                      ? 'bg-white text-black font-extrabold border-white shadow-md'
+                      : 'bg-white/[0.03] text-white/70 border-white/10 hover:bg-white/10 hover:text-white'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Bottom Slider Nav Indicators */}
-          <div className="flex items-center justify-center gap-1.5 pt-3 flex-wrap max-w-xl mx-auto">
-            {displayedAwards.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => navigateToIndex(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${activeIndex === idx ? 'w-6 bg-[var(--accent)]' : 'w-1.5 bg-white/20'}`}
-              />
-            ))}
-          </div>
+          <span className="text-[11px] font-mono text-white/40">
+            Showing {filteredAwards.length} of {AWARDS_DATA.length} honours
+          </span>
         </div>
 
-        {/* ── INFINITE MARQUEE STRIP AT THE BASE ── */}
-        <div className="relative overflow-hidden py-4 border-y border-white/10 bg-white/[0.02] rounded-2xl">
-          <div className="flex items-center gap-8 whitespace-nowrap animate-[marquee_25s_linear_infinite]">
+        {/* ── 4. ARCHITECTURAL HONOURS GRID (SPACIOUS, ELEGANT, UNTRUNCATED) ── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AnimatePresence mode="popLayout">
+            {filteredAwards.map((award) => (
+              <motion.div
+                key={award.id}
+                layout
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                className="group relative rounded-3xl bg-[#090b12] border border-white/[0.08] hover:border-white/25 p-6 md:p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_15px_40px_rgba(0,0,0,0.7)] hover:-translate-y-1"
+              >
+                <div className="space-y-4">
+                  {/* Top Bar: Clean Year Badge & Category */}
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-xs font-mono font-bold text-white">
+                      {award.year}
+                    </span>
+
+                    <span className="text-[9px] font-mono uppercase tracking-[0.15em] text-white/50 font-semibold truncate">
+                      {award.category}
+                    </span>
+                  </div>
+
+                  {/* Title & Issuer */}
+                  <div>
+                    <h4 className="text-lg sm:text-xl font-bold font-display uppercase tracking-tight text-white group-hover:text-amber-200 transition-colors leading-snug">
+                      {award.title}
+                    </h4>
+                    <p className="text-[11px] font-mono text-white/45 mt-1">
+                      {award.issuer}
+                    </p>
+                  </div>
+
+                  {/* Unclipped Full Narrative Description */}
+                  <p className="text-xs text-white/70 font-sans leading-relaxed">
+                    {award.description}
+                  </p>
+
+                  {/* Honouree details if present */}
+                  {award.honourees && award.honourees.length > 0 && award.id !== 'merwin' && (
+                    <div className="pt-2 border-t border-white/5">
+                      <span className="text-[9px] font-mono uppercase tracking-wider text-amber-300/80 font-bold block mb-1">
+                        Recognized Leader:
+                      </span>
+                      <div className="text-[11px] font-mono text-white/90 bg-white/[0.03] border border-white/10 px-2.5 py-1 rounded-lg">
+                        {award.honourees.join(', ')}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Bottom Institutional Seal */}
+                <div className="pt-4 mt-6 border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-white/40">
+                  <span className="uppercase tracking-widest group-hover:text-white/70 transition-colors">
+                    IEEE NISB • Branch Distinction
+                  </span>
+                  <span>↗</span>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+
+        {/* ── 5. BASE ARCHITECTURAL MARQUEE TICKER ── */}
+        <div className="relative overflow-hidden py-4 border-y border-white/[0.08] bg-white/[0.01] rounded-2xl">
+          <div className="flex items-center gap-8 whitespace-nowrap animate-[marquee_28s_linear_infinite]">
             {[
-              'RICHARD E. MERWIN SCHOLARSHIP RECIPIENTS',
+              'RICHARD E. MERWIN GLOBAL SCHOLARSHIP RECIPIENTS',
               '•',
-              'R10 BEST STUDENT CHAPTER',
-              '•',
-              'TOP 25 STUDENT BRANCH BANGALORE SECTION',
+              'OUTSTANDING LARGE STUDENT BRANCH BANGALORE SECTION',
               '•',
               'BEST STUDENT BRANCH CHAPTER CASS 2024',
               '•',
@@ -843,16 +569,16 @@ export default function AwardsSection() {
               '•',
               'OUTSTANDING STUDENT BRANCH CHAPTER CS 2025',
               '•',
-              'DARREL CHONG STUDENT ACTIVITY HONOUR',
+              'TOP 25 STUDENT BRANCH BANGALORE SECTION',
               '•',
-              '25+ YEARS OF RAW ENGINEERING EXCELLENCE',
+              '25+ YEARS OF RECOGNIZED ENGINEERING DISTINCTION',
               '•',
             ].map((text, idx) => (
               <span
                 key={idx}
-                className="text-xs font-mono font-bold tracking-widest text-white/60 uppercase hover:text-[var(--accent)] transition-colors"
+                className="text-[11px] font-mono font-medium tracking-[0.2em] text-white/40 uppercase"
               >
-
+                {text}
               </span>
             ))}
           </div>
@@ -861,4 +587,3 @@ export default function AwardsSection() {
     </section>
   );
 }
-

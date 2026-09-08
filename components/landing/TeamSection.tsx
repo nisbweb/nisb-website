@@ -191,6 +191,8 @@ const TEAM_MEMBERS: TeamMember[] = [
   },
 ];
 
+const TEAM_IMAGE_CACHE_TAG = 'v=20260908_2200';
+
 function TeamGridCard({
   member,
   isPriority = false,
@@ -200,9 +202,17 @@ function TeamGridCard({
   isPriority?: boolean;
   isMobile?: boolean;
 }) {
-  const [imgSrc, setImgSrc] = useState(member.img);
+  const getVersionedUrl = (url: string) => {
+    return url.includes('?') ? `${url}&${TEAM_IMAGE_CACHE_TAG}` : `${url}?${TEAM_IMAGE_CACHE_TAG}`;
+  };
+
+  const [imgSrc, setImgSrc] = useState(() => getVersionedUrl(member.img));
   const [isLoaded, setIsLoaded] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    setImgSrc(getVersionedUrl(member.img));
+  }, [member.img]);
 
   useEffect(() => {
     if (imgRef.current && imgRef.current.complete) {
@@ -242,8 +252,9 @@ function TeamGridCard({
           fetchPriority={isPriority ? 'high' : 'auto'}
           onLoad={() => setIsLoaded(true)}
           onError={() => {
-            if (imgSrc !== member.fallback) {
-              setImgSrc(member.fallback);
+            const fallbackVersioned = getVersionedUrl(member.fallback);
+            if (imgSrc !== fallbackVersioned) {
+              setImgSrc(fallbackVersioned);
             }
           }}
           className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-106 pointer-events-none"

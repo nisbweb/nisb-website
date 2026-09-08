@@ -17,7 +17,6 @@ import ChaptersSection from '@/components/landing/ChaptersSection';
 import SiteFooter from '@/components/landing/SiteFooter';
 
 // Client-only canvas & interactive widgets
-const RadialThemeDial = dynamic(() => import('@/components/landing/RadialThemeDial'), { ssr: false });
 const RobotWalkingDivider = dynamic(() => import('@/components/landing/RobotWalkingDivider'), { ssr: false });
 
 // Heavy / SSR-unsafe components loaded dynamically
@@ -144,9 +143,6 @@ export default function HomePage() {
             <SiteFooter />
           </div>
         </div>
-
-        {/* ── 180° Semicircular Chromatic Reactor Theme Dial ── */}
-        {landingVisible && <RadialThemeDial />}
       </main>
     </SmoothScroll>
   );

@@ -91,7 +91,11 @@ export function sanitizeImageUrl(rawUrl?: string, category?: string): string {
     return `https://lh3.googleusercontent.com/d/${str}`;
   }
 
-  return str;
+  if (str.startsWith('/') && !str.includes(' ')) {
+    return str;
+  }
+
+  return getCategoryFallbackImage(category);
 }
 
 export function parseGVizResponse(text: string): EventItem[] {

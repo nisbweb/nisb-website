@@ -250,9 +250,7 @@ export default function ActivitiesBentoGrid() {
                 <span className="text-[9px] font-mono font-bold uppercase tracking-[0.25em] text-[var(--accent)] px-3 py-1 rounded-full bg-black/60 border border-white/10 backdrop-blur-md">
                   {a.tag}
                 </span>
-                <span className="text-[10px] font-mono text-[var(--accent)]/40 group-hover:text-[var(--accent)] transition-colors">
-                  [+]
-                </span>
+
               </div>
 
               {/* Bottom Content Container */}
