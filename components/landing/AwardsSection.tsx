@@ -350,12 +350,9 @@ const PLAQUE_THEMES = {
 
 export default function AwardsSection() {
   const runwayRef = useRef<HTMLDivElement>(null);
-  const scrollbarTrackRef = useRef<HTMLDivElement>(null);
 
   const [scrollProgress, setScrollProgress] = useState(0);
   const [velocitySkew, setVelocitySkew] = useState(0);
-  const [isDraggingThumb, setIsDraggingThumb] = useState(false);
-  const thumbWidthPercent = 16;
 
   const lastScrollLeft = useRef(0);
   const lastScrollTime = useRef(Date.now());
@@ -455,40 +452,7 @@ export default function AwardsSection() {
     isMouseDown.current = false;
   };
 
-  // 4 ── INTERACTIVE HORIZONTAL SCRUBBER BAR
-  const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!scrollbarTrackRef.current || !runwayRef.current) return;
-    const rect = scrollbarTrackRef.current.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    const maxScroll = runwayRef.current.scrollWidth - runwayRef.current.clientWidth;
-    runwayRef.current.scrollTo({
-      left: ratio * maxScroll,
-      behavior: 'smooth',
-    });
-  };
 
-  const handleThumbPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    e.stopPropagation();
-    setIsDraggingThumb(true);
-    try {
-      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    } catch {}
-  };
-
-  const handleThumbPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingThumb || !scrollbarTrackRef.current || !runwayRef.current) return;
-    const rect = scrollbarTrackRef.current.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    const maxScroll = runwayRef.current.scrollWidth - runwayRef.current.clientWidth;
-    runwayRef.current.scrollLeft = ratio * maxScroll;
-  };
-
-  const handleThumbPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    setIsDraggingThumb(false);
-    try {
-      (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
-    } catch {}
-  };
 
   // ── RENDER CARD HELPER (WITH VELOCITY SKEW & WATERMARK INDEX) ──
   const renderCard = (award: AwardItem, idx: number) => {
@@ -742,42 +706,7 @@ export default function AwardsSection() {
           {AWARDS_DATA.map((award, idx) => renderCard(award, idx))}
         </div>
 
-        {/* ── INTERACTIVE DUAL-SCROLL CONTROL BAR ── */}
-        <div className="px-6 sm:px-12 md:px-16 pb-1 w-full flex items-center justify-between gap-6 z-20 select-none">
-          <div className="flex items-center gap-2 text-[10px] font-mono text-white/40 uppercase tracking-widest shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-            <span className="hidden sm:inline">DUAL-MODE RUNWAY</span>
-            <span className="text-white/20">|</span>
-            <span className="text-amber-300/80">SCROLL DOWN OR DRAG TO EXPLORE</span>
-          </div>
 
-          {/* Interactive Draggable Horizontal Scrollbar */}
-          <div
-            ref={scrollbarTrackRef}
-            onClick={handleTrackClick}
-            className="relative flex-1 max-w-xl h-2.5 rounded-full bg-white/10 hover:bg-white/15 transition-colors cursor-pointer border border-white/10 overflow-hidden"
-            title="Click or drag to scrub horizontally across all 21 distinctions"
-          >
-            {/* Draggable Gold / Amber Scrubber Thumb */}
-            <div
-              onPointerDown={handleThumbPointerDown}
-              onPointerMove={handleThumbPointerMove}
-              onPointerUp={handleThumbPointerUp}
-              style={{
-                width: `${thumbWidthPercent}%`,
-                left: `${scrollProgress * (100 - thumbWidthPercent)}%`,
-              }}
-              className={`absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-200 shadow-[0_0_14px_rgba(245,158,11,0.7)] cursor-grab active:cursor-grabbing transition-all ${
-                isDraggingThumb ? 'brightness-125' : ''
-              }`}
-            />
-          </div>
-
-          <div className="text-[10px] font-mono text-white/50 tracking-widest shrink-0">
-            <span className="text-amber-300 font-bold">{Math.round(scrollProgress * 100)}%</span>
-            <span className="text-white/30 ml-1.5 hidden md:inline">// 21 DISTINCTIONS</span>
-          </div>
-        </div>
       </div>
     </section>
   );
