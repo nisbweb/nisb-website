@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
+import { motion, useScroll, useTransform, useSpring, useVelocity } from 'framer-motion';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 export interface AwardItem {
   id: string;
@@ -347,12 +349,234 @@ const PLAQUE_THEMES = {
 };
 
 export default function AwardsSection() {
-  const runwayRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [maxScrollX, setMaxScrollX] = useState(7200);
+  const isMobile = useMediaQuery('(max-width: 768px)');
+
+  // Scroll progress through the pinned sticky runway
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
+  });
+
+  // Spring physics for buttery-smooth gliding momentum
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 115,
+    damping: 24,
+    mass: 0.22,
+  });
+
+  // Crazy Kinetic Physics: Dynamic velocity skew as user scrolls down/up
+  const scrollVelocity = useVelocity(scrollYProgress);
+  const velocitySkew = useTransform(scrollVelocity, [-1.5, 1.5], [4.5, -4.5]);
+  const smoothSkew = useSpring(velocitySkew, { stiffness: 220, damping: 25 });
+
+  // Compute exact pixel width to glide through all 21 cards
+  useEffect(() => {
+    if (isMobile) return;
+
+    const measure = () => {
+      if (!trackRef.current) return;
+      const scrollW = trackRef.current.scrollWidth;
+      const clientW = window.innerWidth;
+      const delta = Math.max(0, scrollW - clientW + 96);
+      if (delta > 0) {
+        setMaxScrollX(delta);
+      }
+    };
+
+    measure();
+    window.addEventListener('resize', measure);
+    const timer = setTimeout(measure, 350);
+    return () => {
+      window.removeEventListener('resize', measure);
+      clearTimeout(timer);
+    };
+  }, [isMobile]);
+
+  // Horizontal translation tied to smooth scroll progress
+  const x = useTransform(smoothProgress, (p) => -p * maxScrollX);
+  const spotlightX = useTransform(smoothProgress, [0, 1], ['15%', '85%']);
+
+  const [progressPercent, setProgressPercent] = useState(0);
+  useEffect(() => {
+    return smoothProgress.on('change', (latest) => {
+      setProgressPercent(Math.round(latest * 100));
+    });
+  }, [smoothProgress]);
+
+  // Helper to render individual award cards with 3D depth and subtle watermark
+  const renderCard = (award: AwardItem, idx: number) => {
+    const theme = PLAQUE_THEMES[award.metal];
+    const isMerwin = award.id === 'merwin';
+
+    // ═════════════════════════════════════════════════════════════
+    // CARD 1: THE GRAND MERWIN SOVEREIGN MONOLITH (HERO ARTIFACT)
+    // ═════════════════════════════════════════════════════════════
+    if (isMerwin) {
+      return (
+        <div
+          key={award.id}
+          className="w-[88vw] sm:w-[680px] md:w-[740px] shrink-0 rounded-[28px] bg-[#070913] border border-[#d4af37]/45 shadow-[0_20px_50px_rgba(0,0,0,0.9)] flex flex-col justify-between relative overflow-hidden group transition-all duration-300"
+        >
+          {/* Subtle Luminous Watermark Number */}
+          <span className="absolute -top-4 -right-1 text-[95px] font-display font-black text-amber-400/[0.04] select-none pointer-events-none group-hover:text-amber-400/[0.08] transition-colors leading-none">
+            01
+          </span>
+
+          <div className="p-7 sm:p-8 space-y-6 relative z-10 flex-1 flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between gap-4">
+                <span className="px-3 py-1 rounded-md text-[10px] font-mono font-black tracking-widest uppercase bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#fef08a]">
+                  ★ {award.category}
+                </span>
+
+                <span className="text-2xl font-black font-display text-[#d4af37]/90 tracking-tighter">
+                  {award.year}
+                </span>
+              </div>
+
+              <div>
+                <h3 className="text-2xl sm:text-3xl font-black font-display uppercase tracking-tight text-white leading-tight">
+                  {award.title}
+                </h3>
+                <p className="text-xs font-mono text-[#fef08a]/80 mt-1 font-semibold">
+                  {award.issuer}
+                </p>
+              </div>
+
+              <p className="text-xs sm:text-sm text-white/70 font-sans leading-relaxed">
+                {award.description}
+              </p>
+
+              {/* All 5 Merwin Laureates Stamped as Official Metal Nameplates */}
+              <div className="pt-2 space-y-2">
+                <div className="flex items-center justify-between text-[10px] font-mono text-white/40 uppercase tracking-widest">
+                  <span>Official Laureate Register</span>
+                  <span className="text-[#fef08a] font-bold">5 Awardees</span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {award.honourees?.map((laureate, lIdx) => {
+                    const [name, role] = laureate.split(' — ');
+                    return (
+                      <div
+                        key={lIdx}
+                        className="px-3.5 py-2 rounded-xl bg-black/40 border border-[#d4af37]/25 hover:border-[#d4af37]/60 hover:bg-[#d4af37]/10 transition-all flex items-center justify-between gap-2"
+                      >
+                        <div className="truncate">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-[#f59e0b] text-xs">★</span>
+                            <span className="text-xs font-bold text-white tracking-tight">
+                              {name}
+                            </span>
+                          </div>
+                          <p className="text-[10px] font-mono text-white/50 pl-3.5 truncate">
+                            {role}
+                          </p>
+                        </div>
+                        <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-white/10 text-white/70 shrink-0">
+                          #{lIdx + 1}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Plaque Base Seal */}
+            <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono text-white/40">
+              <span className="text-[#d4af37] font-bold tracking-widest uppercase">
+                ✦ IEEE Computer Society International Sovereign Honour
+              </span>
+              <span>NISB ARCHIVE</span>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // ═════════════════════════════════════════════════════════════
+    // CARDS 2 TO 21: ARCHITECTURAL MONOLITH PLAQUES
+    // ═════════════════════════════════════════════════════════════
+    return (
+      <div
+        key={award.id}
+        className={`w-[78vw] sm:w-[380px] md:w-[400px] shrink-0 rounded-[26px] bg-[#070912] border ${theme.border} shadow-[0_15px_40px_rgba(0,0,0,0.8)] flex flex-col justify-between relative overflow-hidden group hover:-translate-y-1.5 transition-all duration-300`}
+      >
+        {/* Subtle Luminous Watermark Number */}
+        <span className="absolute -top-3 -right-1 text-[85px] font-display font-black text-white/[0.025] select-none pointer-events-none group-hover:text-white/[0.06] transition-colors leading-none">
+          {String(idx + 1).padStart(2, '0')}
+        </span>
+
+        {/* Plaque Content */}
+        <div className="p-6 sm:p-7 space-y-4 flex-1 flex flex-col justify-between relative z-10">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className={`px-2.5 py-0.5 rounded text-[9px] font-mono font-bold tracking-widest uppercase border ${theme.specPill}`}>
+                {award.category}
+              </span>
+
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-mono font-bold text-white/50">{award.year}</span>
+                {/* Stamped Medallion Relief Icon */}
+                <div className={`w-8 h-8 rounded-xl ${theme.medallionBg} border flex items-center justify-center shadow-sm`}>
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 2l2.4 4.86L20 7.64l-3.6 3.51.85 4.96L12 13.77l-4.25 2.34.85-4.96L5 7.64l5.6-.78L12 2z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-xl font-black font-display uppercase tracking-tight text-white leading-tight group-hover:text-amber-100 transition-colors">
+                {award.title}
+              </h4>
+              <p className="text-xs font-mono text-white/50 mt-1 flex items-center gap-1.5">
+                <span className="w-1 h-1 rounded-full bg-white/40" />
+                <span>{award.issuer}</span>
+              </p>
+            </div>
+
+            <p className="text-xs text-white/70 font-sans leading-relaxed">
+              {award.description}
+            </p>
+
+            {/* Stamped Recipient Nameplate */}
+            {award.honourees && award.honourees.length > 0 && (
+              <div className="pt-2 border-t border-white/[0.08]">
+                <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-white/40 font-bold block mb-1">
+                  Stamped Recipient:
+                </span>
+                <div className="text-[11px] font-mono text-white/90 bg-black/40 border border-white/10 px-3 py-1.5 rounded-xl flex items-center gap-2">
+                  <span className="text-amber-400">✦</span>
+                  <span className="truncate">{award.honourees.join(', ')}</span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Plaque Base Seal */}
+          <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between text-[9px] font-mono text-white/40">
+            <span className="uppercase tracking-widest font-medium">IEEE NISB // ARCHIVE</span>
+            <span className="group-hover:translate-x-1 transition-transform text-white/70">➔</span>
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <section
+      ref={containerRef}
       id="awards"
-      className="w-full py-12 sm:py-16 bg-[#04060a] text-[#f4f4f7] relative overflow-hidden border-b border-white/[0.08]"
+      className={
+        isMobile
+          ? 'w-full py-12 bg-[#04060a] text-[#f4f4f7] relative overflow-hidden border-b border-white/[0.08]'
+          : 'relative h-[260vh] bg-[#04060a] text-[#f4f4f7]'
+      }
     >
       <style jsx global>{`
         .awards-full-runway::-webkit-scrollbar {
@@ -377,13 +601,23 @@ export default function AwardsSection() {
         }
       `}</style>
 
-      {/* Ambient optical glow */}
-      <div className="absolute top-0 right-1/4 w-[500px] h-[300px] bg-amber-500/[0.03] rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-[500px] h-[300px] bg-sky-500/[0.03] rounded-full blur-[150px] pointer-events-none" />
+      {/* ── STICKY PINNED FULL-SCREEN CONTAINER (DESKTOP) ── */}
+      <div
+        className={
+          isMobile
+            ? 'w-full space-y-6 relative z-10'
+            : 'sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between py-6 sm:py-8 border-b border-white/[0.08] z-10 select-none'
+        }
+      >
+        {/* Dynamic ambient optical spotlight tracking active scroll */}
+        <motion.div
+          style={{ left: isMobile ? '50%' : spotlightX }}
+          className="absolute top-1/3 -translate-y-1/2 w-[650px] h-[450px] bg-amber-500/[0.035] rounded-full blur-[170px] pointer-events-none"
+        />
+        <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[350px] bg-sky-500/[0.03] rounded-full blur-[160px] pointer-events-none" />
 
-      <div className="w-full space-y-6 relative z-10">
-        {/* ── CLEAN FULL-WIDTH HEADER (NO SCROLLBAR TEXT / NO BUTTONS) ── */}
-        <div className="px-6 sm:px-12 md:px-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/[0.08]">
+        {/* ── CLEAN FULL-WIDTH HEADER WITH LIVE GLIDE TELEMETRY ── */}
+        <div className="px-6 sm:px-12 md:px-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/[0.08] w-full shrink-0">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
@@ -395,166 +629,49 @@ export default function AwardsSection() {
               Awards &amp; Honours
             </h2>
             <p className="text-xs sm:text-sm text-white/60 font-sans leading-relaxed max-w-2xl">
-              Scroll through 25 years of recognized IEEE engineering achievements, global scholarships, and branch leadership excellence.
+              Scroll down to glide through 25 years of recognized IEEE engineering achievements, global scholarships, and branch leadership excellence.
             </p>
+          </div>
+
+          <div className="hidden sm:flex items-center gap-3 shrink-0">
+            <span className="text-[10px] font-mono text-white/40 uppercase tracking-widest">
+              Live Runway • {progressPercent}%
+            </span>
+            <div className="w-32 sm:w-44 h-1 rounded-full bg-white/10 overflow-hidden">
+              <motion.div
+                style={{ scaleX: smoothProgress, transformOrigin: 'left' }}
+                className="h-full bg-gradient-to-r from-amber-400 via-amber-300 to-sky-400"
+              />
+            </div>
           </div>
         </div>
 
-        {/* ── FULL-SCREEN HORIZONTAL AWARDS RUNWAY ── */}
+        {/* ── CONTINUOUS SCROLL-LINKED HORIZONTAL AWARDS RUNWAY ── */}
         <div
-          ref={runwayRef}
-          className="awards-full-runway flex items-stretch gap-6 sm:gap-7 overflow-x-auto overflow-y-hidden pt-2 pb-6 px-6 sm:px-12 md:px-16 scroll-smooth select-none w-full"
+          className={
+            isMobile
+              ? 'awards-full-runway flex items-stretch gap-6 overflow-x-auto pt-2 pb-6 px-6 scroll-smooth select-none w-full'
+              : 'relative w-full my-auto overflow-hidden py-3 z-10'
+          }
+          style={{ perspective: isMobile ? undefined : '1200px' }}
         >
-          {AWARDS_DATA.map((award, idx) => {
-            const theme = PLAQUE_THEMES[award.metal];
-            const isMerwin = award.id === 'merwin';
+          {isMobile ? (
+            AWARDS_DATA.map((award, idx) => renderCard(award, idx))
+          ) : (
+            <motion.div
+              ref={trackRef}
+              style={{ x, skewX: smoothSkew }}
+              className="flex items-stretch gap-6 sm:gap-7 px-6 sm:px-12 md:px-16 will-change-transform"
+            >
+              {AWARDS_DATA.map((award, idx) => renderCard(award, idx))}
+            </motion.div>
+          )}
+        </div>
 
-            // ═════════════════════════════════════════════════════════════
-            // CARD 1: THE GRAND MERWIN SOVEREIGN MONOLITH (HERO ARTIFACT)
-            // ═════════════════════════════════════════════════════════════
-            if (isMerwin) {
-              return (
-                <div
-                  key={award.id}
-                  className="w-[88vw] sm:w-[680px] md:w-[740px] shrink-0 rounded-[28px] bg-[#070913] border border-[#d4af37]/45 shadow-[0_20px_50px_rgba(0,0,0,0.9)] flex flex-col justify-between relative overflow-hidden group transition-all duration-300"
-                >
-                  <div className="p-7 sm:p-8 space-y-6 relative z-10 flex-1 flex flex-col justify-between">
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between gap-4">
-                        <span className="px-3 py-1 rounded-md text-[10px] font-mono font-black tracking-widest uppercase bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#fef08a]">
-                          ★ {award.category}
-                        </span>
-
-                        <span className="text-2xl font-black font-display text-[#d4af37]/90 tracking-tighter">
-                          {award.year}
-                        </span>
-                      </div>
-
-                      <div>
-                        <h3 className="text-2xl sm:text-3xl font-black font-display uppercase tracking-tight text-white leading-tight">
-                          {award.title}
-                        </h3>
-                        <p className="text-xs font-mono text-[#fef08a]/80 mt-1 font-semibold">
-                          {award.issuer}
-                        </p>
-                      </div>
-
-                      <p className="text-xs sm:text-sm text-white/70 font-sans leading-relaxed">
-                        {award.description}
-                      </p>
-
-                      {/* All 5 Merwin Laureates Stamped as Official Metal Nameplates */}
-                      <div className="pt-2 space-y-2">
-                        <div className="flex items-center justify-between text-[10px] font-mono text-white/40 uppercase tracking-widest">
-                          <span>Official Laureate Register</span>
-                          <span className="text-[#fef08a] font-bold">5 Awardees</span>
-                        </div>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {award.honourees?.map((laureate, lIdx) => {
-                            const [name, role] = laureate.split(' — ');
-                            return (
-                              <div
-                                key={lIdx}
-                                className="px-3.5 py-2 rounded-xl bg-black/40 border border-[#d4af37]/25 hover:border-[#d4af37]/60 hover:bg-[#d4af37]/10 transition-all flex items-center justify-between gap-2"
-                              >
-                                <div className="truncate">
-                                  <div className="flex items-center gap-1.5">
-                                    <span className="text-[#f59e0b] text-xs">★</span>
-                                    <span className="text-xs font-bold text-white tracking-tight">
-                                      {name}
-                                    </span>
-                                  </div>
-                                  <p className="text-[10px] font-mono text-white/50 pl-3.5 truncate">
-                                    {role}
-                                  </p>
-                                </div>
-                                <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-white/10 text-white/70 shrink-0">
-                                  #{lIdx + 1}
-                                </span>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Plaque Base Seal */}
-                    <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono text-white/40">
-                      <span className="text-[#d4af37] font-bold tracking-widest uppercase">
-                        ✦ IEEE Computer Society International Sovereign Honour
-                      </span>
-                      <span>NISB ARCHIVE</span>
-                    </div>
-                  </div>
-                </div>
-              );
-            }
-
-            // ═════════════════════════════════════════════════════════════
-            // CARDS 2 TO 21: ARCHITECTURAL MONOLITH PLAQUES
-            // ═════════════════════════════════════════════════════════════
-            return (
-              <div
-                key={award.id}
-                className={`w-[78vw] sm:w-[380px] md:w-[400px] shrink-0 rounded-[26px] bg-[#070912] border ${theme.border} shadow-[0_15px_40px_rgba(0,0,0,0.8)] flex flex-col justify-between relative overflow-hidden group hover:-translate-y-1 transition-all duration-300`}
-              >
-                {/* Plaque Content */}
-                <div className="p-6 sm:p-7 space-y-4 flex-1 flex flex-col justify-between">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className={`px-2.5 py-0.5 rounded text-[9px] font-mono font-bold tracking-widest uppercase border ${theme.specPill}`}>
-                        {award.category}
-                      </span>
-
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono font-bold text-white/50">{award.year}</span>
-                        {/* Stamped Medallion Relief Icon */}
-                        <div className={`w-8 h-8 rounded-xl ${theme.medallionBg} border flex items-center justify-center shadow-sm`}>
-                          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M12 2l2.4 4.86L20 7.64l-3.6 3.51.85 4.96L12 13.77l-4.25 2.34.85-4.96L5 7.64l5.6-.78L12 2z" />
-                          </svg>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div>
-                      <h4 className="text-xl font-black font-display uppercase tracking-tight text-white leading-tight group-hover:text-amber-100 transition-colors">
-                        {award.title}
-                      </h4>
-                      <p className="text-xs font-mono text-white/50 mt-1 flex items-center gap-1.5">
-                        <span className="w-1 h-1 rounded-full bg-white/40" />
-                        <span>{award.issuer}</span>
-                      </p>
-                    </div>
-
-                    <p className="text-xs text-white/70 font-sans leading-relaxed">
-                      {award.description}
-                    </p>
-
-                    {/* Stamped Recipient Nameplate */}
-                    {award.honourees && award.honourees.length > 0 && (
-                      <div className="pt-2 border-t border-white/[0.08]">
-                        <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-white/40 font-bold block mb-1">
-                          Stamped Recipient:
-                        </span>
-                        <div className="text-[11px] font-mono text-white/90 bg-black/40 border border-white/10 px-3 py-1.5 rounded-xl flex items-center gap-2">
-                          <span className="text-amber-400">✦</span>
-                          <span className="truncate">{award.honourees.join(', ')}</span>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Plaque Base Seal */}
-                  <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between text-[9px] font-mono text-white/40">
-                    <span className="uppercase tracking-widest font-medium">IEEE NISB // ARCHIVE</span>
-                    <span className="group-hover:translate-x-1 transition-transform text-white/70">➔</span>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+        {/* Subtle bottom telemetry signature */}
+        <div className="px-6 sm:px-12 md:px-16 flex items-center justify-between text-[9px] font-mono text-white/30 tracking-widest uppercase pb-1 shrink-0">
+          <span>NISB ARCHITECTURAL MONOLITH ARCHIVE // 21 DISTINCTIONS</span>
+          <span>SCROLL DOWN TO TRAVERSE RUNWAY ➔</span>
         </div>
       </div>
     </section>
