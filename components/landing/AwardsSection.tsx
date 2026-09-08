@@ -418,19 +418,6 @@ export default function AwardsSection() {
                   key={award.id}
                   className="w-[88vw] sm:w-[680px] md:w-[740px] shrink-0 rounded-[28px] bg-[#070913] border border-[#d4af37]/45 shadow-[0_20px_50px_rgba(0,0,0,0.9)] flex flex-col justify-between relative overflow-hidden group transition-all duration-300"
                 >
-                  {/* Laser Chamfer Top Registration Band */}
-                  <div className="px-7 py-3 border-b border-white/[0.08] bg-gradient-to-r from-[#d4af37]/20 via-[#f59e0b]/10 to-transparent flex items-center justify-between font-mono text-[10px]">
-                    <div className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#f59e0b] animate-pulse" />
-                      <span className="text-[#fef08a] font-bold tracking-widest uppercase">
-                        GLOBAL MONUMENT SPEC // #01
-                      </span>
-                    </div>
-                    <span className="text-white/40 tracking-widest">
-                      EST. TENURE 2018–2026
-                    </span>
-                  </div>
-
                   <div className="p-7 sm:p-8 space-y-6 relative z-10 flex-1 flex flex-col justify-between">
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-4">
@@ -512,15 +499,6 @@ export default function AwardsSection() {
                 key={award.id}
                 className={`w-[78vw] sm:w-[380px] md:w-[400px] shrink-0 rounded-[26px] bg-[#070912] border ${theme.border} shadow-[0_15px_40px_rgba(0,0,0,0.8)] flex flex-col justify-between relative overflow-hidden group hover:-translate-y-1 transition-all duration-300`}
               >
-                {/* Laser Machined Spec Band */}
-                <div className={`px-6 py-2.5 border-b border-white/[0.06] ${theme.topBand} flex items-center justify-between font-mono text-[9px]`}>
-                  <div className="flex items-center gap-1.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${theme.accentDot}`} />
-                    <span className="font-bold tracking-wider uppercase">{award.specNo}</span>
-                  </div>
-                  <span className="text-white/40 tracking-widest">{award.year}</span>
-                </div>
-
                 {/* Plaque Content */}
                 <div className="p-6 sm:p-7 space-y-4 flex-1 flex flex-col justify-between">
                   <div className="space-y-3">
@@ -529,11 +507,14 @@ export default function AwardsSection() {
                         {award.category}
                       </span>
 
-                      {/* Stamped Medallion Relief Icon */}
-                      <div className={`w-8 h-8 rounded-xl ${theme.medallionBg} border flex items-center justify-center shadow-sm`}>
-                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M12 2l2.4 4.86L20 7.64l-3.6 3.51.85 4.96L12 13.77l-4.25 2.34.85-4.96L5 7.64l5.6-.78L12 2z" />
-                        </svg>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-mono font-bold text-white/50">{award.year}</span>
+                        {/* Stamped Medallion Relief Icon */}
+                        <div className={`w-8 h-8 rounded-xl ${theme.medallionBg} border flex items-center justify-center shadow-sm`}>
+                          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M12 2l2.4 4.86L20 7.64l-3.6 3.51.85 4.96L12 13.77l-4.25 2.34.85-4.96L5 7.64l5.6-.78L12 2z" />
+                          </svg>
+                        </div>
                       </div>
                     </div>
 
