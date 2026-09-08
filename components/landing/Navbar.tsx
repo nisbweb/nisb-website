@@ -99,11 +99,6 @@ export default function Navbar() {
 
           {/* Right Action Bar (CTA & Mobile Drawer Toggle) */}
           <div className="flex items-center gap-2.5">
-            {/* Theme Dial Button for Desktop Navbar */}
-            <div className="hidden lg:flex items-center">
-              <MobileNavbarThemeDial />
-            </div>
-
             {/* Membership CTA Button */}
             <a
               href="https://tinyurl.com/MEMBERSHIPDRIVE26"

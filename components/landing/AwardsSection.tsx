@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, useScroll, useTransform, useSpring, useVelocity } from 'framer-motion';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
@@ -349,64 +349,148 @@ const PLAQUE_THEMES = {
 };
 
 export default function AwardsSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [maxScrollX, setMaxScrollX] = useState(7200);
-  const isMobile = useMediaQuery('(max-width: 768px)');
+  const runwayRef = useRef<HTMLDivElement>(null);
+  const scrollbarTrackRef = useRef<HTMLDivElement>(null);
 
-  // Scroll progress through the pinned sticky runway
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
-  });
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [velocitySkew, setVelocitySkew] = useState(0);
+  const [isDraggingThumb, setIsDraggingThumb] = useState(false);
+  const thumbWidthPercent = 16;
 
-  // Spring physics for buttery-smooth gliding momentum
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 115,
-    damping: 24,
-    mass: 0.22,
-  });
+  const lastScrollLeft = useRef(0);
+  const lastScrollTime = useRef(Date.now());
+  const skewTimeout = useRef<NodeJS.Timeout | null>(null);
 
-  // Crazy Kinetic Physics: Dynamic velocity skew as user scrolls down/up
-  const scrollVelocity = useVelocity(scrollYProgress);
-  const velocitySkew = useTransform(scrollVelocity, [-1.5, 1.5], [4.5, -4.5]);
-  const smoothSkew = useSpring(velocitySkew, { stiffness: 220, damping: 25 });
+  // Mouse drag-to-scroll on runway
+  const isMouseDown = useRef(false);
+  const startX = useRef(0);
+  const scrollLeftStart = useRef(0);
 
-  // Compute exact pixel width to glide through all 21 cards
+  // 1 ── DUAL-SCROLL: VERTICAL MOUSE WHEEL CONVERTER (VERTICAL WHEEL SCROLLS RUNWAY HORIZONTALLY)
   useEffect(() => {
-    if (isMobile) return;
+    const el = runwayRef.current;
+    if (!el) return;
 
-    const measure = () => {
-      if (!trackRef.current) return;
-      const scrollW = trackRef.current.scrollWidth;
-      const clientW = window.innerWidth;
-      const delta = Math.max(0, scrollW - clientW + 96);
-      if (delta > 0) {
-        setMaxScrollX(delta);
+    const onWheel = (e: WheelEvent) => {
+      // If user is scrolling primarily vertically with their mouse wheel:
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        const maxScroll = el.scrollWidth - el.clientWidth;
+        if (maxScroll <= 0) return;
+
+        const atStart = el.scrollLeft <= 2 && e.deltaY < 0;
+        const atEnd = el.scrollLeft >= maxScroll - 4 && e.deltaY > 0;
+
+        // While within bounds, smoothly glide the runway horizontally!
+        if (!atStart && !atEnd) {
+          e.preventDefault();
+          el.scrollLeft += e.deltaY * 1.35;
+        }
       }
     };
 
-    measure();
-    window.addEventListener('resize', measure);
-    const timer = setTimeout(measure, 350);
+    el.addEventListener('wheel', onWheel, { passive: false });
     return () => {
-      window.removeEventListener('resize', measure);
-      clearTimeout(timer);
+      el.removeEventListener('wheel', onWheel);
     };
-  }, [isMobile]);
+  }, []);
 
-  // Horizontal translation tied to smooth scroll progress
-  const x = useTransform(smoothProgress, (p) => -p * maxScrollX);
-  const spotlightX = useTransform(smoothProgress, [0, 1], ['15%', '85%']);
+  // 2 ── DUAL-SCROLL: NATIVE HORIZONTAL SCROLL & VELOCITY-DRIVEN KINETIC SKEW ANIMATION
+  const handleScroll = useCallback(() => {
+    if (!runwayRef.current) return;
+    const { scrollLeft, scrollWidth, clientWidth } = runwayRef.current;
+    const maxScroll = scrollWidth - clientWidth;
+    const now = Date.now();
+    const dt = Math.max(16, now - lastScrollTime.current);
+    const delta = scrollLeft - lastScrollLeft.current;
+    const velocity = delta / dt;
 
-  const [progressPercent, setProgressPercent] = useState(0);
+    if (maxScroll > 0) {
+      setScrollProgress(Math.max(0, Math.min(1, scrollLeft / maxScroll)));
+    }
+
+    // Crazy Aerodynamic Skew Physics: lean between -5.5deg and +5.5deg
+    const targetSkew = Math.max(-5.5, Math.min(5.5, velocity * 2.4));
+    setVelocitySkew(targetSkew);
+
+    lastScrollLeft.current = scrollLeft;
+    lastScrollTime.current = now;
+
+    if (skewTimeout.current) clearTimeout(skewTimeout.current);
+    // Snaps back upright smoothly when scroll motion pauses
+    skewTimeout.current = setTimeout(() => {
+      setVelocitySkew(0);
+    }, 120);
+  }, []);
+
   useEffect(() => {
-    return smoothProgress.on('change', (latest) => {
-      setProgressPercent(Math.round(latest * 100));
-    });
-  }, [smoothProgress]);
+    const el = runwayRef.current;
+    if (!el) return;
 
-  // Helper to render individual award cards with 3D depth and subtle watermark
+    handleScroll();
+    el.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
+    return () => {
+      el.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, [handleScroll]);
+
+  // 3 ── DIRECT MOUSE DRAG-TO-SLIDE ON CARDS
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (e.button !== 0 || !runwayRef.current) return;
+    isMouseDown.current = true;
+    startX.current = e.pageX - runwayRef.current.offsetLeft;
+    scrollLeftStart.current = runwayRef.current.scrollLeft;
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isMouseDown.current || !runwayRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - runwayRef.current.offsetLeft;
+    const walk = (x - startX.current) * 1.5;
+    runwayRef.current.scrollLeft = scrollLeftStart.current - walk;
+  };
+
+  const handleMouseUpOrLeave = () => {
+    isMouseDown.current = false;
+  };
+
+  // 4 ── INTERACTIVE HORIZONTAL SCRUBBER BAR
+  const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!scrollbarTrackRef.current || !runwayRef.current) return;
+    const rect = scrollbarTrackRef.current.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const maxScroll = runwayRef.current.scrollWidth - runwayRef.current.clientWidth;
+    runwayRef.current.scrollTo({
+      left: ratio * maxScroll,
+      behavior: 'smooth',
+    });
+  };
+
+  const handleThumbPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+    setIsDraggingThumb(true);
+    try {
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    } catch {}
+  };
+
+  const handleThumbPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingThumb || !scrollbarTrackRef.current || !runwayRef.current) return;
+    const rect = scrollbarTrackRef.current.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const maxScroll = runwayRef.current.scrollWidth - runwayRef.current.clientWidth;
+    runwayRef.current.scrollLeft = ratio * maxScroll;
+  };
+
+  const handleThumbPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    setIsDraggingThumb(false);
+    try {
+      (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+    } catch {}
+  };
+
+  // ── RENDER CARD HELPER (WITH VELOCITY SKEW & WATERMARK INDEX) ──
   const renderCard = (award: AwardItem, idx: number) => {
     const theme = PLAQUE_THEMES[award.metal];
     const isMerwin = award.id === 'merwin';
@@ -418,7 +502,11 @@ export default function AwardsSection() {
       return (
         <div
           key={award.id}
-          className="w-[88vw] sm:w-[680px] md:w-[740px] shrink-0 rounded-[28px] bg-[#070913] border border-[#d4af37]/45 shadow-[0_20px_50px_rgba(0,0,0,0.9)] flex flex-col justify-between relative overflow-hidden group transition-all duration-300"
+          style={{
+            transform: `skewX(${-velocitySkew}deg)`,
+            transition: 'transform 0.15s cubic-bezier(0.16, 1, 0.3, 1)',
+          }}
+          className="w-[88vw] sm:w-[680px] md:w-[740px] shrink-0 rounded-[28px] bg-[#070913] border border-[#d4af37]/45 shadow-[0_20px_50px_rgba(0,0,0,0.9)] flex flex-col justify-between relative overflow-hidden group select-none"
         >
           {/* Subtle Luminous Watermark Number */}
           <span className="absolute -top-4 -right-1 text-[95px] font-display font-black text-amber-400/[0.04] select-none pointer-events-none group-hover:text-amber-400/[0.08] transition-colors leading-none">
@@ -504,7 +592,11 @@ export default function AwardsSection() {
     return (
       <div
         key={award.id}
-        className={`w-[78vw] sm:w-[380px] md:w-[400px] shrink-0 rounded-[26px] bg-[#070912] border ${theme.border} shadow-[0_15px_40px_rgba(0,0,0,0.8)] flex flex-col justify-between relative overflow-hidden group hover:-translate-y-1.5 transition-all duration-300`}
+        style={{
+          transform: `skewX(${-velocitySkew}deg)`,
+          transition: 'transform 0.15s cubic-bezier(0.16, 1, 0.3, 1)',
+        }}
+        className={`w-[78vw] sm:w-[380px] md:w-[400px] shrink-0 rounded-[26px] bg-[#070912] border ${theme.border} shadow-[0_15px_40px_rgba(0,0,0,0.8)] flex flex-col justify-between relative overflow-hidden group hover:-translate-y-1.5 transition-all duration-300 select-none`}
       >
         {/* Subtle Luminous Watermark Number */}
         <span className="absolute -top-3 -right-1 text-[85px] font-display font-black text-white/[0.025] select-none pointer-events-none group-hover:text-white/[0.06] transition-colors leading-none">
@@ -570,13 +662,8 @@ export default function AwardsSection() {
 
   return (
     <section
-      ref={containerRef}
       id="awards"
-      className={
-        isMobile
-          ? 'w-full py-12 bg-[#04060a] text-[#f4f4f7] relative overflow-hidden border-b border-white/[0.08]'
-          : 'relative h-[260vh] bg-[#04060a] text-[#f4f4f7]'
-      }
+      className="w-full py-12 sm:py-16 bg-[#04060a] text-[#f4f4f7] relative overflow-hidden border-b border-white/[0.08]"
     >
       <style jsx global>{`
         .awards-full-runway::-webkit-scrollbar {
@@ -601,23 +688,19 @@ export default function AwardsSection() {
         }
       `}</style>
 
-      {/* ── STICKY PINNED FULL-SCREEN CONTAINER (DESKTOP) ── */}
+      {/* Dynamic ambient optical spotlight tracking horizontal progress */}
       <div
-        className={
-          isMobile
-            ? 'w-full space-y-6 relative z-10'
-            : 'sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between py-6 sm:py-8 border-b border-white/[0.08] z-10 select-none'
-        }
-      >
-        {/* Dynamic ambient optical spotlight tracking active scroll */}
-        <motion.div
-          style={{ left: isMobile ? '50%' : spotlightX }}
-          className="absolute top-1/3 -translate-y-1/2 w-[650px] h-[450px] bg-amber-500/[0.035] rounded-full blur-[170px] pointer-events-none"
-        />
-        <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[350px] bg-sky-500/[0.03] rounded-full blur-[160px] pointer-events-none" />
+        style={{
+          left: `${15 + scrollProgress * 70}%`,
+          transition: 'left 0.2s ease-out',
+        }}
+        className="absolute top-1/3 -translate-y-1/2 w-[650px] h-[450px] bg-amber-500/[0.035] rounded-full blur-[170px] pointer-events-none"
+      />
+      <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[350px] bg-sky-500/[0.03] rounded-full blur-[160px] pointer-events-none" />
 
-        {/* ── CLEAN FULL-WIDTH HEADER WITH LIVE GLIDE TELEMETRY ── */}
-        <div className="px-6 sm:px-12 md:px-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/[0.08] w-full shrink-0">
+      <div className="w-full space-y-6 relative z-10">
+        {/* ── CLEAN FULL-WIDTH HEADER WITH LIVE RUNWAY TELEMETRY ── */}
+        <div className="px-6 sm:px-12 md:px-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/[0.08]">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
@@ -629,49 +712,71 @@ export default function AwardsSection() {
               Awards &amp; Honours
             </h2>
             <p className="text-xs sm:text-sm text-white/60 font-sans leading-relaxed max-w-2xl">
-              Scroll down to glide through 25 years of recognized IEEE engineering achievements, global scholarships, and branch leadership excellence.
+              Scroll down or swipe horizontally to glide through 25 years of recognized IEEE engineering achievements, global scholarships, and branch leadership excellence.
             </p>
           </div>
 
           <div className="hidden sm:flex items-center gap-3 shrink-0">
             <span className="text-[10px] font-mono text-white/40 uppercase tracking-widest">
-              Live Runway • {progressPercent}%
+              Live Runway • {Math.round(scrollProgress * 100)}%
             </span>
             <div className="w-32 sm:w-44 h-1 rounded-full bg-white/10 overflow-hidden">
-              <motion.div
-                style={{ scaleX: smoothProgress, transformOrigin: 'left' }}
-                className="h-full bg-gradient-to-r from-amber-400 via-amber-300 to-sky-400"
+              <div
+                style={{ width: `${scrollProgress * 100}%` }}
+                className="h-full bg-gradient-to-r from-amber-400 via-amber-300 to-sky-400 transition-all duration-75"
               />
             </div>
           </div>
         </div>
 
-        {/* ── CONTINUOUS SCROLL-LINKED HORIZONTAL AWARDS RUNWAY ── */}
+        {/* ── FULL-SCREEN DUAL-MODE HORIZONTAL RUNWAY ── */}
         <div
-          className={
-            isMobile
-              ? 'awards-full-runway flex items-stretch gap-6 overflow-x-auto pt-2 pb-6 px-6 scroll-smooth select-none w-full'
-              : 'relative w-full my-auto overflow-hidden py-3 z-10'
-          }
-          style={{ perspective: isMobile ? undefined : '1200px' }}
+          ref={runwayRef}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUpOrLeave}
+          onMouseLeave={handleMouseUpOrLeave}
+          className="awards-full-runway flex items-stretch gap-6 sm:gap-7 overflow-x-auto overflow-y-hidden pt-2 pb-6 px-6 sm:px-12 md:px-16 scroll-smooth select-none w-full cursor-grab active:cursor-grabbing"
+          style={{ perspective: '1200px' }}
         >
-          {isMobile ? (
-            AWARDS_DATA.map((award, idx) => renderCard(award, idx))
-          ) : (
-            <motion.div
-              ref={trackRef}
-              style={{ x, skewX: smoothSkew }}
-              className="flex items-stretch gap-6 sm:gap-7 px-6 sm:px-12 md:px-16 will-change-transform"
-            >
-              {AWARDS_DATA.map((award, idx) => renderCard(award, idx))}
-            </motion.div>
-          )}
+          {AWARDS_DATA.map((award, idx) => renderCard(award, idx))}
         </div>
 
-        {/* Subtle bottom telemetry signature */}
-        <div className="px-6 sm:px-12 md:px-16 flex items-center justify-between text-[9px] font-mono text-white/30 tracking-widest uppercase pb-1 shrink-0">
-          <span>NISB ARCHITECTURAL MONOLITH ARCHIVE // 21 DISTINCTIONS</span>
-          <span>SCROLL DOWN TO TRAVERSE RUNWAY ➔</span>
+        {/* ── INTERACTIVE DUAL-SCROLL CONTROL BAR ── */}
+        <div className="px-6 sm:px-12 md:px-16 pb-1 w-full flex items-center justify-between gap-6 z-20 select-none">
+          <div className="flex items-center gap-2 text-[10px] font-mono text-white/40 uppercase tracking-widest shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+            <span className="hidden sm:inline">DUAL-MODE RUNWAY</span>
+            <span className="text-white/20">|</span>
+            <span className="text-amber-300/80">SCROLL DOWN OR DRAG TO EXPLORE</span>
+          </div>
+
+          {/* Interactive Draggable Horizontal Scrollbar */}
+          <div
+            ref={scrollbarTrackRef}
+            onClick={handleTrackClick}
+            className="relative flex-1 max-w-xl h-2.5 rounded-full bg-white/10 hover:bg-white/15 transition-colors cursor-pointer border border-white/10 overflow-hidden"
+            title="Click or drag to scrub horizontally across all 21 distinctions"
+          >
+            {/* Draggable Gold / Amber Scrubber Thumb */}
+            <div
+              onPointerDown={handleThumbPointerDown}
+              onPointerMove={handleThumbPointerMove}
+              onPointerUp={handleThumbPointerUp}
+              style={{
+                width: `${thumbWidthPercent}%`,
+                left: `${scrollProgress * (100 - thumbWidthPercent)}%`,
+              }}
+              className={`absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-200 shadow-[0_0_14px_rgba(245,158,11,0.7)] cursor-grab active:cursor-grabbing transition-all ${
+                isDraggingThumb ? 'brightness-125' : ''
+              }`}
+            />
+          </div>
+
+          <div className="text-[10px] font-mono text-white/50 tracking-widest shrink-0">
+            <span className="text-amber-300 font-bold">{Math.round(scrollProgress * 100)}%</span>
+            <span className="text-white/30 ml-1.5 hidden md:inline">// 21 DISTINCTIONS</span>
+          </div>
         </div>
       </div>
     </section>

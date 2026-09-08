@@ -204,11 +204,11 @@ export function MobileNavbarThemeDial() {
 
   return (
     <>
-      {/* ── MOBILE NAVBAR TRIGGER BUTTON (CENTER OF NAVBAR) ── */}
+      {/* ── MOBILE NAVBAR TRIGGER BUTTON (CENTER OF NAVBAR - STRICTLY MOBILE ONLY) ── */}
       <button
         onClick={(e) => { e.stopPropagation(); setIsOpen((v) => !v); }}
         aria-label="Select Color Theme"
-        className="relative rounded-lg bg-[#030810]/90 border backdrop-blur-xl flex items-center overflow-hidden transition-all duration-300 active:scale-95 cursor-pointer"
+        className="lg:hidden relative rounded-lg bg-[#030810]/90 border backdrop-blur-xl flex items-center overflow-hidden transition-all duration-300 active:scale-95 cursor-pointer"
         style={{
           boxShadow: `0 0 18px -4px ${currentTheme.glow}`,
           borderColor: currentTheme.hex,
@@ -245,7 +245,7 @@ export function MobileNavbarThemeDial() {
       </button>
 
 
-      {/* ── LEFT-SIDE RIGHTWARD PIANO FAN (FIXED, FULLY VISIBLE) ── */}
+      {/* ── LEFT-SIDE RIGHTWARD PIANO FAN (FIXED, STRICTLY MOBILE ONLY) ── */}
       <AnimatePresence>
         {isOpen && (
           <>
@@ -255,7 +255,7 @@ export function MobileNavbarThemeDial() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-[1000] bg-black/30 backdrop-blur-[2px]"
+              className="lg:hidden fixed inset-0 z-[1000] bg-black/30 backdrop-blur-[2px]"
               onClick={() => { setIsOpen(false); setHoveredKeyIndex(null); }}
             />
 
@@ -265,7 +265,7 @@ export function MobileNavbarThemeDial() {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: -24, scale: 0.9 }}
               transition={{ type: 'spring', damping: 24, stiffness: 320 }}
-              className="fixed left-0 top-1/2 -translate-y-1/2 z-[1001] bg-transparent pointer-events-auto"
+              className="lg:hidden fixed left-0 top-1/2 -translate-y-1/2 z-[1001] bg-transparent pointer-events-auto"
               style={{ padding: '24px 20px 24px 0' }}
             >
               <svg
