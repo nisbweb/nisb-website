@@ -643,46 +643,6 @@ export default function CinematicEventsSection() {
                 )}
               </AnimatePresence>
             </div>
-
-            {/* Quick Event Coverflow Ribbon */}
-            {filteredEvents.length > 1 && (
-              <div className="space-y-2 pt-2">
-                <div className="flex items-center justify-between text-[11px] font-mono text-white/50 px-1">
-                  <span>EVENTS TIMELINE</span>
-                  <span>{currentIndex + 1} OF {filteredEvents.length}</span>
-                </div>
-                <div className="flex items-center gap-3 overflow-x-auto py-2 px-1 scrollbar-none">
-                  {filteredEvents.slice(0, 15).map((evt, idx) => {
-                    const isSelected = idx === currentIndex;
-                    return (
-                      <button
-                        key={evt.id || idx}
-                        onClick={() => {
-                          setSlideDirection(idx > currentIndex ? 1 : -1);
-                          setCurrentIndex(idx);
-                        }}
-                        className={`shrink-0 flex items-center gap-3 p-2 pr-4 rounded-2xl border transition-all duration-300 text-left ${
-                          isSelected
-                            ? 'bg-white/15 border-[var(--accent)] shadow-[0_0_20px_var(--accent-glow)] scale-105'
-                            : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20 opacity-60 hover:opacity-100'
-                        }`}
-                      >
-                        <img
-                          src={evt.image}
-                          alt=""
-                          className="w-10 h-10 rounded-xl object-cover shrink-0"
-                          loading="lazy"
-                        />
-                        <div className="font-mono text-xs max-w-[130px]">
-                          <p className="text-[10px] text-[var(--accent)] font-bold truncate">{evt.date}</p>
-                          <p className="text-white font-bold truncate text-[11px]">{evt.title}</p>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
           </div>
         )}
 
