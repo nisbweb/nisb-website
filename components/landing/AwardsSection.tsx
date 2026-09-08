@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState, useEffect, useCallback } from 'react';
+import React, { useRef } from 'react';
 
 export interface AwardItem {
   id: string;
@@ -348,95 +348,42 @@ const PLAQUE_THEMES = {
 
 export default function AwardsSection() {
   const runwayRef = useRef<HTMLDivElement>(null);
-  const scrollbarTrackRef = useRef<HTMLDivElement>(null);
-
-  const [scrollRatio, setScrollRatio] = useState(0);
-  const [thumbWidthRatio, setThumbWidthRatio] = useState(0.2);
-  const [isDraggingThumb, setIsDraggingThumb] = useState(false);
-  const dragStartX = useRef(0);
-  const dragStartScroll = useRef(0);
-
-  // Update scrollbar position on scroll
-  const handleScroll = useCallback(() => {
-    if (!runwayRef.current) return;
-    const { scrollLeft, scrollWidth, clientWidth } = runwayRef.current;
-    const maxScroll = scrollWidth - clientWidth;
-    if (maxScroll > 0) {
-      setScrollRatio(scrollLeft / maxScroll);
-      setThumbWidthRatio(Math.max(0.12, clientWidth / scrollWidth));
-    }
-  }, []);
-
-  useEffect(() => {
-    const el = runwayRef.current;
-    if (!el) return;
-    handleScroll();
-    el.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
-    return () => {
-      el.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-    };
-  }, [handleScroll]);
-
-  // Click on scrollbar track to jump
-  const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!scrollbarTrackRef.current || !runwayRef.current) return;
-    const rect = scrollbarTrackRef.current.getBoundingClientRect();
-    const clickRatio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    const maxScroll = runwayRef.current.scrollWidth - runwayRef.current.clientWidth;
-    runwayRef.current.scrollTo({
-      left: clickRatio * maxScroll,
-      behavior: 'smooth',
-    });
-  };
-
-  // Drag scrollbar thumb with pointer
-  const handleThumbPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    e.stopPropagation();
-    setIsDraggingThumb(true);
-    dragStartX.current = e.clientX;
-    dragStartScroll.current = runwayRef.current?.scrollLeft || 0;
-    try {
-      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    } catch {}
-  };
-
-  const handleThumbPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingThumb || !scrollbarTrackRef.current || !runwayRef.current) return;
-    const trackWidth = scrollbarTrackRef.current.clientWidth;
-    const maxScroll = runwayRef.current.scrollWidth - runwayRef.current.clientWidth;
-    const deltaX = e.clientX - dragStartX.current;
-    const deltaRatio = deltaX / trackWidth;
-    runwayRef.current.scrollLeft = dragStartScroll.current + deltaRatio * maxScroll;
-  };
-
-  const handleThumbPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    setIsDraggingThumb(false);
-    try {
-      (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
-    } catch {}
-  };
-
-  // Smooth slide buttons
-  const slideRunway = (direction: 'left' | 'right') => {
-    if (!runwayRef.current) return;
-    const scrollAmount = direction === 'left' ? -480 : 480;
-    runwayRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-  };
 
   return (
     <section
       id="awards"
-      className="premium-section py-14 sm:py-20 bg-[#04060a] text-[#f4f4f7] relative overflow-hidden border-b border-white/[0.08]"
+      className="w-full py-12 sm:py-16 bg-[#04060a] text-[#f4f4f7] relative overflow-hidden border-b border-white/[0.08]"
     >
+      <style jsx global>{`
+        .awards-full-runway::-webkit-scrollbar {
+          height: 6px;
+        }
+        .awards-full-runway::-webkit-scrollbar-track {
+          background: rgba(255, 255, 255, 0.06);
+          border-radius: 9999px;
+          margin: 0 24px;
+        }
+        .awards-full-runway::-webkit-scrollbar-thumb {
+          background: linear-gradient(90deg, #d4af37, #f59e0b);
+          border-radius: 9999px;
+          cursor: grab;
+        }
+        .awards-full-runway::-webkit-scrollbar-thumb:hover {
+          background: #fef08a;
+        }
+        .awards-full-runway {
+          scrollbar-color: #f59e0b rgba(255, 255, 255, 0.06);
+          scrollbar-width: thin;
+        }
+      `}</style>
+
       {/* Ambient optical glow */}
       <div className="absolute top-0 right-1/4 w-[500px] h-[300px] bg-amber-500/[0.03] rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-[500px] h-[300px] bg-sky-500/[0.03] rounded-full blur-[150px] pointer-events-none" />
 
-      <div className="max-w-[94rem] mx-auto space-y-8 px-4 sm:px-8 relative z-10">
-        {/* ── SECTION HEADER & SCROLLBAR CONTROLS ── */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-4 border-b border-white/[0.08]">
+      <div className="w-full space-y-6 relative z-10">
+        {/* ── CLEAN FULL-WIDTH HEADER (NO SCROLLBAR TEXT / NO BUTTONS) ── */}
+        <div className="px-6 sm:px-12 md:px-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/[0.08]">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
@@ -447,74 +394,16 @@ export default function AwardsSection() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase font-display tracking-tight text-white leading-none">
               Awards &amp; Honours
             </h2>
-            <p className="text-xs sm:text-sm text-white/60 font-sans leading-relaxed max-w-xl">
+            <p className="text-xs sm:text-sm text-white/60 font-sans leading-relaxed max-w-2xl">
               Scroll through 25 years of recognized IEEE engineering achievements, global scholarships, and branch leadership excellence.
             </p>
           </div>
-
-          {/* ── INTERACTIVE HORIZONTAL SCROLLBAR & ARROW CONTROLS ── */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 self-stretch lg:self-end">
-            {/* Draggable Custom Scrollbar Track */}
-            <div className="space-y-1.5 w-full sm:w-72 md:w-80">
-              <div className="flex items-center justify-between text-[10px] font-mono text-white/50">
-                <span>SCROLLBAR SCRUBBER</span>
-                <span className="text-amber-300 font-bold">21 Distinctions</span>
-              </div>
-
-              <div
-                ref={scrollbarTrackRef}
-                onClick={handleTrackClick}
-                className="relative h-2.5 rounded-full bg-white/10 hover:bg-white/15 transition-colors cursor-pointer border border-white/10 overflow-hidden"
-                title="Click or drag to scrub through awards"
-              >
-                {/* Draggable Metallic Scrollbar Thumb */}
-                <div
-                  onPointerDown={handleThumbPointerDown}
-                  onPointerMove={handleThumbPointerMove}
-                  onPointerUp={handleThumbPointerUp}
-                  onPointerCancel={handleThumbPointerUp}
-                  style={{
-                    width: `${Math.max(16, thumbWidthRatio * 100)}%`,
-                    left: `${scrollRatio * (100 - Math.max(16, thumbWidthRatio * 100))}%`,
-                  }}
-                  className={`absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-200 shadow-[0_0_12px_rgba(245,158,11,0.6)] cursor-grab active:cursor-grabbing transition-shadow ${
-                    isDraggingThumb ? 'brightness-125' : ''
-                  }`}
-                />
-              </div>
-            </div>
-
-            {/* Previous / Next Arrow Quick Buttons */}
-            <div className="flex items-center gap-2 self-end sm:self-auto">
-              <button
-                onClick={() => slideRunway('left')}
-                className="w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 text-white flex items-center justify-center transition-all active:scale-95"
-                title="Scroll Left"
-                aria-label="Scroll Left"
-              >
-                ←
-              </button>
-              <button
-                onClick={() => slideRunway('right')}
-                className="w-10 h-10 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold flex items-center justify-center transition-all active:scale-95 shadow-md shadow-amber-400/20"
-                title="Scroll Right"
-                aria-label="Scroll Right"
-              >
-                ➔
-              </button>
-            </div>
-          </div>
         </div>
 
-        {/* ── THE HORIZONTAL AWARDS RUNWAY (NATIVE HORIZONTAL SCROLL + DRAGGABLE) ── */}
+        {/* ── FULL-SCREEN HORIZONTAL AWARDS RUNWAY ── */}
         <div
           ref={runwayRef}
-          className="flex items-stretch gap-6 sm:gap-7 overflow-x-auto overflow-y-hidden py-4 px-1 scroll-smooth scrollbar-none will-change-transform select-none"
-          style={{
-            scrollbarWidth: 'none',
-            msOverflowStyle: 'none',
-            WebkitOverflowScrolling: 'touch',
-          }}
+          className="awards-full-runway flex items-stretch gap-6 sm:gap-7 overflow-x-auto overflow-y-hidden pt-2 pb-6 px-6 sm:px-12 md:px-16 scroll-smooth select-none w-full"
         >
           {AWARDS_DATA.map((award, idx) => {
             const theme = PLAQUE_THEMES[award.metal];
@@ -685,35 +574,6 @@ export default function AwardsSection() {
               </div>
             );
           })}
-        </div>
-
-        {/* ── BASE CONTINUOUS TICKER STRIP ── */}
-        <div className="relative overflow-hidden py-2.5 border-y border-white/[0.06] bg-black/20 w-full rounded-xl">
-          <div className="flex items-center gap-8 whitespace-nowrap animate-[marquee_32s_linear_infinite]">
-            {[
-              'RICHARD E. MERWIN GLOBAL SCHOLARSHIP RECIPIENTS',
-              '•',
-              'OUTSTANDING LARGE STUDENT BRANCH BANGALORE SECTION',
-              '•',
-              'BEST STUDENT BRANCH CHAPTER CASS 2024',
-              '•',
-              'BEST STUDENT BRANCH CHAPTER GRSS 2024',
-              '•',
-              'OUTSTANDING STUDENT BRANCH CHAPTER CS 2025',
-              '•',
-              'TOP 25 STUDENT BRANCH BANGALORE SECTION',
-              '•',
-              '25+ YEARS OF CONTINUOUS RECOGNIZED ENGINEERING DISTINCTION',
-              '•',
-            ].map((text, idx) => (
-              <span
-                key={idx}
-                className="text-[10px] font-mono font-medium tracking-[0.25em] text-white/35 uppercase"
-              >
-                {text}
-              </span>
-            ))}
-          </div>
         </div>
       </div>
     </section>
