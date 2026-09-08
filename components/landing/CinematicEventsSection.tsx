@@ -382,7 +382,7 @@ export default function CinematicEventsSection() {
   return (
     <section
       id="events"
-      className="premium-section py-20 bg-[var(--void)] text-[var(--star-white)] relative overflow-hidden border-b border-[var(--border-main)]"
+      className="premium-section pt-8 pb-20 bg-[var(--void)] text-[var(--star-white)] relative overflow-hidden border-b border-[var(--border-main)]"
     >
       <div className="max-w-[88rem] mx-auto space-y-10 px-4 md:px-12 relative z-10">
 

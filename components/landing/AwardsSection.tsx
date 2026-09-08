@@ -362,8 +362,8 @@ export default function AwardsSection() {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 90,
-    damping: 26,
+    stiffness: 220,
+    damping: 28,
     restDelta: 0.0005,
   });
 
@@ -374,10 +374,10 @@ export default function AwardsSection() {
     <section
       ref={containerRef}
       id="awards"
-      className="relative h-[210vh] bg-[#04060a] text-[#f4f4f7]"
+      className="relative h-[125vh] bg-[#04060a] text-[#f4f4f7]"
     >
       {/* ── STICKY FULLSCREEN RUNWAY STAGE ── */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between py-6 sm:py-8 select-none border-b border-white/[0.08]">
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between py-5 sm:py-7 select-none border-b border-white/[0.08]">
         {/* Subtle Ambient Atmosphere */}
         <div className="absolute top-0 right-1/4 w-[600px] h-[300px] bg-amber-500/[0.025] rounded-full blur-[160px] pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 w-[600px] h-[300px] bg-sky-500/[0.025] rounded-full blur-[160px] pointer-events-none" />
