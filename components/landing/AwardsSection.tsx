@@ -454,7 +454,7 @@ export default function AwardsSection() {
 
 
 
-  // ── RENDER CARD HELPER (WITH VELOCITY SKEW & WATERMARK INDEX) ──
+  // ── RENDER CARD HELPER (WITH VELOCITY SKEW & BOTTOM-CORNER INDEX) ──
   const renderCard = (award: AwardItem, idx: number) => {
     const theme = PLAQUE_THEMES[award.metal];
     const isMerwin = award.id === 'merwin';
@@ -470,80 +470,61 @@ export default function AwardsSection() {
             transform: `skewX(${-velocitySkew}deg)`,
             transition: 'transform 0.15s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
-          className="w-[88vw] sm:w-[680px] md:w-[740px] shrink-0 rounded-[28px] bg-[#070913] border border-[#d4af37]/45 shadow-[0_20px_50px_rgba(0,0,0,0.9)] flex flex-col justify-between relative overflow-hidden group select-none"
+          className="w-[88vw] sm:w-[500px] md:w-[520px] shrink-0 rounded-[24px] bg-[#070913] border border-[#d4af37]/45 shadow-[0_12px_40px_rgba(0,0,0,0.85)] relative overflow-hidden group select-none flex flex-col justify-between"
         >
-          {/* Subtle Luminous Watermark Number */}
-          <span className="absolute -top-4 -right-1 text-[95px] font-display font-black text-amber-400/[0.04] select-none pointer-events-none group-hover:text-amber-400/[0.08] transition-colors leading-none">
+          {/* Subtle Corner Watermark Number */}
+          <span className="absolute bottom-2 right-3 text-[46px] font-display font-black text-amber-400/[0.04] select-none pointer-events-none group-hover:text-amber-400/[0.08] transition-colors leading-none">
             01
           </span>
 
-          <div className="p-7 sm:p-8 space-y-6 relative z-10 flex-1 flex flex-col justify-between">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between gap-4">
-                <span className="px-3 py-1 rounded-md text-[10px] font-mono font-black tracking-widest uppercase bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#fef08a]">
-                  ★ {award.category}
-                </span>
+          <div className="p-6 sm:p-7 space-y-3.5 relative z-10">
+            <div className="flex items-center justify-between gap-4">
 
-                <span className="text-2xl font-black font-display text-[#d4af37]/90 tracking-tighter">
-                  {award.year}
-                </span>
-              </div>
 
-              <div>
-                <h3 className="text-2xl sm:text-3xl font-black font-display uppercase tracking-tight text-white leading-tight">
-                  {award.title}
-                </h3>
-                <p className="text-xs font-mono text-[#fef08a]/80 mt-1 font-semibold">
-                  {award.issuer}
-                </p>
-              </div>
-
-              <p className="text-xs sm:text-sm text-white/70 font-sans leading-relaxed">
-                {award.description}
-              </p>
-
-              {/* All 5 Merwin Laureates Stamped as Official Metal Nameplates */}
-              <div className="pt-2 space-y-2">
-                <div className="flex items-center justify-between text-[10px] font-mono text-white/40 uppercase tracking-widest">
-                  <span>Official Laureate Register</span>
-                  <span className="text-[#fef08a] font-bold">5 Awardees</span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {award.honourees?.map((laureate, lIdx) => {
-                    const [name, role] = laureate.split(' — ');
-                    return (
-                      <div
-                        key={lIdx}
-                        className="px-3.5 py-2 rounded-xl bg-black/40 border border-[#d4af37]/25 hover:border-[#d4af37]/60 hover:bg-[#d4af37]/10 transition-all flex items-center justify-between gap-2"
-                      >
-                        <div className="truncate">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-[#f59e0b] text-xs">★</span>
-                            <span className="text-xs font-bold text-white tracking-tight">
-                              {name}
-                            </span>
-                          </div>
-                          <p className="text-[10px] font-mono text-white/50 pl-3.5 truncate">
-                            {role}
-                          </p>
-                        </div>
-                        <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-white/10 text-white/70 shrink-0">
-                          #{lIdx + 1}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+              <span className="text-xl font-black font-display text-[#d4af37] tracking-tighter">
+                {award.year}
+              </span>
             </div>
 
-            {/* Plaque Base Seal */}
-            <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono text-white/40">
-              <span className="text-[#d4af37] font-bold tracking-widest uppercase">
-                ✦ IEEE Computer Society International Sovereign Honour
-              </span>
-              <span>NISB ARCHIVE</span>
+            <div>
+              <h3 className="text-xl sm:text-2xl font-black font-display uppercase tracking-tight text-white leading-tight">
+                {award.title}
+              </h3>
+              <p className="text-xs font-mono text-[#fef08a]/80 mt-1 font-semibold">
+                {award.issuer}
+              </p>
+            </div>
+
+            <p className="text-xs text-white/70 font-sans leading-relaxed">
+              {award.description}
+            </p>
+
+            {/* All 5 Merwin Laureates as Sleek Metal Chips */}
+            <div className="pt-1.5 space-y-2">
+              <div className="flex items-center justify-between text-[10px] font-mono text-amber-300/80 uppercase tracking-widest font-bold">
+                <span>Official Laureates</span>
+                <span className="text-amber-400">5 Honourees</span>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {award.honourees?.map((laureate, lIdx) => {
+                  const [name, role] = laureate.split(' — ');
+                  return (
+                    <div
+                      key={lIdx}
+                      className="px-2.5 py-1 rounded-lg bg-black/60 border border-[#d4af37]/30 hover:border-[#d4af37]/60 hover:bg-[#d4af37]/10 transition-all flex items-center gap-1.5"
+                    >
+                      <span className="text-[#f59e0b] text-[10px]">★</span>
+                      <span className="text-xs font-bold text-white tracking-tight">
+                        {name}
+                      </span>
+                      <span className="text-[10px] font-mono text-amber-300/70">
+                        {role.replace('CS Chairperson ', '').replace('CS Secretary ', '')}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -560,34 +541,28 @@ export default function AwardsSection() {
           transform: `skewX(${-velocitySkew}deg)`,
           transition: 'transform 0.15s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
-        className={`w-[78vw] sm:w-[380px] md:w-[400px] shrink-0 rounded-[26px] bg-[#070912] border ${theme.border} shadow-[0_15px_40px_rgba(0,0,0,0.8)] flex flex-col justify-between relative overflow-hidden group hover:-translate-y-1.5 transition-all duration-300 select-none`}
+        className={`w-[82vw] sm:w-[360px] md:w-[380px] shrink-0 rounded-[22px] bg-gradient-to-b from-[#0a0d18] to-[#05070d] border ${theme.border} shadow-[0_12px_35px_rgba(0,0,0,0.75)] flex flex-col justify-between relative overflow-hidden group hover:-translate-y-1.5 transition-all duration-300 select-none`}
       >
-        {/* Subtle Luminous Watermark Number */}
-        <span className="absolute -top-3 -right-1 text-[85px] font-display font-black text-white/[0.025] select-none pointer-events-none group-hover:text-white/[0.06] transition-colors leading-none">
+        {/* Subtle Corner Watermark Number */}
+        <span className="absolute bottom-2 right-3 text-[44px] font-display font-black text-white/[0.03] select-none pointer-events-none group-hover:text-white/[0.07] transition-colors leading-none">
           {String(idx + 1).padStart(2, '0')}
         </span>
 
         {/* Plaque Content */}
-        <div className="p-6 sm:p-7 space-y-4 flex-1 flex flex-col justify-between relative z-10">
+        <div className="p-6 sm:p-7 space-y-3.5 relative z-10 flex-1 flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className={`px-2.5 py-0.5 rounded text-[9px] font-mono font-bold tracking-widest uppercase border ${theme.specPill}`}>
-                {award.category}
-              </span>
+
 
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-white/50">{award.year}</span>
+                <span className="text-xs font-mono font-bold text-white/60">{award.year}</span>
                 {/* Stamped Medallion Relief Icon */}
-                <div className={`w-8 h-8 rounded-xl ${theme.medallionBg} border flex items-center justify-center shadow-sm`}>
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 2l2.4 4.86L20 7.64l-3.6 3.51.85 4.96L12 13.77l-4.25 2.34.85-4.96L5 7.64l5.6-.78L12 2z" />
-                  </svg>
-                </div>
+
               </div>
             </div>
 
             <div>
-              <h4 className="text-xl font-black font-display uppercase tracking-tight text-white leading-tight group-hover:text-amber-100 transition-colors">
+              <h4 className="text-lg sm:text-xl font-bold font-display uppercase tracking-tight text-white leading-snug group-hover:text-amber-100 transition-colors">
                 {award.title}
               </h4>
               <p className="text-xs font-mono text-white/50 mt-1 flex items-center gap-1.5">
@@ -600,24 +575,30 @@ export default function AwardsSection() {
               {award.description}
             </p>
 
-            {/* Stamped Recipient Nameplate */}
-            {award.honourees && award.honourees.length > 0 && (
-              <div className="pt-2 border-t border-white/[0.08]">
-                <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-white/40 font-bold block mb-1">
-                  Stamped Recipient:
-                </span>
-                <div className="text-[11px] font-mono text-white/90 bg-black/40 border border-white/10 px-3 py-1.5 rounded-xl flex items-center gap-2">
-                  <span className="text-amber-400">✦</span>
-                  <span className="truncate">{award.honourees.join(', ')}</span>
+            {/* Distinction Scope or Recipient Nameplate */}
+            <div className="pt-2">
+              {award.honourees && award.honourees.length > 0 ? (
+                <div>
+                  <span className="text-[8.5px] font-mono uppercase tracking-[0.2em] text-white/40 font-bold block mb-1">
+                    Recipient:
+                  </span>
+                  <div className="text-[11px] font-mono text-white/90 bg-black/40 border border-white/10 px-3 py-1.5 rounded-xl inline-flex items-center gap-2 max-w-full">
+                    <span className="text-amber-400 text-xs shrink-0">✦</span>
+                    <span className="truncate">{award.honourees.join(', ')}</span>
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
-
-          {/* Plaque Base Seal */}
-          <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between text-[9px] font-mono text-white/40">
-            <span className="uppercase tracking-widest font-medium">IEEE NISB // ARCHIVE</span>
-            <span className="group-hover:translate-x-1 transition-transform text-white/70">➔</span>
+              ) : (
+                <div>
+                  <span className="text-[8.5px] font-mono uppercase tracking-[0.2em] text-white/40 font-bold block mb-1">
+                    Recognition Scope:
+                  </span>
+                  <div className="text-[11px] font-mono text-white/70 bg-white/[0.03] border border-white/10 px-3 py-1.5 rounded-xl inline-flex items-center gap-2 max-w-full">
+                    <span className="text-amber-400/80 text-xs shrink-0">❖</span>
+                    <span className="truncate">IEEE Student Branch Distinction</span>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -667,10 +648,7 @@ export default function AwardsSection() {
         <div className="px-6 sm:px-12 md:px-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/[0.08]">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-              <span className="text-[10px] font-mono font-bold tracking-[0.3em] uppercase text-amber-300">
-                Hall of Distinction • 1999–2026
-              </span>
+
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase font-display tracking-tight text-white leading-none">
               Awards &amp; Honours
@@ -681,9 +659,7 @@ export default function AwardsSection() {
           </div>
 
           <div className="hidden sm:flex items-center gap-3 shrink-0">
-            <span className="text-[10px] font-mono text-white/40 uppercase tracking-widest">
-              Live Runway • {Math.round(scrollProgress * 100)}%
-            </span>
+
             <div className="w-32 sm:w-44 h-1 rounded-full bg-white/10 overflow-hidden">
               <div
                 style={{ width: `${scrollProgress * 100}%` }}
