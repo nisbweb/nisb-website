@@ -25,7 +25,7 @@ function SolarBackground() {
       <div className="hidden md:block absolute -bottom-[10%] -left-[10%] w-[50vw] h-[50vw] rounded-full bg-[#ffffff]/[0.02] blur-[120px]" />
 
       {/* Film Grain (desktop only to prevent mobile compositor blend thrashing) */}
-      <div className="hidden md:block absolute inset-0 opacity-[0.08] pointer-events-none mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+      <div className="hidden md:block absolute inset-0 opacity-[0.08] pointer-events-none mix-blend-overlay bg-[url('/noise.svg')]" />
     </div>
   );
 }
@@ -145,7 +145,7 @@ export default function SolarLegacySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '200px' }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--border-main)] bg-[var(--card-bg)] shadow-[0_30px_70px_rgba(0,0,0,0.9),0_0_50px_var(--accent-glow)] group hover:border-[var(--accent)]/60 transition-all duration-700"
+          className="relative w-full rounded-xl sm:rounded-2xl overflow-hidden border border-[var(--border-main)] bg-[var(--card-bg)] shadow-[0_30px_70px_rgba(0,0,0,0.9),0_0_50px_var(--accent-glow)] group hover:border-[var(--accent)]/60 transition-all duration-700"
         >
           {/* Ambient Lighting Orbs inside Card */}
           <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[var(--accent)]/15 rounded-full blur-[140px] pointer-events-none" />

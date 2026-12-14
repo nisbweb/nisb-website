@@ -20,6 +20,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       touchMultiplier: 1,
     });
 
+    (window as Window & { __nisbLenis?: Lenis }).__nisbLenis = lenis;
+
     let animId: number;
     function raf(time: number) {
       lenis.raf(time);
@@ -30,6 +32,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
     return () => {
       cancelAnimationFrame(animId);
+      delete (window as Window & { __nisbLenis?: Lenis }).__nisbLenis;
       lenis.destroy();
     };
   }, []);

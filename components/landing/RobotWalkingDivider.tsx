@@ -956,15 +956,10 @@ export default function RobotWalkingDivider({
     <div
       ref={containerRef}
       className={`relative w-full z-10 overflow-hidden select-none cursor-pointer h-[85px] sm:h-[105px] md:h-[120px] group ${className}`}
-      title="Click Astro-Bot for Hyper-Drive Boost! ⚡"
+      title=""
     >
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full block pointer-events-auto" />
 
-      {label && (
-        <div className="absolute top-2 left-6 z-10 opacity-30 group-hover:opacity-70 transition-opacity text-[8px] font-mono tracking-widest uppercase text-white/50 pointer-events-none">
-          {label} • [CLICK_FOR_BOOST]
-        </div>
-      )}
     </div>
   );
 }

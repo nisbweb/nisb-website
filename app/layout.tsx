@@ -1,7 +1,44 @@
 import type { Metadata } from "next";
+import { Space_Grotesk, Syne, Bricolage_Grotesque, Spline_Sans_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import "./cinematic-events.css";
 import "./legacy-scroll.css";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-syne",
+  display: "swap",
+});
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+const splineMono = Spline_Sans_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-spline-mono",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "NISB",
@@ -26,13 +63,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="cyan">
+    <html
+      lang="en"
+      data-theme="cyan"
+      className={`${spaceGrotesk.variable} ${syne.variable} ${bricolage.variable} ${splineMono.variable} ${instrumentSerif.variable}`}
+    >
       <head>
         <link rel="icon" href="/image.png" type="image/png" />
         <link rel="shortcut icon" href="/image.png" />
         <link rel="apple-touch-icon" href="/image.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://lh3.googleusercontent.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
         <link rel="preconnect" href="https://docs.google.com" />

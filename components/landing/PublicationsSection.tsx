@@ -33,31 +33,31 @@ const PUBLICATIONS: PublicationItem[] = [
   {
     title: 'MANAS',
     subtitle: 'NISB Half-Yearly Newsletter',
-    edition: '2025–26 Edition',
+    edition: 'Volume 12',
     cover: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/Manas%2026.png',
     href: 'https://drive.google.com/file/d/1IVuRX4ufSidQTY7JNqsXEw8h_bmfeoib/view',
     desc: "A vibrant compilation of NISB's events, industrial visits, technical workshops, social initiatives, member achievements, and memorable moments from the first half of the year.",
     cta: 'Read Newsletter ↗',
     archives: [
-      { year: '2025–26', url: 'https://drive.google.com/file/d/1IVuRX4ufSidQTY7JNqsXEw8h_bmfeoib/view' },
-      { year: '2024–25', url: 'https://drive.google.com/file/d/1IVuRX4ufSidQTY7JNqsXEw8h_bmfeoib/view' },
-      { year: '2023–24', url: 'https://drive.google.com/file/d/1IVuRX4ufSidQTY7JNqsXEw8h_bmfeoib/view' },
-      { year: '2022–23', url: 'https://drive.google.com/file/d/1IVuRX4ufSidQTY7JNqsXEw8h_bmfeoib/view' },
+      { year: 'Volume 12', url: 'https://drive.google.com/file/d/1IVuRX4ufSidQTY7JNqsXEw8h_bmfeoib/view' },
+      { year: 'Volume 11', url: 'https://drive.google.com/file/d/1IVuRX4ufSidQTY7JNqsXEw8h_bmfeoib/view' },
+      { year: 'Volume 10', url: 'https://drive.google.com/file/d/1IVuRX4ufSidQTY7JNqsXEw8h_bmfeoib/view' },
+      { year: 'Volume 9', url: 'https://drive.google.com/file/d/1IVuRX4ufSidQTY7JNqsXEw8h_bmfeoib/view' },
     ],
   },
   {
     title: 'JIJNASA',
     subtitle: 'NISB Annual Flagship Magazine',
-    edition: 'Vol. 11 Flagship',
+    edition: 'Volume 11 Flagship',
     cover: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/JijnasaVol11frontcover.png',
     href: 'https://tinyurl.com/JIJNASA-2025',
     desc: 'The annual flagship publication celebrating 25+ years of NISB engineering excellence, creative writing, research explorations, and student innovation.',
     cta: 'Read Magazine ↗',
     archives: [
-      { year: 'Vol. 11', url: 'https://tinyurl.com/JIJNASA-2025' },
-      { year: 'Vol. 10', url: 'https://tinyurl.com/JIJNASA-2025' },
-      { year: 'Vol. 9', url: 'https://tinyurl.com/JIJNASA-2025' },
-      { year: 'Vol. 8', url: 'https://tinyurl.com/JIJNASA-2025' },
+      { year: 'Volume 11', url: 'https://tinyurl.com/JIJNASA-2025' },
+      { year: 'Volume 10', url: 'https://tinyurl.com/JIJNASA-2025' },
+      { year: 'Volume 9', url: 'https://tinyurl.com/JIJNASA-2025' },
+      { year: 'Volume 8', url: 'https://tinyurl.com/JIJNASA-2025' },
     ],
   },
 ];
@@ -104,7 +104,7 @@ export default function PublicationsSection() {
             <motion.div
               key={pub.title}
               variants={fadeUp}
-              className="group relative rounded-3xl bg-[#090b10] border border-white/[0.08] hover:border-white/25 overflow-hidden transition-all duration-500 hover:shadow-[0_24px_60px_rgba(0,0,0,0.7)] flex flex-col sm:flex-row"
+              className="group relative rounded-xl bg-[#090b10] border border-white/[0.08] hover:border-white/25 overflow-hidden transition-all duration-500 hover:shadow-[0_24px_60px_rgba(0,0,0,0.7)] flex flex-col sm:flex-row"
             >
               {/* Cover Art Stage */}
               <a
@@ -119,25 +119,25 @@ export default function PublicationsSection() {
                   alt={`${pub.title} Magazine Cover`}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-contain rounded-xl shadow-[0_15px_35px_rgba(0,0,0,0.8)] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="w-full h-full object-contain rounded-lg shadow-[0_15px_35px_rgba(0,0,0,0.8)] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   onError={(e) => {
                     (e.target as HTMLElement).style.display = 'none';
                   }}
                 />
 
                 {/* Edition Pill */}
-                <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-[10px] font-mono text-white/80 font-medium">
+                <div className="absolute top-4 left-4 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/10 text-[10px] font-mono text-white/80 font-medium">
                   {pub.edition}
                 </div>
               </a>
 
               {/* Publication Details */}
-              <div className="w-full sm:w-1/2 p-6 md:p-8 flex flex-col justify-between relative z-10">
-                <div>
+              <div className="w-full sm:w-1/2 min-w-0 p-6 md:p-7 flex flex-col justify-between relative z-10">
+                <div className="min-w-0">
                   <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--accent)] font-semibold block">
                     {pub.subtitle}
                   </span>
-                  <h3 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight mt-1.5 font-display">
+                  <h3 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight mt-1.5 font-display break-words">
                     {pub.title}
                   </h3>
                   <p className="text-xs text-white/60 mt-3 leading-relaxed font-sans">
@@ -157,7 +157,7 @@ export default function PublicationsSection() {
                             href={ed.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-white/25 text-[10px] font-mono text-white/70 hover:text-white transition-colors"
+                            className="px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-white/25 text-[10px] font-mono text-white/70 hover:text-white transition-colors"
                           >
                             {ed.year} ↗
                           </a>
@@ -180,7 +180,7 @@ export default function PublicationsSection() {
                     href={pub.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-8 h-8 rounded-full bg-white/5 group-hover:bg-[var(--accent)] text-white group-hover:text-black flex items-center justify-center transition-all duration-300"
+                    className="w-8 h-8 rounded-lg bg-white/5 group-hover:bg-[var(--accent)] text-white group-hover:text-black flex items-center justify-center transition-all duration-300"
                     aria-label={`Open ${pub.title}`}
                   >
                     <svg className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">

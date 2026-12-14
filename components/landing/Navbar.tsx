@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MobileNavbarThemeDial } from './RadialThemeDial';
+import { navigateWithBrush } from './BrushPageTransition';
 
 const NAV_ROUTES = [
   { label: 'Home', href: '#hero' },
@@ -11,6 +12,7 @@ const NAV_ROUTES = [
   { label: 'Events', href: '#events' },
   { label: 'Activities', href: '#activities' },
   { label: 'Team', href: '#team' },
+  { label: 'NISBits', href: '#nisbits' },
   { label: 'Media', href: '#media' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -34,13 +36,14 @@ export default function Navbar() {
     };
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    label?: string
+  ) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    const targetEl = document.querySelector(href);
-    if (targetEl) {
-      targetEl.scrollIntoView({ behavior: 'smooth' });
-    }
+    navigateWithBrush(href, label);
   };
 
   return (
@@ -84,15 +87,22 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Links (Visible lg+) */}
-          <nav className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
+          <nav className="hidden lg:flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
             {NAV_ROUTES.map(({ label, href }) => (
               <a
                 key={label}
                 href={href}
-                onClick={(e) => handleNavClick(e, href)}
-                className="px-3.5 py-1.5 rounded-full text-xs font-mono tracking-wider uppercase text-white/80 hover:text-white hover:bg-white/10 transition-all hover:scale-105"
+                onClick={(e) => handleNavClick(e, href, label)}
+                className="kinetic-roll-link px-3.5 py-1.5 rounded-full text-xs font-mono tracking-wider uppercase text-white/80 hover:bg-white/10 transition-colors"
               >
-                {label}
+                <span className="kinetic-roll-mask">
+                  <span className="kinetic-roll-track">
+                    <span>{label}</span>
+                    <span aria-hidden="true" className="kinetic-roll-clone">
+                      {label}
+                    </span>
+                  </span>
+                </span>
               </a>
             ))}
           </nav>
@@ -128,105 +138,80 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <>
-            {/* Backdrop Overlay */}
+            {/* Backdrop Overlay (no backdrop-blur for 60fps mobile opening) */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 z-[997] bg-black/75 backdrop-blur-md lg:hidden"
+              className="fixed inset-0 z-[997] bg-black/80 lg:hidden"
             />
 
-            {/* Ultra-Futuristic Glassmorphic Floating Drawer Card */}
+            {/* Fast GPU-Only Floating Drawer Card */}
             <motion.div
-              initial={{ opacity: 0, y: -25, scale: 0.94 }}
+              initial={{ opacity: 0, y: -14, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.94 }}
-              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed top-20 inset-x-0 mx-auto z-[998] w-[92%] max-w-md rounded-3xl bg-[#030914]/95 border border-[var(--accent)]/40 backdrop-blur-3xl p-5 sm:p-6 shadow-[0_30px_100px_rgba(0,0,0,0.95)] lg:hidden flex flex-col gap-5 overflow-hidden"
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed top-20 inset-x-0 mx-auto z-[998] w-[92%] max-w-md rounded-2xl bg-[#050b16]/98 border border-[var(--accent)]/40 p-5 sm:p-6 shadow-2xl lg:hidden flex flex-col gap-4 overflow-hidden will-change-transform"
             >
-              {/* Top Laser Shimmer Line */}
-              <motion.div
-                initial={{ x: '-100%' }}
-                animate={{ x: '100%' }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
-                className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent shadow-[0_0_15px_var(--accent-glow)]"
-              />
-
-              {/* Ambient Glowing Blobs */}
-              <div className="absolute top-0 right-0 w-52 h-52 bg-[var(--accent)]/15 rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-40 h-40 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+              {/* Static Top Accent Hairline */}
+              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent" />
 
               {/* Header Info Bar */}
-              <div className="flex items-center justify-between px-1 pb-3 border-b border-white/10 relative z-10">
+              <div className="flex items-center justify-between px-1 pb-3 border-b border-white/10">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] shadow-[0_0_10px_var(--accent-glow)] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
                   <span className="text-[11px] font-mono uppercase tracking-[0.3em] text-white font-extrabold">
                     NISB <span className="text-[var(--accent)]">INDEX</span>
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent)]/15 border border-[var(--accent)]/30 text-[9px] font-mono text-[var(--accent)] font-bold">
-                    NIE MYSURU
-                  </span>
-                </div>
+                <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent)]/15 border border-[var(--accent)]/30 text-[9px] font-mono text-[var(--accent)] font-bold">
+                  NIE MYSURU
+                </span>
               </div>
 
-              {/* Navigation Link Cards (Grid with Cyber Accents) */}
-              <motion.div
-                initial="hidden"
-                animate="show"
-                variants={{
-                  hidden: {},
-                  show: { transition: { staggerChildren: 0.04 } },
-                }}
-                className="grid grid-cols-2 gap-2.5 relative z-10"
-              >
+              {/* Navigation Link Cards (Zero nested motion lag) */}
+              <div className="grid grid-cols-2 gap-2.5">
                 {NAV_ROUTES.map(({ label, href }, idx) => (
-                  <motion.a
+                  <a
                     key={label}
                     href={href}
-                    onClick={(e) => handleNavClick(e, href)}
-                    variants={{
-                      hidden: { opacity: 0, y: 12, scale: 0.95 },
-                      show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.25, ease: [0.16, 1, 0.3, 1] } },
-                    }}
-                    className="group relative p-3 rounded-2xl bg-gradient-to-r from-white/[0.05] to-transparent border border-white/10 hover:border-[var(--accent)]/80 hover:bg-[var(--accent)]/15 text-white transition-all duration-300 shadow-md overflow-hidden flex items-center justify-between"
+                    onClick={(e) => handleNavClick(e, href, label)}
+                    className={`group relative p-3 rounded-xl bg-white/[0.04] active:bg-[var(--accent)]/20 border border-white/10 hover:border-[var(--accent)]/70 text-white transition-colors duration-150 flex items-center justify-between ${
+                      NAV_ROUTES.length % 2 === 1 && idx === NAV_ROUTES.length - 1 ? 'col-span-2' : ''
+                    }`}
                   >
-                    {/* Left Accent Indicator */}
                     <div className="flex items-center gap-2.5">
-                      <div className="w-1 h-3.5 rounded-full bg-white/20 group-hover:bg-[var(--accent)] group-hover:shadow-[0_0_8px_var(--accent)] transition-all" />
+                      <div className="w-1 h-3.5 rounded-full bg-white/20 group-hover:bg-[var(--accent)] transition-colors" />
                       <div className="flex flex-col">
                         <span className="text-[9px] font-mono text-[var(--accent)] font-bold tracking-widest leading-none">
                           0{idx + 1}
                         </span>
-                        <span className="text-xs font-sans font-extrabold uppercase tracking-wider group-hover:text-white transition-colors mt-0.5">
+                        <span className="text-xs font-sans font-extrabold uppercase tracking-wider mt-0.5">
                           {label}
                         </span>
                       </div>
                     </div>
 
-                    <span className="text-[var(--accent)] text-xs opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
+                    <span className="text-[var(--accent)] text-xs opacity-40 group-hover:opacity-100">
                       ➔
                     </span>
-                  </motion.a>
+                  </a>
                 ))}
-              </motion.div>
+              </div>
 
               {/* Action CTA */}
-              <div className="pt-4 border-t border-white/10 flex flex-col gap-3.5 relative z-10">
-
+              <div className="pt-3 border-t border-white/10">
                 <a
                   href="https://tinyurl.com/MEMBERSHIPDRIVE26"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="relative group w-full py-3.5 rounded-2xl bg-[var(--accent)] text-[var(--void)] text-xs font-mono font-black uppercase tracking-widest text-center shadow-[0_0_30px_var(--accent-glow)] hover:scale-[1.02] active:scale-[0.98] transition-all overflow-hidden block"
+                  className="w-full py-3.5 rounded-xl bg-[var(--accent)] text-[var(--void)] text-xs font-mono font-black uppercase tracking-widest text-center active:scale-[0.98] transition-transform block"
                 >
-                  <span className="relative z-10 flex items-center justify-center gap-2">
-                    <span>JOIN NISB 2026</span>
-                    <span className="text-sm font-extrabold group-hover:translate-x-1 transition-transform">➔</span>
-                  </span>
+                  JOIN NISB 2026 ➔
                 </a>
               </div>
             </motion.div>

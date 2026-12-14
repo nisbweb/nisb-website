@@ -11,6 +11,7 @@ interface SocietyFest {
   festName: string;
   festTagline: string;
   description: string;
+  logo: string;
   flagships: {
     name: string;
     type: string;
@@ -28,6 +29,7 @@ const SOCIETY_FESTS: SocietyFest[] = [
     accent: '#38bdf8',
     festName: 'NISB • ANKURA & ADROIT',
     festTagline: 'Odd & Even Semester Signature Fests',
+    logo: '/nisb-logo-white.png',
     description:
       'The flagship celebrations of NISB. Ankura and Adroit bring together students through technical learning, competitions, innovation, and a shared enthusiasm for technology. They represent the branch’s spirit of curiosity, collaboration, and building experiences beyond the classroom.',
     flagships: [
@@ -50,7 +52,6 @@ const SOCIETY_FESTS: SocietyFest[] = [
     bgGradient: 'from-sky-500/10 via-sky-500/5 to-transparent',
   },
 
-
   {
     code: 'CS',
     society: 'Computer Society',
@@ -58,6 +59,7 @@ const SOCIETY_FESTS: SocietyFest[] = [
     accent: '#06b6d4',
     festName: 'RUBIX',
     festTagline: 'Code. Compete. Create.',
+    logo: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/cs.png',
     description:
       'The Computer Society brings together students passionate about computing through hands-on workshops, weekly meetups, hackathons, coding competitions, technical talks, and project-driven learning. Its flagship fest, Rubix, brings that energy together in one place.',
     flagships: [
@@ -90,7 +92,6 @@ const SOCIETY_FESTS: SocietyFest[] = [
     bgGradient: 'from-cyan-500/10 via-cyan-500/5 to-transparent',
   },
 
-
   {
     code: 'CASS',
     society: 'Circuits & Systems Society',
@@ -98,6 +99,7 @@ const SOCIETY_FESTS: SocietyFest[] = [
     accent: '#f59e0b',
     festName: 'ILLUME',
     festTagline: 'Where Circuits Meet Creativity!',
+    logo: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/cas.png',
     description:
       'CASS is where curiosity meets core electronics. Through workshops, technical events, and industry-oriented initiatives, the society gives students opportunities to explore circuits and systems beyond the textbook. Its flagship event, Illume, brings that spirit to life.',
     flagships: [
@@ -125,21 +127,21 @@ const SOCIETY_FESTS: SocietyFest[] = [
     bgGradient: 'from-amber-500/10 via-amber-500/5 to-transparent',
   },
 
-
   {
     code: 'RAS',
     society: 'Robotics & Automation Society',
     badge: 'ROBOTICS & AUTOMATION',
     accent: '#10b981',
-    festName: 'ROSPHERE',
+    festName: 'RAS',
     festTagline: 'Robotics, Automation & Innovation in Motion',
+    logo: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/ras.png',
     description:
       'RAS brings robotics and automation to life through learning, experimentation, and hands-on experiences. From exploring robotics to building confidence through technical activities, the society gives students a space to turn curiosity about machines into practical knowledge.',
     flagships: [
       {
-        name: 'ROSPHERE',
-        type: 'Robotics Event',
-        desc: 'A multi-day RAS event designed to enhance students’ knowledge of robotics.',
+        name: 'HANDS-ON ROBOTICS & AUTOMATION',
+        type: 'Technical Workshops',
+        desc: 'Comprehensive multi-session activities designed to enhance students’ knowledge of robotics, hardware prototyping, and autonomous systems.',
       },
       {
         name: 'RAS TECHNICAL ACTIVITIES',
@@ -160,7 +162,6 @@ const SOCIETY_FESTS: SocietyFest[] = [
     bgGradient: 'from-emerald-500/10 via-emerald-500/5 to-transparent',
   },
 
-
   {
     code: 'WIE',
     society: 'Women in Engineering',
@@ -168,6 +169,7 @@ const SOCIETY_FESTS: SocietyFest[] = [
     accent: '#ec4899',
     festName: 'INSPIRO',
     festTagline: 'Inspiring Ideas. Empowering Futures.',
+    logo: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/wie.png',
     description:
       'WIE creates a space where technology, leadership, creativity, and representation come together. Through technical sessions, non-technical initiatives, humanitarian projects, and outreach, WIE encourages students to explore STEM while creating meaningful impact beyond campus.',
     flagships: [
@@ -190,7 +192,6 @@ const SOCIETY_FESTS: SocietyFest[] = [
     bgGradient: 'from-pink-500/10 via-pink-500/5 to-transparent',
   },
 
-
   {
     code: 'GRSS',
     society: 'Geoscience & Remote Sensing Society',
@@ -198,6 +199,7 @@ const SOCIETY_FESTS: SocietyFest[] = [
     accent: '#a855f7',
     festName: 'GRSS',
     festTagline: 'Exploring Earth From Above',
+    logo: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/grss.png',
     description:
       'GRSS opens the door to Earth observation, remote sensing, spatial technologies, and the many ways technology helps us understand our planet. Through technical sessions, industry exposure, and research-oriented activities, students get to look at engineering from a wider perspective.',
     flagships: [
@@ -225,7 +227,6 @@ const SOCIETY_FESTS: SocietyFest[] = [
     bgGradient: 'from-purple-500/10 via-purple-500/5 to-transparent',
   },
 
-
   {
     code: 'CEDA',
     society: 'Council on Electronic Design Automation',
@@ -233,6 +234,7 @@ const SOCIETY_FESTS: SocietyFest[] = [
     accent: '#3b82f6',
     festName: 'CEDA',
     festTagline: 'A New Chapter in Design Automation',
+    logo: 'https://ieee-ceda.org/files/ieeeceda/IEEE%20CEDA%20Logo.png',
     description:
       'CEDA is the newest addition to the NISB community. Introduced as a newly formed council, it adds a fresh layer of structure and support to the branch’s growing technical ecosystem and ongoing initiatives.',
     flagships: [
@@ -320,13 +322,13 @@ export default function SocietyFestsSection() {
           </p>
         </div>
 
-        {/* Society Selector Pills with Smooth Layout Glide */}
+        {/* Society Selector Pills with Refined Architectural Radius */}
         <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
           {SOCIETY_FESTS.map((soc) => (
             <button
               key={soc.code}
               onClick={() => handleSelectCode(soc.code)}
-              className={`relative px-4 py-2 rounded-full text-xs font-mono font-bold tracking-wider uppercase transition-colors duration-300 border ${
+              className={`relative px-4 py-2 rounded-xl text-xs font-mono font-bold tracking-wider uppercase transition-colors duration-300 border ${
                 activeCode === soc.code
                   ? 'text-[var(--void)] border-transparent'
                   : 'text-white/70 hover:text-white border-white/10 bg-white/5 hover:bg-white/10'
@@ -335,16 +337,20 @@ export default function SocietyFestsSection() {
               {activeCode === soc.code && (
                 <motion.div
                   layoutId="activeSocietyPill"
-                  className="absolute inset-0 bg-[var(--star-white)] rounded-full -z-10 shadow-[0_0_24px_rgba(255,255,255,0.45)]"
+                  className="absolute inset-0 bg-[var(--star-white)] rounded-xl -z-10 shadow-[0_0_24px_rgba(255,255,255,0.45)]"
                   transition={{ type: 'spring', stiffness: 450, damping: 30 }}
                 />
               )}
-              {soc.code === 'NISB' ? 'NISB • Ankura & Adroit' : `${soc.code} • ${soc.festName}`}
+              {soc.code === 'NISB'
+                ? 'NISB • ANKURA & ADROIT'
+                : soc.code === 'RAS' || soc.code === 'GRSS' || soc.code === 'CEDA' || soc.festName === soc.code
+                  ? soc.code
+                  : `${soc.code} • ${soc.festName}`}
             </button>
           ))}
         </div>
 
-        {/* Active Fest Spotlight Showcase Card with Crazy 3D Fluid Morph */}
+        {/* Active Fest Spotlight Showcase Card with Refined Radius & Transparent Background Logo */}
         <div style={{ perspective: 1200 }}>
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
@@ -355,13 +361,23 @@ export default function SocietyFestsSection() {
               animate="center"
               exit="exit"
               style={{ transformStyle: 'preserve-3d' }}
-              className={`rounded-3xl border border-white/15 bg-gradient-to-br ${current.bgGradient} backdrop-blur-xl p-6 sm:p-8 md:p-12 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] space-y-10 relative overflow-hidden`}
+              className={`rounded-xl sm:rounded-2xl border border-white/15 bg-gradient-to-br ${current.bgGradient} backdrop-blur-xl p-6 sm:p-8 md:p-12 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] space-y-10 relative overflow-hidden`}
             >
+              {/* Transparent Society Watermark Logo in Background */}
+              {current.logo && (
+                <img
+                  src={current.logo}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute -right-8 -bottom-10 sm:right-6 sm:bottom-0 w-64 sm:w-80 md:w-96 max-h-[80%] opacity-[0.07] pointer-events-none select-none object-contain filter brightness-200 contrast-125 transition-all duration-700 -rotate-3"
+                />
+              )}
+
               {/* Top Bar: Society name + Badge */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6 relative z-10">
                 <div>
                   <span
-                    className="inline-block text-[10px] sm:text-xs font-mono font-bold uppercase tracking-[0.3em] px-3 py-1 rounded-full border mb-2"
+                    className="inline-block text-[10px] sm:text-xs font-mono font-bold uppercase tracking-[0.3em] px-3 py-1 rounded-md border mb-2"
                     style={{
                       borderColor: `${current.accent}50`,
                       color: current.accent,
@@ -380,12 +396,12 @@ export default function SocietyFestsSection() {
               </div>
 
               {/* Middle: Description */}
-              <p className="text-sm sm:text-base leading-relaxed text-white/80 max-w-4xl font-sans">
+              <p className="text-sm sm:text-base leading-relaxed text-white/80 max-w-4xl font-sans relative z-10">
                 {current.description}
               </p>
 
-              {/* Bottom 3-Column Flagship Tracks with Staggered 3D Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+              {/* Bottom 3-Column Flagship Tracks with Sleek Architectural Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 relative z-10">
                 {current.flagships.map((f, idx) => (
                   <motion.div
                     key={f.name}
@@ -405,7 +421,7 @@ export default function SocietyFestsSection() {
                       scale: 1.02,
                       transition: { duration: 0.2 },
                     }}
-                    className="p-5 rounded-2xl bg-black/40 border border-white/10 hover:border-white/30 transition-all duration-300 flex flex-col justify-between gap-4 group"
+                    className="p-5 rounded-xl bg-black/40 border border-white/10 hover:border-white/30 transition-all duration-300 flex flex-col justify-between gap-4 group"
                     style={{ transformStyle: 'preserve-3d' }}
                   >
                     <div>

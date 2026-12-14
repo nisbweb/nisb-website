@@ -4,6 +4,10 @@ export const OFFICIAL_SPREADSHEET_ID = '1wHYE0SCpAApAzRKL2BQmEXrTDtxSh6LQ9EPy_27
 // CRITICAL: &headers=1 forces Google GViz to treat row 1 as headers, preventing new top rows from being swallowed
 export const LIVE_GVIZ_URL = `https://docs.google.com/spreadsheets/d/${OFFICIAL_SPREADSHEET_ID}/gviz/tq?tqx=out:json&headers=1`;
 
+// Changing this once releases visitors from the old, year-long immutable poster URLs.
+// Afterwards the poster route itself revalidates the image at a short interval.
+const POSTER_ROUTE_VERSION = 'live-v2';
+
 export interface EventItem {
   id: string;
   title: string;
@@ -82,13 +86,21 @@ export function sanitizeImageUrl(rawUrl?: string, category?: string): string {
   if (str.startsWith('http')) {
     const driveIdMatch = str.match(/\/d\/([a-zA-Z0-9_-]+)/) || str.match(/id=([a-zA-Z0-9_-]+)/);
     if (driveIdMatch && driveIdMatch[1]) {
-      return `https://lh3.googleusercontent.com/d/${driveIdMatch[1]}`;
+      return `/api/events/poster/${driveIdMatch[1]}?v=${POSTER_ROUTE_VERSION}`;
     }
     return str;
   }
 
   if (/^[a-zA-Z0-9_-]{20,}$/.test(str)) {
-    return `https://lh3.googleusercontent.com/d/${str}`;
+    return `/api/events/poster/${str}?v=${POSTER_ROUTE_VERSION}`;
+  }
+
+  // Normalize already-proxied values from localStorage and older API responses.
+  // This immediately bypasses the former immutable browser cache after deployment.
+  if (str.startsWith('/api/events/poster/')) {
+    const url = new URL(str, 'https://nisb.local');
+    url.searchParams.set('v', POSTER_ROUTE_VERSION);
+    return `${url.pathname}${url.search}`;
   }
 
   if (str.startsWith('/') && !str.includes(' ')) {

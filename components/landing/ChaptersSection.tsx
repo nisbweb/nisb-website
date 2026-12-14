@@ -73,22 +73,19 @@ export default function ChaptersSection() {
       {/* ── RESPONSIVE SECTION HEADER ── */}
       <div className="flex flex-col items-center text-center max-w-4xl mx-auto mb-10 sm:mb-16 px-2 sm:px-4">
         {/* Eyebrow Tag Pill */}
-        <motion.div
-          variants={fadeUp}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/30 text-[var(--accent)] text-[10px] sm:text-xs font-mono font-bold tracking-[0.25em] uppercase mb-4 shadow-[0_0_15px_var(--accent-glow)]"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
-          <span>SOCIETIES &amp; AFFINITY GROUPS</span>
-        </motion.div>
+
 
         {/* Responsive Main Heading with balanced hierarchy */}
         <motion.h2
           variants={fadeUp}
-          className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase font-display tracking-tight text-[var(--star-white)] leading-[1.12] sm:leading-[1.04]"
+          className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold uppercase font-display tracking-tight text-[var(--star-white)] leading-[1.1] sm:leading-[1.02]"
         >
           NISB CHAPTERS, COUNCILS <br className="hidden sm:inline" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[var(--star-white)] to-[var(--accent)] drop-shadow-[0_0_30px_var(--accent-glow)]">
-            &amp; AFFINITY GROUPS
+          <span className="font-serif italic font-normal lowercase text-3xl sm:text-5xl text-white/85 mr-2">
+            &amp;
+          </span>
+          <span className="kinetic-sheen drop-shadow-[0_0_30px_var(--accent-glow)]">
+            AFFINITY GROUPS
           </span>
         </motion.h2>
 
@@ -109,12 +106,12 @@ export default function ChaptersSection() {
             href={chapter.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative rounded-3xl bg-[#09090d] border border-white/[0.08] hover:border-[var(--accent)]/50 p-6 sm:p-8 overflow-hidden transition-all duration-500 hover:shadow-[0_15px_40px_rgba(0,0,0,0.8),0_0_25px_var(--accent-glow)] flex flex-col justify-between"
+            className="group relative rounded-xl bg-[#09090d] border border-white/[0.08] hover:border-[var(--accent)]/50 p-6 sm:p-8 overflow-hidden transition-all duration-500 hover:shadow-[0_15px_40px_rgba(0,0,0,0.8),0_0_25px_var(--accent-glow)] flex flex-col justify-between"
             variants={fadeUp}
           >
             <div>
               {/* High-Resolution Logo Container */}
-              <div className="w-28 h-28 md:w-36 md:h-36 mx-auto rounded-2xl bg-[#FFFDF5] border border-amber-900/20 p-4 flex items-center justify-center mb-6 group-hover:scale-105 transition-all duration-300 shadow-xl">
+              <div className="w-28 h-28 md:w-36 md:h-36 mx-auto rounded-xl bg-[#FFFDF5] border border-amber-900/20 p-4 flex items-center justify-center mb-6 group-hover:scale-105 transition-all duration-300 shadow-xl">
                 <img
                   src={chapter.logo}
                   alt={`${chapter.name} Logo`}

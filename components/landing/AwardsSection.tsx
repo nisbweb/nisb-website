@@ -1,8 +1,6 @@
 'use client';
 
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { motion, useScroll, useTransform, useSpring, useVelocity } from 'framer-motion';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 export interface AwardItem {
   id: string;
@@ -308,131 +306,309 @@ export const AWARDS_DATA: AwardItem[] = [
 ];
 
 // ─────────────────────────────────────────────────────────────
-// BESPOKE ARCHITECTURAL METALLIC THEMES
+// BESPOKE ARTWORK: GOLDEN FIBER TREE OVER PLANET HORIZON (MERWIN)
 // ─────────────────────────────────────────────────────────────
-const PLAQUE_THEMES = {
-  gold: {
-    border: 'border-[#d4af37]/35 hover:border-[#f59e0b]/80',
-    topBand: 'bg-gradient-to-r from-[#d4af37]/25 via-[#f59e0b]/15 to-transparent text-[#fef08a]',
-    medallionBg: 'bg-gradient-to-br from-[#d4af37]/30 to-[#78350f]/60 text-[#fef08a] border-[#d4af37]/50',
-    accentDot: 'bg-[#f59e0b]',
-    specPill: 'text-[#fef08a] border-[#d4af37]/40 bg-[#d4af37]/10',
-  },
-  platinum: {
-    border: 'border-slate-300/25 hover:border-white/60',
-    topBand: 'bg-gradient-to-r from-slate-200/20 via-white/10 to-transparent text-slate-100',
-    medallionBg: 'bg-gradient-to-br from-slate-200/25 to-slate-800/80 text-white border-white/40',
-    accentDot: 'bg-slate-200',
-    specPill: 'text-white border-white/30 bg-white/10',
-  },
-  sapphire: {
-    border: 'border-sky-400/30 hover:border-sky-300/75',
-    topBand: 'bg-gradient-to-r from-sky-400/20 via-blue-500/10 to-transparent text-sky-200',
-    medallionBg: 'bg-gradient-to-br from-sky-400/25 to-blue-900/70 text-sky-300 border-sky-400/40',
-    accentDot: 'bg-sky-400',
-    specPill: 'text-sky-300 border-sky-400/40 bg-sky-400/10',
-  },
-  emerald: {
-    border: 'border-emerald-400/30 hover:border-emerald-300/75',
-    topBand: 'bg-gradient-to-r from-emerald-400/20 via-teal-500/10 to-transparent text-emerald-200',
-    medallionBg: 'bg-gradient-to-br from-emerald-400/25 to-emerald-950/70 text-emerald-300 border-emerald-400/40',
-    accentDot: 'bg-emerald-400',
-    specPill: 'text-emerald-300 border-emerald-400/40 bg-emerald-400/10',
-  },
-  bronze: {
-    border: 'border-rose-400/25 hover:border-rose-300/65',
-    topBand: 'bg-gradient-to-r from-rose-400/20 via-orange-500/10 to-transparent text-rose-200',
-    medallionBg: 'bg-gradient-to-br from-rose-400/25 to-stone-900/80 text-rose-300 border-rose-400/35',
-    accentDot: 'bg-rose-400',
-    specPill: 'text-rose-300 border-rose-400/35 bg-rose-400/10',
-  },
-};
+function MerwinTreeArtwork() {
+  return (
+    <div className="absolute right-0 top-10 bottom-8 w-[240px] sm:w-[300px] md:w-[320px] pointer-events-none overflow-hidden select-none opacity-95">
+      {/* Top Tag */}
+      <div className="absolute top-2 right-6 text-right font-mono text-[8px] sm:text-[9px] tracking-[0.2em] text-[#f59e0b] font-medium leading-tight z-10">
+        TALENT<br />CONNECTS<br />BORDERS
+      </div>
+
+      {/* SVG Canvas for Golden Fiber Tree & Glowing Horizon */}
+      <svg
+        viewBox="0 0 320 420"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-full h-full"
+      >
+        <defs>
+          <linearGradient id="treeGold" x1="160" y1="360" x2="260" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#fef08a" stopOpacity="1" />
+            <stop offset="35%" stopColor="#f59e0b" stopOpacity="0.9" />
+            <stop offset="80%" stopColor="#d97706" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#b45309" stopOpacity="0.5" />
+          </linearGradient>
+          <radialGradient id="horizonGlow" cx="270" cy="390" r="190" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#fef08a" stopOpacity="0.65" />
+            <stop offset="30%" stopColor="#f59e0b" stopOpacity="0.3" />
+            <stop offset="70%" stopColor="#b45309" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+          </radialGradient>
+          <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
+        </defs>
+
+        {/* Glowing Horizon Radial Fill */}
+        <ellipse cx="270" cy="390" rx="190" ry="130" fill="url(#horizonGlow)" />
+
+        {/* Planet Horizon Arc */}
+        <path
+          d="M 40 420 Q 200 300 320 250"
+          stroke="url(#treeGold)"
+          strokeWidth="1.6"
+          opacity="0.85"
+        />
+
+        {/* Fiber Optic Tree Trunk & Neural Branches */}
+        <path
+          d="M 250 280 C 248 240, 244 195, 240 150"
+          stroke="url(#treeGold)"
+          strokeWidth="2.5"
+          filter="url(#goldGlow)"
+        />
+        <path
+          d="M 250 280 C 242 230, 225 180, 208 125"
+          stroke="url(#treeGold)"
+          strokeWidth="1.8"
+          filter="url(#goldGlow)"
+        />
+        <path
+          d="M 245 250 C 228 215, 192 195, 175 160"
+          stroke="url(#treeGold)"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M 250 280 C 260 230, 274 175, 280 110"
+          stroke="url(#treeGold)"
+          strokeWidth="2.2"
+          filter="url(#goldGlow)"
+        />
+        <path
+          d="M 252 265 C 268 238, 290 205, 302 170"
+          stroke="url(#treeGold)"
+          strokeWidth="1.5"
+        />
+
+        {/* Sub-branches */}
+        <path
+          d="M 240 150 C 238 115, 246 80, 248 55"
+          stroke="url(#treeGold)"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M 240 150 C 232 120, 218 95, 210 70"
+          stroke="url(#treeGold)"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M 208 125 C 196 100, 184 85, 172 70"
+          stroke="url(#treeGold)"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M 280 110 C 286 85, 298 60, 304 40"
+          stroke="url(#treeGold)"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M 280 110 C 272 88, 265 72, 262 55"
+          stroke="url(#treeGold)"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M 302 170 C 310 145, 316 118, 312 90"
+          stroke="url(#treeGold)"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M 175 160 C 158 145, 142 135, 130 120"
+          stroke="url(#treeGold)"
+          strokeWidth="1"
+        />
+
+        {/* Gold Square Data Nodes at branch tips */}
+        <rect x="246" y="52" width="5.5" height="5.5" fill="#fef08a" filter="url(#goldGlow)" />
+        <rect x="207" y="66" width="5" height="5" fill="#fef08a" filter="url(#goldGlow)" />
+        <rect x="170" y="67" width="4.5" height="4.5" fill="#fef08a" />
+        <rect x="301" y="36" width="5.5" height="5.5" fill="#fef08a" filter="url(#goldGlow)" />
+        <rect x="259" y="52" width="4" height="4" fill="#fef08a" />
+        <rect x="310" y="87" width="4.5" height="4.5" fill="#fef08a" />
+        <rect x="127" y="117" width="4" height="4" fill="#fef08a" />
+        <rect x="172" y="157" width="3.5" height="3.5" fill="#fef08a" />
+        <rect x="300" y="167" width="3.5" height="3.5" fill="#fef08a" />
+      </svg>
+
+      {/* Bottom Tag */}
+      <div className="absolute bottom-4 right-6 text-right font-mono text-[7.5px] sm:text-[8px] tracking-[0.2em] text-white/40 leading-tight z-10">
+        IDEAS<br />PEOPLE<br />IMPACT<br />GLOBALLY
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// BESPOKE ARTWORK: ORBITAL GRAVITATIONAL ARCS (OTHER CARDS)
+// ─────────────────────────────────────────────────────────────
+function OrbitalArcsArtwork() {
+  return (
+    <div className="absolute right-0 bottom-0 top-12 w-[240px] sm:w-[290px] pointer-events-none overflow-hidden select-none opacity-90">
+      {/* Top Tag */}
+      <div className="absolute top-2 right-6 text-right font-mono text-[8px] sm:text-[9px] tracking-[0.2em] text-white/45 leading-tight z-10">
+        STUDENTS<br />IDEAS<br />IMPACT<br />COMMUNITY
+      </div>
+
+      <svg
+        viewBox="0 0 320 420"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-full h-full"
+      >
+        <defs>
+          <linearGradient id="orbitGold" x1="40" y1="420" x2="300" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#fef08a" stopOpacity="0.95" />
+            <stop offset="50%" stopColor="#f59e0b" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.35" />
+          </linearGradient>
+          <radialGradient id="orbitGlow" cx="270" cy="380" r="180" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.25" />
+            <stop offset="60%" stopColor="#0284c7" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+          </radialGradient>
+          <filter id="arcGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2.5" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
+        </defs>
+
+        <ellipse cx="270" cy="390" rx="180" ry="120" fill="url(#orbitGlow)" />
+
+        {/* Concentric sweeping orbital curve arcs */}
+        <path
+          d="M 10 420 C 120 400, 220 330, 280 140"
+          stroke="url(#orbitGold)"
+          strokeWidth="1.8"
+          filter="url(#arcGlow)"
+        />
+        <path
+          d="M 45 420 C 145 390, 235 315, 292 170"
+          stroke="url(#orbitGold)"
+          strokeWidth="1.3"
+          opacity="0.75"
+        />
+        <path
+          d="M 0 395 C 105 365, 200 295, 268 110"
+          stroke="url(#orbitGold)"
+          strokeWidth="1.5"
+          opacity="0.85"
+        />
+        <path
+          d="M 80 420 C 170 375, 250 295, 305 200"
+          stroke="url(#orbitGold)"
+          strokeWidth="1"
+          opacity="0.5"
+        />
+
+        {/* Floating Data Cubes */}
+        <rect x="265" y="105" width="5.5" height="5.5" fill="#fef08a" filter="url(#arcGlow)" />
+        <rect x="278" y="136" width="4.5" height="4.5" fill="#fef08a" />
+        <rect x="290" y="166" width="4" height="4" fill="#38bdf8" />
+        <rect x="222" y="280" width="5" height="5" fill="#f59e0b" filter="url(#arcGlow)" />
+        <rect x="190" y="332" width="4.5" height="4.5" fill="#fef08a" />
+        <rect x="140" y="365" width="4" height="4" fill="#f59e0b" />
+      </svg>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// IEEE CS PHI LOGO SEAL (CARD 1)
+// ─────────────────────────────────────────────────────────────
+function IeeeCsSeal() {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="w-9 h-9 rounded-full border border-white/20 bg-white/[0.04] flex items-center justify-center text-white/80 font-serif font-bold text-lg shadow-sm shrink-0">
+        Φ
+      </div>
+      <div className="font-mono text-[8.5px] sm:text-[9.5px] text-white/50 uppercase tracking-wider leading-tight">
+        <div className="text-white/85 font-bold">IEEE</div>
+        <div>COMPUTER SOCIETY</div>
+        <div className="text-[7.5px] text-white/40">GLOBAL HQ, WASHINGTON DC</div>
+      </div>
+    </div>
+  );
+}
 
 export default function AwardsSection() {
   const runwayRef = useRef<HTMLDivElement>(null);
+  const scrollbarTrackRef = useRef<HTMLDivElement>(null);
+  const thumbRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const percentTextRef = useRef<HTMLSpanElement>(null);
+  const activeCardTextRef = useRef<HTMLSpanElement>(null);
 
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [velocitySkew, setVelocitySkew] = useState(0);
+  const [isDraggingThumb, setIsDraggingThumb] = useState(false);
+  const thumbWidthPercent = 14;
+  const isTicking = useRef(false);
 
-  const lastScrollLeft = useRef(0);
-  const lastScrollTime = useRef(Date.now());
-  const skewTimeout = useRef<NodeJS.Timeout | null>(null);
-
-  // Mouse drag-to-scroll on runway
-  const isMouseDown = useRef(false);
-  const startX = useRef(0);
-  const scrollLeftStart = useRef(0);
-
-  // 1 ── DUAL-SCROLL: VERTICAL MOUSE WHEEL CONVERTER (VERTICAL WHEEL SCROLLS RUNWAY HORIZONTALLY)
-  useEffect(() => {
-    const el = runwayRef.current;
-    if (!el) return;
-
-    const onWheel = (e: WheelEvent) => {
-      // If user is scrolling primarily vertically with their mouse wheel:
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        const maxScroll = el.scrollWidth - el.clientWidth;
-        if (maxScroll <= 0) return;
-
-        const atStart = el.scrollLeft <= 2 && e.deltaY < 0;
-        const atEnd = el.scrollLeft >= maxScroll - 4 && e.deltaY > 0;
-
-        // While within bounds, smoothly glide the runway horizontally!
-        if (!atStart && !atEnd) {
-          e.preventDefault();
-          el.scrollLeft += e.deltaY * 1.35;
-        }
-      }
-    };
-
-    el.addEventListener('wheel', onWheel, { passive: false });
-    return () => {
-      el.removeEventListener('wheel', onWheel);
-    };
-  }, []);
-
-  // 2 ── DUAL-SCROLL: NATIVE HORIZONTAL SCROLL & VELOCITY-DRIVEN KINETIC SKEW ANIMATION
-  const handleScroll = useCallback(() => {
+  // 1 ── ULTRA-PERFORMANT DIRECT DOM PROGRESS SYNC (0 CARD RE-RENDERS ON SCROLL)
+  const updateProgress = useCallback(() => {
     if (!runwayRef.current) return;
     const { scrollLeft, scrollWidth, clientWidth } = runwayRef.current;
     const maxScroll = scrollWidth - clientWidth;
-    const now = Date.now();
-    const dt = Math.max(16, now - lastScrollTime.current);
-    const delta = scrollLeft - lastScrollLeft.current;
-    const velocity = delta / dt;
+    const ratio = maxScroll > 0 ? Math.max(0, Math.min(1, scrollLeft / maxScroll)) : 0;
 
-    if (maxScroll > 0) {
-      setScrollProgress(Math.max(0, Math.min(1, scrollLeft / maxScroll)));
+    if (thumbRef.current) {
+      thumbRef.current.style.left = `${ratio * (100 - thumbWidthPercent)}%`;
+    }
+    if (progressBarRef.current) {
+      progressBarRef.current.style.width = `${ratio * 100}%`;
+    }
+    if (percentTextRef.current) {
+      percentTextRef.current.textContent = `${Math.round(ratio * 100)}%`;
     }
 
-    // Crazy Aerodynamic Skew Physics: lean between -5.5deg and +5.5deg
-    const targetSkew = Math.max(-5.5, Math.min(5.5, velocity * 2.4));
-    setVelocitySkew(targetSkew);
+    // Estimate active card index (1-based)
+    const cardElement = runwayRef.current.firstElementChild as HTMLElement | null;
+    const cardStep = cardElement ? cardElement.offsetWidth + 28 : 560;
+    const currentCard = Math.min(AWARDS_DATA.length, Math.max(1, Math.round(scrollLeft / cardStep) + 1));
+    if (activeCardTextRef.current) {
+      activeCardTextRef.current.textContent = String(currentCard).padStart(2, '0');
+    }
+  }, [thumbWidthPercent]);
 
-    lastScrollLeft.current = scrollLeft;
-    lastScrollTime.current = now;
-
-    if (skewTimeout.current) clearTimeout(skewTimeout.current);
-    // Snaps back upright smoothly when scroll motion pauses
-    skewTimeout.current = setTimeout(() => {
-      setVelocitySkew(0);
-    }, 120);
-  }, []);
+  const handleScroll = useCallback(() => {
+    if (!isTicking.current) {
+      isTicking.current = true;
+      requestAnimationFrame(() => {
+        updateProgress();
+        isTicking.current = false;
+      });
+    }
+  }, [updateProgress]);
 
   useEffect(() => {
     const el = runwayRef.current;
     if (!el) return;
 
-    handleScroll();
+    updateProgress();
     el.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll);
     return () => {
       el.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
-  }, [handleScroll]);
+  }, [handleScroll, updateProgress]);
 
-  // 3 ── DIRECT MOUSE DRAG-TO-SLIDE ON CARDS
+  // 2 ── ONE-CLICK SMOOTH ARROW CONTROLS (◄ / ►)
+  const scrollRunway = (direction: 'left' | 'right') => {
+    if (!runwayRef.current) return;
+    const cardElement = runwayRef.current.firstElementChild as HTMLElement | null;
+    const cardWidth = cardElement ? cardElement.offsetWidth + 28 : 560;
+    runwayRef.current.scrollBy({
+      left: direction === 'left' ? -cardWidth : cardWidth,
+      behavior: 'smooth',
+    });
+  };
+
+  // 3 ── FLUID 1:1 DRAG-TO-SLIDE ON CARDS (DESKTOP MOUSE)
+  const isMouseDown = useRef(false);
+  const startX = useRef(0);
+  const scrollLeftStart = useRef(0);
+
   const handleMouseDown = (e: React.MouseEvent) => {
     if (e.button !== 0 || !runwayRef.current) return;
     isMouseDown.current = true;
@@ -444,7 +620,7 @@ export default function AwardsSection() {
     if (!isMouseDown.current || !runwayRef.current) return;
     e.preventDefault();
     const x = e.pageX - runwayRef.current.offsetLeft;
-    const walk = (x - startX.current) * 1.5;
+    const walk = (x - startX.current) * 1.3;
     runwayRef.current.scrollLeft = scrollLeftStart.current - walk;
   };
 
@@ -452,153 +628,307 @@ export default function AwardsSection() {
     isMouseDown.current = false;
   };
 
+  // 4 ── INTERACTIVE HORIZONTAL SCROLLER BAR (SCRUBBER)
+  const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!scrollbarTrackRef.current || !runwayRef.current) return;
+    const rect = scrollbarTrackRef.current.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const maxScroll = runwayRef.current.scrollWidth - runwayRef.current.clientWidth;
+    runwayRef.current.scrollTo({
+      left: ratio * maxScroll,
+      behavior: 'smooth',
+    });
+  };
 
+  const handleThumbPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+    setIsDraggingThumb(true);
+    try {
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    } catch { }
+  };
 
-  // ── RENDER CARD HELPER (WITH VELOCITY SKEW & BOTTOM-CORNER INDEX) ──
+  const handleThumbPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingThumb || !scrollbarTrackRef.current || !runwayRef.current) return;
+    const rect = scrollbarTrackRef.current.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const maxScroll = runwayRef.current.scrollWidth - runwayRef.current.clientWidth;
+    runwayRef.current.scrollLeft = ratio * maxScroll;
+  };
+
+  const handleThumbPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    setIsDraggingThumb(false);
+    try {
+      (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+    } catch { }
+  };
+
+  // Helper to format titles with gold distinction highlights
+  const renderCardTitle = (title: string, isMerwin: boolean) => {
+    if (isMerwin) {
+      return (
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-display tracking-tight text-white uppercase leading-[1.08]">
+          RICHARD E. MERWIN<br />GLOBAL<br />SCHOLARSHIP
+        </h3>
+      );
+    }
+
+    // Specific highlight rules for key phrases
+    const keywords = ['SCHOLARSHIP', 'AWARD', 'RECOGNITION', 'DISTINCTION', 'BEST', 'OUTSTANDING', 'LARGEST'];
+    const words = title.split(' ');
+
+    return (
+      <h3 className="text-xl sm:text-2xl md:text-3xl font-black font-display tracking-tight text-white uppercase leading-snug">
+        {words.map((word, wIdx) => {
+          const cleanWord = word.replace(/[^a-zA-Z]/g, '').toUpperCase();
+          const isHighlight = keywords.includes(cleanWord) || (wIdx >= words.length - 2 && words.length > 2);
+          return (
+            <span
+              key={wIdx}
+              className={isHighlight ? 'text-[#f59e0b]' : 'text-white'}
+            >
+              {word}{' '}
+            </span>
+          );
+        })}
+      </h3>
+    );
+  };
+
+  // ── RENDER CARD HELPER ──
   const renderCard = (award: AwardItem, idx: number) => {
-    const theme = PLAQUE_THEMES[award.metal];
     const isMerwin = award.id === 'merwin';
 
     // ═════════════════════════════════════════════════════════════
-    // CARD 1: THE GRAND MERWIN SOVEREIGN MONOLITH (HERO ARTIFACT)
+    // CARD 1: RICHARD E. MERWIN GLOBAL SCHOLARSHIP
     // ═════════════════════════════════════════════════════════════
     if (isMerwin) {
       return (
         <div
           key={award.id}
-          style={{
-            transform: `skewX(${-velocitySkew}deg)`,
-            transition: 'transform 0.15s cubic-bezier(0.16, 1, 0.3, 1)',
-          }}
-          className="w-[88vw] sm:w-[500px] md:w-[520px] shrink-0 rounded-[24px] bg-[#070913] border border-[#d4af37]/45 shadow-[0_12px_40px_rgba(0,0,0,0.85)] relative overflow-hidden group select-none flex flex-col justify-between"
+          style={{ willChange: 'transform' }}
+          className="w-[90vw] sm:w-[540px] md:w-[600px] lg:w-[640px] min-h-[640px] shrink-0 rounded-[30px] sm:rounded-[36px] bg-[#06080e] border border-white/10 hover:border-amber-400/40 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden transition-all duration-300 shadow-[0_20px_60px_rgba(0,0,0,0.85)] group select-none"
         >
-          {/* Subtle Corner Watermark Number */}
-          <span className="absolute bottom-2 right-3 text-[46px] font-display font-black text-amber-400/[0.04] select-none pointer-events-none group-hover:text-amber-400/[0.08] transition-colors leading-none">
-            01
-          </span>
+          {/* Inner subtle glow ring */}
+          <div className="absolute inset-0 rounded-[30px] sm:rounded-[36px] border border-amber-400/[0.08] pointer-events-none" />
 
-          <div className="p-6 sm:p-7 space-y-3.5 relative z-10">
-            <div className="flex items-center justify-between gap-4">
+          {/* Top Bar Header */}
 
 
-              <span className="text-xl font-black font-display text-[#d4af37] tracking-tighter">
+          {/* Hero Section */}
+          <div className="relative z-10 mt-5 space-y-4">
+            {/* Year & Tagline */}
+            <div className="flex items-center gap-4">
+              <span className="text-2xl sm:text-3xl md:text-4xl font-black font-display text-[#f59e0b] tracking-tight">
                 {award.year}
               </span>
+              <div className="h-6 w-[1px] bg-white/15" />
+              <div className="text-[8px] sm:text-[9px] font-mono uppercase tracking-wider text-white/50 leading-tight">
+                A GLOBAL<br />PLATFORM<br />FOR A BRIGHTER<br />TOMORROW
+              </div>
             </div>
 
-            <div>
-              <h3 className="text-xl sm:text-2xl font-black font-display uppercase tracking-tight text-white leading-tight">
-                {award.title}
-              </h3>
-              <p className="text-xs font-mono text-[#fef08a]/80 mt-1 font-semibold">
-                {award.issuer}
+            {/* Title & Issuer */}
+            <div className="space-y-1 max-w-[420px]">
+              {renderCardTitle(award.title, true)}
+              <div className="pt-1.5">
+                <p className="text-sm sm:text-base font-semibold text-white/90">
+                  {award.issuer.split(' (')[0]}
+                </p>
+                <p className="text-xs sm:text-sm text-white/50 font-mono">
+                  {award.issuer.includes('(') ? `(${award.issuer.split('(')[1]}` : ''}
+                </p>
+              </div>
+              <p className="text-xs sm:text-sm text-white/60 leading-relaxed pt-1.5 font-sans">
+                {award.description}
               </p>
             </div>
+          </div>
 
-            <p className="text-xs text-white/70 font-sans leading-relaxed">
-              {award.description}
-            </p>
+          {/* Golden Fiber Tree Artwork */}
+          <MerwinTreeArtwork />
 
-            {/* All 5 Merwin Laureates as Sleek Metal Chips */}
-            <div className="pt-1.5 space-y-2">
-              <div className="flex items-center justify-between text-[10px] font-mono text-amber-300/80 uppercase tracking-widest font-bold">
-                <span>Official Laureates</span>
-                <span className="text-amber-400">5 Honourees</span>
-              </div>
+          {/* Laureates Divider & Header */}
+          <div className="relative z-10 mt-6 pt-4 pb-2 border-b border-white/[0.08] flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <span className="text-[9.5px] font-mono uppercase tracking-[0.2em] text-amber-400/90 font-bold">
+                OFFICIAL LAUREATES
+              </span>
+              <div className="w-12 h-[1px] bg-amber-400/40 hidden sm:block" />
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-xl sm:text-2xl font-black text-[#f59e0b] font-display">5</span>
+              <span className="text-[8px] sm:text-[8.5px] font-mono uppercase tracking-wider text-white/50">
+                OFFICIAL LAUREATES
+              </span>
+            </div>
+          </div>
 
-              <div className="flex flex-wrap gap-1.5">
-                {award.honourees?.map((laureate, lIdx) => {
-                  const [name, role] = laureate.split(' — ');
-                  return (
-                    <div
-                      key={lIdx}
-                      className="px-2.5 py-1 rounded-lg bg-black/60 border border-[#d4af37]/30 hover:border-[#d4af37]/60 hover:bg-[#d4af37]/10 transition-all flex items-center gap-1.5"
-                    >
-                      <span className="text-[#f59e0b] text-[10px]">★</span>
-                      <span className="text-xs font-bold text-white tracking-tight">
-                        {name}
-                      </span>
-                      <span className="text-[10px] font-mono text-amber-300/70">
-                        {role.replace('CS Chairperson ', '').replace('CS Secretary ', '')}
-                      </span>
-                    </div>
-                  );
-                })}
+          {/* Official Laureates Vertical Timeline + Seal & Archive Watermark */}
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-4 items-end mt-2">
+            {/* Left 7 Columns: Vertical Timeline */}
+            <div className="sm:col-span-7 relative pl-1 space-y-0">
+              {/* Continuous vertical glowing golden track line */}
+              <div className="absolute left-[64px] sm:left-[72px] top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#fef08a] via-[#f59e0b] to-[#b45309] shadow-[0_0_8px_rgba(245,158,11,0.5)]" />
+
+              {award.honourees?.map((item, lIdx) => {
+                const [name, roleWithYear] = item.split(' — ');
+                const match = roleWithYear?.match(/\((.*?)\)/);
+                const yearSpan = match ? match[1] : `201${8 + lIdx}–${19 + lIdx}`;
+                return (
+                  <div
+                    key={lIdx}
+                    className="flex items-center justify-between py-2 sm:py-2.5 border-b border-white/[0.06] group/row hover:bg-white/[0.02] transition-colors"
+                  >
+                    {/* Year */}
+                    <span className="w-[54px] sm:w-[62px] text-[11px] sm:text-xs font-mono text-white/50 tracking-wider shrink-0">
+                      {yearSpan}
+                    </span>
+
+                    {/* Golden glowing node on the line */}
+                    <div className="relative z-10 w-2.5 h-2.5 rounded-full bg-[#fef08a] border-2 border-[#f59e0b] shadow-[0_0_8px_#f59e0b] shrink-0 mx-2" />
+
+                    {/* Name */}
+                    <span className="flex-1 pl-2 text-xs sm:text-sm font-semibold text-white tracking-tight group-hover/row:text-amber-200 transition-colors truncate">
+                      {name}
+                    </span>
+
+                    {/* Arrow */}
+                    <span className="text-white/30 text-xs sm:text-sm pl-2 group-hover/row:translate-x-1 group-hover/row:text-amber-400 transition-all shrink-0">
+                      →
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Right 5 Columns: IEEE CS Seal & Watermark 01 */}
+            <div className="sm:col-span-5 flex flex-col justify-between items-end gap-5 pt-2">
+              <IeeeCsSeal />
+
+              {/* Watermark 01 */}
+              <div className="flex items-baseline gap-3 select-none pointer-events-none">
+                <span className="text-6xl sm:text-7xl md:text-8xl font-black font-display text-white/[0.08] leading-none">
+                  01
+                </span>
+
               </div>
             </div>
           </div>
+
+          {/* Card Bottom Footer */}
+
         </div>
       );
     }
 
     // ═════════════════════════════════════════════════════════════
-    // CARDS 2 TO 21: ARCHITECTURAL MONOLITH PLAQUES
+    // CARDS 2 TO 21: BESPOKE SECTION MONOLITHS
     // ═════════════════════════════════════════════════════════════
+    const isBangalore = award.id === 'bangalore-scholarship';
+    const hasRecipient = award.honourees && award.honourees.length > 0;
+    const recipient = hasRecipient ? award.honourees![0] : null;
+    const [recipientName, recipientRole] = recipient ? recipient.split(' — ') : ['', ''];
+
     return (
       <div
         key={award.id}
-        style={{
-          transform: `skewX(${-velocitySkew}deg)`,
-          transition: 'transform 0.15s cubic-bezier(0.16, 1, 0.3, 1)',
-        }}
-        className={`w-[82vw] sm:w-[360px] md:w-[380px] shrink-0 rounded-[22px] bg-gradient-to-b from-[#0a0d18] to-[#05070d] border ${theme.border} shadow-[0_12px_35px_rgba(0,0,0,0.75)] flex flex-col justify-between relative overflow-hidden group hover:-translate-y-1.5 transition-all duration-300 select-none`}
+        style={{ willChange: 'transform' }}
+        className="w-[90vw] sm:w-[500px] md:w-[560px] lg:w-[600px] min-h-[640px] shrink-0 rounded-[30px] sm:rounded-[36px] bg-[#06080e] border border-white/10 hover:border-amber-400/40 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden transition-all duration-300 shadow-[0_20px_60px_rgba(0,0,0,0.85)] group select-none"
       >
-        {/* Subtle Corner Watermark Number */}
-        <span className="absolute bottom-2 right-3 text-[44px] font-display font-black text-white/[0.03] select-none pointer-events-none group-hover:text-white/[0.07] transition-colors leading-none">
-          {String(idx + 1).padStart(2, '0')}
-        </span>
+        {/* Inner subtle glow ring */}
+        <div className="absolute inset-0 rounded-[30px] sm:rounded-[36px] border border-white/[0.04] pointer-events-none" />
 
-        {/* Plaque Content */}
-        <div className="p-6 sm:p-7 space-y-3.5 relative z-10 flex-1 flex flex-col justify-between">
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
+        {/* Top Bar Header */}
 
 
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-white/60">{award.year}</span>
-                {/* Stamped Medallion Relief Icon */}
+        {/* Hero Section */}
+        <div className="relative z-10 mt-5 space-y-4">
+          {/* Year */}
+          <div className="flex items-center justify-between">
+            <span className="text-2xl sm:text-3xl md:text-4xl font-black font-display text-[#f59e0b] tracking-tight">
+              {award.year}
+            </span>
+          </div>
 
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-lg sm:text-xl font-bold font-display uppercase tracking-tight text-white leading-snug group-hover:text-amber-100 transition-colors">
-                {award.title}
-              </h4>
-              <p className="text-xs font-mono text-white/50 mt-1 flex items-center gap-1.5">
-                <span className="w-1 h-1 rounded-full bg-white/40" />
-                <span>{award.issuer}</span>
-              </p>
-            </div>
-
-            <p className="text-xs text-white/70 font-sans leading-relaxed">
+          {/* Title & Issuer */}
+          <div className="space-y-1 max-w-[440px]">
+            {renderCardTitle(award.title, false)}
+            <p className="text-xs sm:text-sm font-mono text-white/60 tracking-wide pt-1">
+              {award.issuer}
+            </p>
+            <p className="text-xs sm:text-sm text-white/60 leading-relaxed pt-1.5 font-sans">
               {award.description}
             </p>
+          </div>
+        </div>
 
-            {/* Distinction Scope or Recipient Nameplate */}
-            <div className="pt-2">
-              {award.honourees && award.honourees.length > 0 ? (
-                <div>
-                  <span className="text-[8.5px] font-mono uppercase tracking-[0.2em] text-white/40 font-bold block mb-1">
-                    Recipient:
-                  </span>
-                  <div className="text-[11px] font-mono text-white/90 bg-black/40 border border-white/10 px-3 py-1.5 rounded-xl inline-flex items-center gap-2 max-w-full">
-                    <span className="text-amber-400 text-xs shrink-0">✦</span>
-                    <span className="truncate">{award.honourees.join(', ')}</span>
+        {/* Orbital Arcs Cosmic Background Artwork */}
+        <OrbitalArcsArtwork />
+
+        {/* Recipient Card or Distinction Scope Badge */}
+        <div className="relative z-10 mt-6">
+          {hasRecipient ? (
+            <div>
+              <span className="text-[9px] font-mono text-[#f59e0b] tracking-[0.22em] uppercase font-bold block mb-2">
+                RECIPIENT
+              </span>
+              <div className="bg-[#090e1b]/95 hover:bg-[#0e1628] border border-white/10 hover:border-amber-400/40 rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-3 max-w-[360px] transition-all group/recip shadow-lg">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-black/60 border border-amber-400/40 flex items-center justify-center text-amber-400 text-xs shadow-[0_0_10px_rgba(245,158,11,0.25)] shrink-0">
+                    ★
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-white tracking-tight group-hover/recip:text-amber-200 transition-colors">
+                      {recipientName}
+                    </div>
+                    <div className="text-[11px] text-white/50 font-mono">
+                      {recipientRole || 'Honouree'}
+                    </div>
                   </div>
                 </div>
-              ) : (
-                <div>
-                  <span className="text-[8.5px] font-mono uppercase tracking-[0.2em] text-white/40 font-bold block mb-1">
-                    Recognition Scope:
-                  </span>
-                  <div className="text-[11px] font-mono text-white/70 bg-white/[0.03] border border-white/10 px-3 py-1.5 rounded-xl inline-flex items-center gap-2 max-w-full">
-                    <span className="text-amber-400/80 text-xs shrink-0">❖</span>
-                    <span className="truncate">IEEE Student Branch Distinction</span>
-                  </div>
-                </div>
-              )}
+                <span className="text-white/40 group-hover/recip:translate-x-1 group-hover/recip:text-amber-400 transition-all text-sm pr-1">
+                  →
+                </span>
+              </div>
             </div>
+          ) : (
+            <div>
+              <span className="text-[9px] font-mono text-white/45 tracking-[0.22em] uppercase font-bold block mb-2">
+                RECOGNITION SCOPE
+              </span>
+              <div className="bg-[#090e1b]/95 hover:bg-[#0e1628] border border-white/10 hover:border-white/20 rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-3 max-w-[360px] transition-all group/recip shadow-lg">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-black/60 border border-white/20 flex items-center justify-center text-amber-400/90 text-xs shrink-0">
+                    ❖
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-white tracking-tight group-hover/recip:text-amber-100 transition-colors">
+                      IEEE Student Branch Distinction
+                    </div>
+                    <div className="text-[11px] text-white/50 font-mono">
+                      {award.category}
+                    </div>
+                  </div>
+                </div>
+                <span className="text-white/40 group-hover/recip:translate-x-1 group-hover/recip:text-amber-400 transition-all text-sm pr-1">
+                  →
+                </span>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Lower Graphic Stack & Large Watermark Archive Index */}
+        <div className="relative z-10 flex items-end justify-between gap-4 mt-6 pt-2">
+          {/* Left Vertical Brand Motto */}
+
+
+          {/* Right Watermark & Archive Details */}
+          <div className="flex flex-col items-end gap-1">
+
+
+
           </div>
         </div>
       </div>
@@ -612,78 +942,104 @@ export default function AwardsSection() {
     >
       <style jsx global>{`
         .awards-full-runway::-webkit-scrollbar {
-          height: 6px;
-        }
-        .awards-full-runway::-webkit-scrollbar-track {
-          background: rgba(255, 255, 255, 0.06);
-          border-radius: 9999px;
-          margin: 0 24px;
-        }
-        .awards-full-runway::-webkit-scrollbar-thumb {
-          background: linear-gradient(90deg, #d4af37, #f59e0b);
-          border-radius: 9999px;
-          cursor: grab;
-        }
-        .awards-full-runway::-webkit-scrollbar-thumb:hover {
-          background: #fef08a;
+          display: none;
         }
         .awards-full-runway {
-          scrollbar-color: #f59e0b rgba(255, 255, 255, 0.06);
-          scrollbar-width: thin;
+          -ms-overflow-style: none;
+          scrollbar-width: none;
         }
       `}</style>
 
-      {/* Dynamic ambient optical spotlight tracking horizontal progress */}
-      <div
-        style={{
-          left: `${15 + scrollProgress * 70}%`,
-          transition: 'left 0.2s ease-out',
-        }}
-        className="absolute top-1/3 -translate-y-1/2 w-[650px] h-[450px] bg-amber-500/[0.035] rounded-full blur-[170px] pointer-events-none"
-      />
-      <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[350px] bg-sky-500/[0.03] rounded-full blur-[160px] pointer-events-none" />
+      {/* Static ambient optical spotlights */}
+      <div className="absolute top-1/3 left-1/3 -translate-y-1/2 w-[650px] h-[450px] bg-amber-500/[0.035] rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[350px] bg-sky-500/[0.025] rounded-full blur-[150px] pointer-events-none" />
 
       <div className="w-full space-y-6 relative z-10">
-        {/* ── CLEAN FULL-WIDTH HEADER WITH LIVE RUNWAY TELEMETRY ── */}
+        {/* ── FULL-WIDTH HEADER ── */}
         <div className="px-6 sm:px-12 md:px-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/[0.08]">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2">
-
-            </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase font-display tracking-tight text-white leading-none">
               Awards &amp; Honours
             </h2>
             <p className="text-xs sm:text-sm text-white/60 font-sans leading-relaxed max-w-2xl">
-              Scroll down or swipe horizontally to glide through 25 years of recognized IEEE engineering achievements, global scholarships, and branch leadership excellence.
+              Glide through 25 years of recognized IEEE engineering achievements, global scholarships, and branch leadership excellence.
             </p>
-          </div>
-
-          <div className="hidden sm:flex items-center gap-3 shrink-0">
-
-            <div className="w-32 sm:w-44 h-1 rounded-full bg-white/10 overflow-hidden">
-              <div
-                style={{ width: `${scrollProgress * 100}%` }}
-                className="h-full bg-gradient-to-r from-amber-400 via-amber-300 to-sky-400 transition-all duration-75"
-              />
-            </div>
           </div>
         </div>
 
-        {/* ── FULL-SCREEN DUAL-MODE HORIZONTAL RUNWAY ── */}
+        {/* ── FULL-SCREEN HORIZONTAL RUNWAY (1:1 DRAG & NATIVE MOMENTUM) ── */}
         <div
           ref={runwayRef}
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUpOrLeave}
           onMouseLeave={handleMouseUpOrLeave}
-          className="awards-full-runway flex items-stretch gap-6 sm:gap-7 overflow-x-auto overflow-y-hidden pt-2 pb-6 px-6 sm:px-12 md:px-16 scroll-smooth select-none w-full cursor-grab active:cursor-grabbing"
-          style={{ perspective: '1200px' }}
+          className="awards-full-runway flex items-stretch gap-6 sm:gap-8 overflow-x-auto overflow-y-hidden pt-2 pb-6 px-6 sm:px-12 md:px-16 select-none w-full cursor-grab active:cursor-grabbing"
         >
           {AWARDS_DATA.map((award, idx) => renderCard(award, idx))}
         </div>
 
+        {/* ── BESPOKE TELEMETRY CONTROLS MATCHING SCREENSHOT SPEC ── */}
+        <div className="px-6 sm:px-12 md:px-16 pt-2 pb-2 w-full flex items-center justify-between gap-4 sm:gap-6 z-20 select-none">
+          {/* Left: Active Index Indicator (● 02 / AWARDS) */}
+          <div className="flex items-center gap-2.5 text-xs font-mono font-bold tracking-wider shrink-0">
+            <span className="w-2 h-2 rounded-full bg-[#f59e0b] shadow-[0_0_8px_#f59e0b]" />
+            <span ref={activeCardTextRef} className="text-white text-sm font-display font-extrabold">
+              01
+            </span>
+            <span className="text-white/40 uppercase tracking-widest text-[11px]">
+              / AWARDS
+            </span>
+          </div>
 
+          {/* Quick Arrow Controls (← →) */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => scrollRunway('left')}
+              className="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/10 hover:border-white/25 flex items-center justify-center text-white/80 hover:text-white transition-all active:scale-95 cursor-pointer text-sm shadow-sm"
+              title="Previous awards"
+              aria-label="Previous awards"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollRunway('right')}
+              className="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/10 hover:border-white/25 flex items-center justify-center text-white/80 hover:text-white transition-all active:scale-95 cursor-pointer text-sm shadow-sm"
+              title="Next awards"
+              aria-label="Next awards"
+            >
+              →
+            </button>
+          </div>
+
+          {/* Draggable Scrubber Progress Bar Track */}
+          <div
+            ref={scrollbarTrackRef}
+            onClick={handleTrackClick}
+            className="relative flex-1 max-w-[280px] sm:max-w-md h-2 rounded-full bg-white/10 hover:bg-white/15 transition-colors cursor-pointer border border-white/10 overflow-hidden shadow-inner"
+            title="Drag or click to explore awards"
+          >
+            <div
+              ref={thumbRef}
+              onPointerDown={handleThumbPointerDown}
+              onPointerMove={handleThumbPointerMove}
+              onPointerUp={handleThumbPointerUp}
+              style={{
+                width: `${thumbWidthPercent}%`,
+                left: '0%',
+              }}
+              className={`absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-200 shadow-[0_0_12px_rgba(245,158,11,0.7)] cursor-grab active:cursor-grabbing transition-all ${isDraggingThumb ? 'brightness-125' : ''
+                }`}
+            />
+          </div>
+
+          {/* Right: Live Percentage */}
+
+        </div>
       </div>
     </section>
   );
 }
+

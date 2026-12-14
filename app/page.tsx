@@ -12,6 +12,7 @@ import SocietyFestsSection from '@/components/landing/SocietyFestsSection';
 import ActivitiesBentoGrid from '@/components/landing/ActivitiesBentoGrid';
 import PublicationsSection from '@/components/landing/PublicationsSection';
 import BlogsAndPodcastSection from '@/components/landing/BlogsAndPodcastSection';
+import NisbitsSection from '@/components/landing/NisbitsSection';
 import TeamSection from '@/components/landing/TeamSection';
 import ChaptersSection from '@/components/landing/ChaptersSection';
 import SiteFooter from '@/components/landing/SiteFooter';
@@ -19,6 +20,7 @@ import SiteFooter from '@/components/landing/SiteFooter';
 // Client-only canvas & interactive widgets
 const RadialThemeDial = dynamic(() => import('@/components/landing/RadialThemeDial'), { ssr: false });
 const RobotWalkingDivider = dynamic(() => import('@/components/landing/RobotWalkingDivider'), { ssr: false });
+const BrushPageTransition = dynamic(() => import('@/components/landing/BrushPageTransition'), { ssr: false });
 
 // Heavy / SSR-unsafe components loaded dynamically
 const IntroSequence = dynamic(() => import('@/components/intro/IntroSequence'), {
@@ -32,15 +34,6 @@ export default function HomePage() {
   const [introUnmounted, setIntroUnmounted] = useState(false);
   const [landingVisible, setLandingVisible] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
-
-  // On mobile screens, immediately reveal landing page at 0ms with zero wait
-  useEffect(() => {
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      setLandingVisible(true);
-      setIntroUnmounted(true);
-      window.dispatchEvent(new Event('nisb:landingReady'));
-    }
-  }, []);
 
   const handleIntroComplete = () => {
     // 1. Immediately cross-fade in the landing page
@@ -131,7 +124,10 @@ export default function HomePage() {
             {/* 9 ── NISB Blogs & Tech and Tales Podcast */}
             <BlogsAndPodcastSection />
 
-            {/* 10 ── Executive Committee / Team */}
+            {/* 10 ── NISBits 60-Second Technical Shorts */}
+            <NisbitsSection />
+
+            {/* 11 ── Executive Committee / Team */}
             <TeamSection />
 
             {/* ── Astro-Bot Divider: Left to Right ── */}
@@ -147,6 +143,9 @@ export default function HomePage() {
 
         {/* ── 180° Semicircular Chromatic Reactor Theme Dial ── */}
         {landingVisible && <RadialThemeDial />}
+
+        {/* ── Laptop-Only Organic Paint-Brush Section Transition ── */}
+        {landingVisible && <BrushPageTransition />}
       </main>
     </SmoothScroll>
   );

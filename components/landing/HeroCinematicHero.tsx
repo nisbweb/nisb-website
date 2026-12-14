@@ -59,7 +59,7 @@ export default function HeroCinematicHero() {
       </div>
 
       <motion.div
-        className="w-full max-w-[88rem] mx-auto flex flex-col gap-0 border border-[var(--border-main)] rounded-2xl sm:rounded-3xl overflow-hidden bg-[var(--card-bg)] shadow-2xl relative z-10"
+        className="w-full max-w-[88rem] mx-auto flex flex-col gap-0 border border-[var(--border-main)] rounded-xl sm:rounded-2xl overflow-hidden bg-[var(--card-bg)] shadow-2xl relative z-10"
         style={{ scale: finalScale }}
       >
         {/* -- TOP QUADRANT GRID -- */}
@@ -88,10 +88,14 @@ export default function HeroCinematicHero() {
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[var(--accent)] font-bold">
               </div>
-              <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight sm:tracking-tighter uppercase leading-[1.08] sm:leading-[0.95] font-display text-[var(--star-white)]">
+              <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-[1.06] sm:leading-[0.96] font-display text-[var(--star-white)]">
                 Advancing Technology <br className="hidden sm:inline" />
-                <span className="text-[var(--star-white)]/80">FOR </span>
-                <span className="text-[var(--accent)] drop-shadow-[0_0_20px_var(--accent-glow)]">HUMANITY</span>
+                <span className="font-serif italic font-normal lowercase tracking-normal text-3xl xs:text-4xl sm:text-5xl md:text-6xl text-white/85 mr-2">
+                  for
+                </span>
+                <span className="kinetic-sheen drop-shadow-[0_0_24px_var(--accent-glow)]">
+                  HUMANITY
+                </span>
               </h2>
             </div>
           </div>
@@ -114,11 +118,29 @@ export default function HeroCinematicHero() {
                 </span>
               </div>
 
-              <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-[8.5rem] font-black tracking-tight leading-none uppercase text-[#0d0e12] flex items-baseline gap-1 sm:gap-2">
-                <span className="inline-block tracking-tight font-display">NISB</span>
-              </h1>
+              <div className="relative select-none">
+                {/* Architectural Hollow Ghost Echo Behind Wordmark */}
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:block absolute -top-2 left-2.5 text-5xl sm:text-7xl md:text-8xl lg:text-[8.5rem] font-extrabold tracking-[-0.04em] leading-none uppercase font-syne text-transparent [-webkit-text-stroke:1.5px_rgba(13,14,18,0.16)] pointer-events-none"
+                >
+                  NISB
+                </span>
+                <h1 className="relative text-5xl sm:text-7xl md:text-8xl lg:text-[8.5rem] font-extrabold tracking-[-0.04em] leading-none uppercase text-[#0d0e12] font-syne flex items-baseline">
+                  {['N', 'I', 'S', 'B'].map((char, idx) => (
+                    <motion.span
+                      key={char}
+                      whileHover={{ y: -8, scale: 1.05 }}
+                      transition={{ type: 'spring', stiffness: 420, damping: 18, delay: idx * 0.01 }}
+                      className="inline-block cursor-default transition-colors duration-200 hover:text-amber-700"
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                </h1>
+              </div>
 
-              <p className="text-sm sm:text-base md:text-lg font-serif italic text-amber-950/80 font-medium max-w-xl leading-relaxed">
+              <p className="text-lg sm:text-xl md:text-2xl font-serif italic text-amber-950/85 font-normal max-w-xl leading-snug">
                 NIE IEEE Student Branch — Fostering 25+ years of raw engineering innovation, technical research, and student leadership at NIE Mysuru.
               </p>
             </div>

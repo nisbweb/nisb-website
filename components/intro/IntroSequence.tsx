@@ -24,15 +24,6 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
   }, [onComplete]);
 
   useEffect(() => {
-    // If on mobile, immediately complete so mobile users see the site with 0ms delay
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      if (!completedRef.current) {
-        completedRef.current = true;
-        onComplete();
-      }
-      return;
-    }
-
     // 1. Reveal card smoothly as letters crystallize
     const t1 = setTimeout(() => setIsRevealed(true), 3600);
     // 2. Begin exit cross-fade
@@ -172,7 +163,7 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
                 ease: [0.16, 1, 0.3, 1],
               }}
               style={{ willChange: 'transform, opacity' }}
-              className="relative w-full pointer-events-auto rounded-2xl bg-gradient-to-br from-[#0e1628] via-[#0a111f] to-[#060913] border border-slate-700/60 p-5 sm:p-7 metal-edge-bevel font-mono overflow-hidden transition-all duration-300 shadow-[0_25px_60px_-12px_rgba(0,0,0,0.95)] hover:border-sky-400/50 group"
+              className="relative w-full pointer-events-auto rounded-2xl bg-gradient-to-br from-[#0e1628] via-[#0a111f] to-[#060913] border border-slate-700/60 p-4 sm:p-7 metal-edge-bevel font-mono overflow-hidden transition-all duration-300 shadow-[0_25px_60px_-12px_rgba(0,0,0,0.95)] hover:border-sky-400/50 group"
             >
               {/* Anisotropic Micro-Brushed Surface Texture Overlay */}
               <div className="absolute inset-0 bg-brushed-metal opacity-40 pointer-events-none z-0" />
@@ -184,37 +175,35 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
               <div className="absolute -top-12 right-1/4 w-36 h-36 bg-sky-400/10 rounded-full blur-2xl pointer-events-none" />
 
               {/* CARD TOP ROW */}
-              <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+                <div className="flex items-center gap-2.5 sm:gap-3">
                   {/* Machined Silver Metallic Dot with Glowing Aura */}
                   <div className="relative flex items-center justify-center">
                     <div className="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-slate-400 via-white to-slate-200 ring-1 ring-slate-100/60 shadow-[0_0_8px_rgba(255,255,255,0.5)] flex-shrink-0" />
                   </div>
 
                   {/* Highly Visible Laser Engraved Branch Title */}
-                  <h2 className="text-sm sm:text-base md:text-lg font-black tracking-[0.24em] text-debossed-platinum-bright uppercase leading-tight">
+                  <h2 className="text-xs sm:text-base md:text-lg font-black tracking-[0.16em] sm:tracking-[0.24em] text-debossed-platinum-bright uppercase leading-tight">
                     NIE IEEE STUDENT BRANCH
                   </h2>
                 </div>
 
                 {/* Natively Integrated Engraved Stamp */}
-                <div className="px-3.5 py-1 rounded border border-slate-700/60 engraved-native-stamp text-[10px] sm:text-[11px] font-bold tracking-widest text-slate-300 uppercase flex-shrink-0">
+                <div className="px-2.5 sm:px-3.5 py-1 rounded border border-slate-700/60 engraved-native-stamp text-[9px] sm:text-[11px] font-bold tracking-wider sm:tracking-widest text-slate-300 uppercase flex-shrink-0">
                   EST. 1999 <span className="text-slate-500 mx-1">•</span> REGION 10
                 </div>
               </div>
 
               {/* Engraved Hairline Metallic Line Divider */}
-              <div className="relative z-10 my-4 sm:my-5">
+              <div className="relative z-10 my-3.5 sm:my-5">
                 <div className="h-[1px] w-full bg-slate-950 border-b border-slate-700/60" />
               </div>
 
               {/* CARD BOTTOM ROW */}
               <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4">
-                <p className="text-[11px] sm:text-xs md:text-sm font-extrabold tracking-[0.26em] text-debossed-platinum-bright uppercase leading-relaxed">
+                <p className="text-[10px] sm:text-xs md:text-sm font-extrabold tracking-[0.16em] sm:tracking-[0.26em] text-debossed-platinum-bright uppercase leading-relaxed">
                   ADVANCING TECHNOLOGY FOR HUMANITY
                 </p>
-
-
               </div>
             </motion.div>
           )}
