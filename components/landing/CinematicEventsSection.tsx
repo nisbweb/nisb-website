@@ -438,9 +438,9 @@ export default function CinematicEventsSection() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectedPosterEvent]);
 
-  // Visible 7-slot filmstrip window centered on safeIndex
+  // Visible filmstrip window centered on safeIndex: 9 slots on mobile (3x3), 5 on sm, 7 on md+
   const filmstripItems = (() => {
-    const count = Math.min(7, filteredEvents.length);
+    const count = Math.min(9, filteredEvents.length);
     if (count === 0) return [];
     const half = Math.floor(count / 2);
     const items: { evt: EventItem; index: number }[] = [];
@@ -821,19 +821,28 @@ export default function CinematicEventsSection() {
                   {/* INTERACTIVE MINI-POSTER FILMSTRIP SCRUBBER */}
                   {filmstripItems.length > 1 && (
                     <div className="pt-6 border-t border-white/10">
-                      <div className="flex items-center justify-between mb-3 text-[10px] font-mono uppercase tracking-[0.25em] text-white/45">
+                      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-3 text-[10px] font-mono uppercase tracking-[0.18em] sm:tracking-[0.25em] text-white/45">
                         <span>FILMSTRIP SCRUBBER</span>
                         <span>CLICK ANY FRAME TO JUMP</span>
                       </div>
-                      <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-3">
-                        {filmstripItems.map(({ evt, index }) => {
+                      <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-2.5 sm:gap-3">
+                        {filmstripItems.map(({ evt, index }, pos) => {
                           const isCurrent = index === safeIndex;
+                          // Keep 9 (3x3) on mobile, middle 5 on sm, middle 7 on md+
+                          const responsiveVisibility =
+                            filmstripItems.length === 9
+                              ? pos === 0 || pos === 8
+                                ? 'sm:hidden'
+                                : pos === 1 || pos === 7
+                                  ? 'sm:hidden md:block'
+                                  : ''
+                              : '';
                           return (
                             <button
                               key={`${evt.id}-${index}`}
                               type="button"
                               onClick={() => jumpToIndex(index)}
-                              className={`group/thumb relative rounded-lg overflow-hidden border text-left transition-all duration-300 ${isCurrent
+                              className={`group/thumb relative rounded-lg overflow-hidden border text-left transition-all duration-300 ${responsiveVisibility} ${isCurrent
                                 ? 'border-[var(--accent)] ring-1 ring-[var(--accent)] scale-[1.03] shadow-[0_0_20px_var(--accent-glow)]'
                                 : 'border-white/10 opacity-55 hover:opacity-100 hover:border-white/35'
                                 }`}

@@ -48,16 +48,16 @@ const PUBLICATIONS: PublicationItem[] = [
   {
     title: 'JIJNASA',
     subtitle: 'NISB Annual Flagship Magazine',
-    edition: 'Volume 11 Flagship',
-    cover: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/JijnasaVol11frontcover.png',
-    href: 'https://tinyurl.com/JIJNASA-2025',
+    edition: 'Jijnasa 26 Flagship',
+    cover: 'https://cdnm.heyzine.com/files/r/3a6fd5a234369864efb30380ca1b8fd7a999b978f-thumb.jpg',
+    href: 'https://heyzine.com/flip-book/4369864ea1.html',
     desc: 'The annual flagship publication celebrating 25+ years of NISB engineering excellence, creative writing, research explorations, and student innovation.',
-    cta: 'Read Magazine ↗',
+    cta: 'Read Flipbook ↗',
     archives: [
+      { year: '2026 Flipbook', url: 'https://heyzine.com/flip-book/4369864ea1.html' },
+      { year: '2026 PDF', url: 'https://drive.google.com/file/d/1Q2Dv9HtEQD5CqyjM-JAUKevBnbc8O89E/view?usp=sharing' },
       { year: 'Volume 11', url: 'https://tinyurl.com/JIJNASA-2025' },
       { year: 'Volume 10', url: 'https://tinyurl.com/JIJNASA-2025' },
-      { year: 'Volume 9', url: 'https://tinyurl.com/JIJNASA-2025' },
-      { year: 'Volume 8', url: 'https://tinyurl.com/JIJNASA-2025' },
     ],
   },
 ];
