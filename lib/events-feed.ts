@@ -21,14 +21,19 @@ export interface EventItem {
 
 export function formatEventDate(rawDate: unknown): string {
   if (!rawDate) return '2025–2026';
-  const str = String(rawDate).trim();
+  let str = String(rawDate).trim();
   if (!str) return '2025–2026';
+
+  // Normalize common 3/4-digit sheet typos (e.g. "1-9-0206" -> "1-9-2026", "4-5-3036" -> "4-5-2026")
+  str = str.replace(/\b020(\d)\b/g, '202$1').replace(/\b3036\b/g, '2026');
 
   // Format 1: Google GViz Date(YYYY, MM, DD)
   if (str.includes('Date(')) {
     const parts = str.match(/\d+/g);
     if (parts && parts.length >= 3) {
-      const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10), parseInt(parts[2], 10));
+      let year = parseInt(parts[0], 10);
+      if (year === 206 || year === 3036) year = 2026;
+      const d = new Date(year, parseInt(parts[1], 10), parseInt(parts[2], 10));
       if (!isNaN(d.getTime())) {
         return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
       }
@@ -60,6 +65,27 @@ export function formatEventDate(rawDate: unknown): string {
   }
 
   return str;
+}
+
+export function parseEventTimestamp(dateStr?: string): number {
+  if (!dateStr) return 0;
+  const cleaned = dateStr.trim().replace(/\b020(\d)\b/g, '202$1').replace(/\b3036\b/g, '2026');
+  const parsed = Date.parse(cleaned);
+  if (!isNaN(parsed)) return parsed;
+  const yearMatch = cleaned.match(/\b(20\d{2})\b/);
+  if (yearMatch) return Date.UTC(parseInt(yearMatch[1], 10), 0, 1);
+  return 0;
+}
+
+export function sortEventsNewestFirst(events: EventItem[]): EventItem[] {
+  return events
+    .map((evt, index) => ({
+      evt: { ...evt, date: formatEventDate(evt.date) },
+      index,
+      ts: parseEventTimestamp(evt.date),
+    }))
+    .sort((a, b) => (b.ts !== a.ts ? b.ts - a.ts : a.index - b.index))
+    .map((item) => item.evt);
 }
 
 export function getCategoryFallbackImage(category?: string): string {
@@ -155,7 +181,7 @@ export function parseGVizResponse(text: string): EventItem[] {
     }
   }
 
-  return eventsList;
+  return sortEventsNewestFirst(eventsList);
 }
 
 export async function fetchLiveEvents(sheetUrl?: string): Promise<EventItem[]> {

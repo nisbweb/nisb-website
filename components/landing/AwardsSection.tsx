@@ -151,7 +151,7 @@ export const AWARDS_DATA: AwardItem[] = [
     title: 'Outstanding Digital Presence Award',
     issuer: 'IEEE Bangalore Section',
     description:
-      'Awarded for our state-of-the-art web portals, technical publications, Substack blogs, and the Tech & Tales podcast ecosystem.',
+      'Awarded for strong online visibility and engagement across our official branch website, digital initiatives, and student community channels.',
     type: 'chapter',
     metal: 'sapphire',
   },
@@ -310,7 +310,7 @@ export const AWARDS_DATA: AwardItem[] = [
 // ─────────────────────────────────────────────────────────────
 function MerwinTreeArtwork() {
   return (
-    <div className="absolute right-0 top-10 bottom-8 w-[240px] sm:w-[300px] md:w-[320px] pointer-events-none overflow-hidden select-none opacity-95">
+    <div className="absolute right-0 top-6 bottom-6 w-[180px] sm:w-[220px] pointer-events-none overflow-hidden select-none opacity-85">
       {/* Top Tag */}
       <div className="absolute top-2 right-6 text-right font-mono text-[8px] sm:text-[9px] tracking-[0.2em] text-[#f59e0b] font-medium leading-tight z-10">
         TALENT<br />CONNECTS<br />BORDERS
@@ -445,7 +445,7 @@ function MerwinTreeArtwork() {
 // ─────────────────────────────────────────────────────────────
 function OrbitalArcsArtwork() {
   return (
-    <div className="absolute right-0 bottom-0 top-12 w-[240px] sm:w-[290px] pointer-events-none overflow-hidden select-none opacity-90">
+    <div className="absolute right-0 bottom-0 top-6 w-[160px] sm:w-[200px] pointer-events-none overflow-hidden select-none opacity-80">
       {/* Top Tag */}
       <div className="absolute top-2 right-6 text-right font-mono text-[8px] sm:text-[9px] tracking-[0.2em] text-white/45 leading-tight z-10">
         STUDENTS<br />IDEAS<br />IMPACT<br />COMMUNITY
@@ -597,7 +597,7 @@ export default function AwardsSection() {
   const scrollRunway = (direction: 'left' | 'right') => {
     if (!runwayRef.current) return;
     const cardElement = runwayRef.current.firstElementChild as HTMLElement | null;
-    const cardWidth = cardElement ? cardElement.offsetWidth + 28 : 560;
+    const cardWidth = cardElement ? cardElement.offsetWidth + 24 : 400;
     runwayRef.current.scrollBy({
       left: direction === 'left' ? -cardWidth : cardWidth,
       behavior: 'smooth',
@@ -667,7 +667,7 @@ export default function AwardsSection() {
   const renderCardTitle = (title: string, isMerwin: boolean) => {
     if (isMerwin) {
       return (
-        <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-display tracking-tight text-white uppercase leading-[1.08]">
+        <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display tracking-tight text-white uppercase leading-[1.08]">
           RICHARD E. MERWIN<br />GLOBAL<br />SCHOLARSHIP
         </h3>
       );
@@ -678,7 +678,7 @@ export default function AwardsSection() {
     const words = title.split(' ');
 
     return (
-      <h3 className="text-xl sm:text-2xl md:text-3xl font-black font-display tracking-tight text-white uppercase leading-snug">
+      <h3 className="text-lg sm:text-xl md:text-2xl font-bold font-display tracking-tight text-white uppercase leading-snug">
         {words.map((word, wIdx) => {
           const cleanWord = word.replace(/[^a-zA-Z]/g, '').toUpperCase();
           const isHighlight = keywords.includes(cleanWord) || (wIdx >= words.length - 2 && words.length > 2);
@@ -707,39 +707,31 @@ export default function AwardsSection() {
         <div
           key={award.id}
           style={{ willChange: 'transform' }}
-          className="w-[90vw] sm:w-[540px] md:w-[600px] lg:w-[640px] min-h-[640px] shrink-0 rounded-[30px] sm:rounded-[36px] bg-[#06080e] border border-white/10 hover:border-amber-400/40 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden transition-all duration-300 shadow-[0_20px_60px_rgba(0,0,0,0.85)] group select-none"
+          className="w-[88vw] sm:w-[460px] md:w-[500px] min-h-[400px] sm:min-h-[420px] shrink-0 rounded-2xl sm:rounded-3xl bg-[#06080e] border border-white/10 hover:border-amber-400/40 p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden transition-all duration-300 shadow-[0_16px_45px_rgba(0,0,0,0.8)] group select-none"
         >
           {/* Inner subtle glow ring */}
-          <div className="absolute inset-0 rounded-[30px] sm:rounded-[36px] border border-amber-400/[0.08] pointer-events-none" />
-
-          {/* Top Bar Header */}
-
+          <div className="absolute inset-0 rounded-2xl sm:rounded-3xl border border-amber-400/[0.08] pointer-events-none" />
 
           {/* Hero Section */}
-          <div className="relative z-10 mt-5 space-y-4">
+          <div className="relative z-10 space-y-2.5">
             {/* Year & Tagline */}
-            <div className="flex items-center gap-4">
-              <span className="text-2xl sm:text-3xl md:text-4xl font-black font-display text-[#f59e0b] tracking-tight">
+            <div className="flex items-center gap-3">
+              <span className="text-xl sm:text-2xl font-extrabold font-display text-[#f59e0b] tracking-tight">
                 {award.year}
               </span>
-              <div className="h-6 w-[1px] bg-white/15" />
-              <div className="text-[8px] sm:text-[9px] font-mono uppercase tracking-wider text-white/50 leading-tight">
-                A GLOBAL<br />PLATFORM<br />FOR A BRIGHTER<br />TOMORROW
+              <div className="h-5 w-[1px] bg-white/15" />
+              <div className="text-[8px] font-mono uppercase tracking-wider text-white/50 leading-tight">
+                GLOBAL STUDENT DISTINCTION
               </div>
             </div>
 
             {/* Title & Issuer */}
-            <div className="space-y-1 max-w-[420px]">
+            <div className="space-y-1 max-w-[380px]">
               {renderCardTitle(award.title, true)}
-              <div className="pt-1.5">
-                <p className="text-sm sm:text-base font-semibold text-white/90">
-                  {award.issuer.split(' (')[0]}
-                </p>
-                <p className="text-xs sm:text-sm text-white/50 font-mono">
-                  {award.issuer.includes('(') ? `(${award.issuer.split('(')[1]}` : ''}
-                </p>
-              </div>
-              <p className="text-xs sm:text-sm text-white/60 leading-relaxed pt-1.5 font-sans">
+              <p className="text-xs sm:text-sm font-semibold text-white/85 pt-0.5">
+                {award.issuer}
+              </p>
+              <p className="text-xs text-white/60 leading-relaxed pt-1 font-sans">
                 {award.description}
               </p>
             </div>
@@ -749,27 +741,19 @@ export default function AwardsSection() {
           <MerwinTreeArtwork />
 
           {/* Laureates Divider & Header */}
-          <div className="relative z-10 mt-6 pt-4 pb-2 border-b border-white/[0.08] flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <span className="text-[9.5px] font-mono uppercase tracking-[0.2em] text-amber-400/90 font-bold">
-                OFFICIAL LAUREATES
-              </span>
-              <div className="w-12 h-[1px] bg-amber-400/40 hidden sm:block" />
-            </div>
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-xl sm:text-2xl font-black text-[#f59e0b] font-display">5</span>
-              <span className="text-[8px] sm:text-[8.5px] font-mono uppercase tracking-wider text-white/50">
-                OFFICIAL LAUREATES
-              </span>
-            </div>
+          <div className="relative z-10 mt-4 pt-3 pb-1.5 border-b border-white/[0.08] flex items-center justify-between">
+            <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-amber-400/90 font-bold">
+              OFFICIAL LAUREATES
+            </span>
+            <span className="text-xs font-mono font-bold text-[#f59e0b]">
+              05 HONOUREES
+            </span>
           </div>
 
-          {/* Official Laureates Vertical Timeline + Seal & Archive Watermark */}
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-4 items-end mt-2">
-            {/* Left 7 Columns: Vertical Timeline */}
-            <div className="sm:col-span-7 relative pl-1 space-y-0">
-              {/* Continuous vertical glowing golden track line */}
-              <div className="absolute left-[64px] sm:left-[72px] top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#fef08a] via-[#f59e0b] to-[#b45309] shadow-[0_0_8px_rgba(245,158,11,0.5)]" />
+          {/* Official Laureates Vertical Timeline + Seal */}
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end mt-1.5">
+            <div className="sm:col-span-8 relative pl-1 space-y-0">
+              <div className="absolute left-[60px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#fef08a] via-[#f59e0b] to-[#b45309]" />
 
               {award.honourees?.map((item, lIdx) => {
                 const [name, roleWithYear] = item.split(' — ');
@@ -778,54 +762,31 @@ export default function AwardsSection() {
                 return (
                   <div
                     key={lIdx}
-                    className="flex items-center justify-between py-2 sm:py-2.5 border-b border-white/[0.06] group/row hover:bg-white/[0.02] transition-colors"
+                    className="flex items-center justify-between py-1.5 border-b border-white/[0.06] group/row hover:bg-white/[0.02] transition-colors"
                   >
-                    {/* Year */}
-                    <span className="w-[54px] sm:w-[62px] text-[11px] sm:text-xs font-mono text-white/50 tracking-wider shrink-0">
+                    <span className="w-[52px] text-[10px] font-mono text-white/50 tracking-wider shrink-0">
                       {yearSpan}
                     </span>
-
-                    {/* Golden glowing node on the line */}
-                    <div className="relative z-10 w-2.5 h-2.5 rounded-full bg-[#fef08a] border-2 border-[#f59e0b] shadow-[0_0_8px_#f59e0b] shrink-0 mx-2" />
-
-                    {/* Name */}
-                    <span className="flex-1 pl-2 text-xs sm:text-sm font-semibold text-white tracking-tight group-hover/row:text-amber-200 transition-colors truncate">
+                    <div className="relative z-10 w-2 h-2 rounded-full bg-[#fef08a] border border-[#f59e0b] shrink-0 mx-1.5" />
+                    <span className="flex-1 pl-1.5 text-xs font-semibold text-white tracking-tight group-hover/row:text-amber-200 transition-colors truncate">
                       {name}
-                    </span>
-
-                    {/* Arrow */}
-                    <span className="text-white/30 text-xs sm:text-sm pl-2 group-hover/row:translate-x-1 group-hover/row:text-amber-400 transition-all shrink-0">
-                      →
                     </span>
                   </div>
                 );
               })}
             </div>
 
-            {/* Right 5 Columns: IEEE CS Seal & Watermark 01 */}
-            <div className="sm:col-span-5 flex flex-col justify-between items-end gap-5 pt-2">
+            <div className="hidden sm:flex sm:col-span-4 flex-col justify-end items-end">
               <IeeeCsSeal />
-
-              {/* Watermark 01 */}
-              <div className="flex items-baseline gap-3 select-none pointer-events-none">
-                <span className="text-6xl sm:text-7xl md:text-8xl font-black font-display text-white/[0.08] leading-none">
-                  01
-                </span>
-
-              </div>
             </div>
           </div>
-
-          {/* Card Bottom Footer */}
-
         </div>
       );
     }
 
     // ═════════════════════════════════════════════════════════════
-    // CARDS 2 TO 21: BESPOKE SECTION MONOLITHS
+    // CARDS 2 TO 21: COMPACT SECTION MONOLITHS
     // ═════════════════════════════════════════════════════════════
-    const isBangalore = award.id === 'bangalore-scholarship';
     const hasRecipient = award.honourees && award.honourees.length > 0;
     const recipient = hasRecipient ? award.honourees![0] : null;
     const [recipientName, recipientRole] = recipient ? recipient.split(' — ') : ['', ''];
@@ -834,30 +795,24 @@ export default function AwardsSection() {
       <div
         key={award.id}
         style={{ willChange: 'transform' }}
-        className="w-[90vw] sm:w-[500px] md:w-[560px] lg:w-[600px] min-h-[640px] shrink-0 rounded-[30px] sm:rounded-[36px] bg-[#06080e] border border-white/10 hover:border-amber-400/40 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden transition-all duration-300 shadow-[0_20px_60px_rgba(0,0,0,0.85)] group select-none"
+        className="w-[82vw] sm:w-[370px] md:w-[400px] min-h-[290px] sm:min-h-[315px] shrink-0 rounded-2xl sm:rounded-3xl bg-[#06080e] border border-white/10 hover:border-amber-400/40 p-5 sm:p-6 flex flex-col justify-between gap-5 relative overflow-hidden transition-all duration-300 shadow-[0_16px_45px_rgba(0,0,0,0.8)] group select-none"
       >
-        {/* Inner subtle glow ring */}
-        <div className="absolute inset-0 rounded-[30px] sm:rounded-[36px] border border-white/[0.04] pointer-events-none" />
-
-        {/* Top Bar Header */}
-
+        <div className="absolute inset-0 rounded-2xl sm:rounded-3xl border border-white/[0.04] pointer-events-none" />
 
         {/* Hero Section */}
-        <div className="relative z-10 mt-5 space-y-4">
-          {/* Year */}
+        <div className="relative z-10 space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-2xl sm:text-3xl md:text-4xl font-black font-display text-[#f59e0b] tracking-tight">
+            <span className="text-xl sm:text-2xl font-extrabold font-display text-[#f59e0b] tracking-tight">
               {award.year}
             </span>
           </div>
 
-          {/* Title & Issuer */}
-          <div className="space-y-1 max-w-[440px]">
+          <div className="space-y-1 max-w-[330px]">
             {renderCardTitle(award.title, false)}
-            <p className="text-xs sm:text-sm font-mono text-white/60 tracking-wide pt-1">
+            <p className="text-[11px] sm:text-xs font-mono text-white/55 tracking-wide pt-0.5">
               {award.issuer}
             </p>
-            <p className="text-xs sm:text-sm text-white/60 leading-relaxed pt-1.5 font-sans">
+            <p className="text-xs text-white/65 leading-relaxed pt-1 font-sans">
               {award.description}
             </p>
           </div>
@@ -867,69 +822,43 @@ export default function AwardsSection() {
         <OrbitalArcsArtwork />
 
         {/* Recipient Card or Distinction Scope Badge */}
-        <div className="relative z-10 mt-6">
+        <div className="relative z-10">
           {hasRecipient ? (
-            <div>
-              <span className="text-[9px] font-mono text-[#f59e0b] tracking-[0.22em] uppercase font-bold block mb-2">
+            <div className="bg-[#090e1b]/95 border border-white/10 group-hover:border-amber-400/35 rounded-xl p-2.5 sm:p-3 flex items-center justify-between gap-3 transition-all">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-7 h-7 rounded-full bg-black/60 border border-amber-400/40 flex items-center justify-center text-amber-400 text-[11px] shrink-0">
+                  ★
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-bold text-white tracking-tight truncate">
+                    {recipientName}
+                  </div>
+                  <div className="text-[10px] text-white/50 font-mono truncate">
+                    {recipientRole || 'Honouree'}
+                  </div>
+                </div>
+              </div>
+              <span className="text-[9px] font-mono uppercase tracking-wider text-amber-400/80 shrink-0">
                 RECIPIENT
               </span>
-              <div className="bg-[#090e1b]/95 hover:bg-[#0e1628] border border-white/10 hover:border-amber-400/40 rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-3 max-w-[360px] transition-all group/recip shadow-lg">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-black/60 border border-amber-400/40 flex items-center justify-center text-amber-400 text-xs shadow-[0_0_10px_rgba(245,158,11,0.25)] shrink-0">
-                    ★
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold text-white tracking-tight group-hover/recip:text-amber-200 transition-colors">
-                      {recipientName}
-                    </div>
-                    <div className="text-[11px] text-white/50 font-mono">
-                      {recipientRole || 'Honouree'}
-                    </div>
-                  </div>
-                </div>
-                <span className="text-white/40 group-hover/recip:translate-x-1 group-hover/recip:text-amber-400 transition-all text-sm pr-1">
-                  →
-                </span>
-              </div>
             </div>
           ) : (
-            <div>
-              <span className="text-[9px] font-mono text-white/45 tracking-[0.22em] uppercase font-bold block mb-2">
-                RECOGNITION SCOPE
-              </span>
-              <div className="bg-[#090e1b]/95 hover:bg-[#0e1628] border border-white/10 hover:border-white/20 rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-3 max-w-[360px] transition-all group/recip shadow-lg">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-black/60 border border-white/20 flex items-center justify-center text-amber-400/90 text-xs shrink-0">
-                    ❖
+            <div className="bg-[#090e1b]/95 border border-white/10 group-hover:border-white/20 rounded-xl p-2.5 sm:p-3 flex items-center justify-between gap-3 transition-all">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-7 h-7 rounded-full bg-black/60 border border-white/20 flex items-center justify-center text-amber-400/90 text-[11px] shrink-0">
+                  ❖
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-bold text-white tracking-tight truncate">
+                    IEEE Student Branch Distinction
                   </div>
-                  <div>
-                    <div className="text-sm font-bold text-white tracking-tight group-hover/recip:text-amber-100 transition-colors">
-                      IEEE Student Branch Distinction
-                    </div>
-                    <div className="text-[11px] text-white/50 font-mono">
-                      {award.category}
-                    </div>
+                  <div className="text-[10px] text-white/50 font-mono truncate">
+                    {award.category}
                   </div>
                 </div>
-                <span className="text-white/40 group-hover/recip:translate-x-1 group-hover/recip:text-amber-400 transition-all text-sm pr-1">
-                  →
-                </span>
               </div>
             </div>
           )}
-        </div>
-
-        {/* Lower Graphic Stack & Large Watermark Archive Index */}
-        <div className="relative z-10 flex items-end justify-between gap-4 mt-6 pt-2">
-          {/* Left Vertical Brand Motto */}
-
-
-          {/* Right Watermark & Archive Details */}
-          <div className="flex flex-col items-end gap-1">
-
-
-
-          </div>
         </div>
       </div>
     );
@@ -938,7 +867,7 @@ export default function AwardsSection() {
   return (
     <section
       id="awards"
-      className="w-full py-12 sm:py-16 bg-[#04060a] text-[#f4f4f7] relative overflow-hidden border-b border-white/[0.08]"
+      className="w-full py-8 sm:py-10 bg-[#04060a] text-[#f4f4f7] relative overflow-hidden border-b border-white/[0.08]"
     >
       <style jsx global>{`
         .awards-full-runway::-webkit-scrollbar {
@@ -954,15 +883,15 @@ export default function AwardsSection() {
       <div className="absolute top-1/3 left-1/3 -translate-y-1/2 w-[650px] h-[450px] bg-amber-500/[0.035] rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[350px] bg-sky-500/[0.025] rounded-full blur-[150px] pointer-events-none" />
 
-      <div className="w-full space-y-6 relative z-10">
+      <div className="w-full space-y-4 relative z-10">
         {/* ── FULL-WIDTH HEADER ── */}
-        <div className="px-6 sm:px-12 md:px-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/[0.08]">
-          <div className="space-y-1.5">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase font-display tracking-tight text-white leading-none">
+        <div className="px-6 sm:px-12 md:px-16 flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-white/[0.08]">
+          <div className="space-y-1">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase font-display tracking-tight text-white leading-none">
               Awards &amp; Honours
             </h2>
-            <p className="text-xs sm:text-sm text-white/60 font-sans leading-relaxed max-w-2xl">
-              Glide through 25 years of recognized IEEE engineering achievements, global scholarships, and branch leadership excellence.
+            <p className="text-xs text-white/60 font-sans leading-relaxed max-w-xl">
+              25 years of recognized IEEE engineering achievements, global scholarships, and branch leadership excellence.
             </p>
           </div>
         </div>
@@ -974,7 +903,7 @@ export default function AwardsSection() {
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUpOrLeave}
           onMouseLeave={handleMouseUpOrLeave}
-          className="awards-full-runway flex items-stretch gap-6 sm:gap-8 overflow-x-auto overflow-y-hidden pt-2 pb-6 px-6 sm:px-12 md:px-16 select-none w-full cursor-grab active:cursor-grabbing"
+          className="awards-full-runway flex items-stretch gap-5 sm:gap-6 overflow-x-auto overflow-y-hidden pt-1 pb-4 px-6 sm:px-12 md:px-16 select-none w-full cursor-grab active:cursor-grabbing"
         >
           {AWARDS_DATA.map((award, idx) => renderCard(award, idx))}
         </div>

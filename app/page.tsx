@@ -12,7 +12,6 @@ import SocietyFestsSection from '@/components/landing/SocietyFestsSection';
 import ActivitiesBentoGrid from '@/components/landing/ActivitiesBentoGrid';
 import PublicationsSection from '@/components/landing/PublicationsSection';
 import BlogsAndPodcastSection from '@/components/landing/BlogsAndPodcastSection';
-import NisbitsSection from '@/components/landing/NisbitsSection';
 import TeamSection from '@/components/landing/TeamSection';
 import ChaptersSection from '@/components/landing/ChaptersSection';
 import SiteFooter from '@/components/landing/SiteFooter';
@@ -121,13 +120,10 @@ export default function HomePage() {
             {/* ── Astro-Bot Divider: Right to Left ── */}
             <RobotWalkingDivider direction="right-to-left" speed={0.95} />
 
-            {/* 9 ── NISB Blogs & Tech and Tales Podcast */}
+            {/* 9 ── NISB Blogs, Tech and Tales Podcast & NISBits Shorts */}
             <BlogsAndPodcastSection />
 
-            {/* 10 ── NISBits 60-Second Technical Shorts */}
-            <NisbitsSection />
-
-            {/* 11 ── Executive Committee / Team */}
+            {/* 10 ── Executive Committee / Team */}
             <TeamSection />
 
             {/* ── Astro-Bot Divider: Left to Right ── */}

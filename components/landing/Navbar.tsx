@@ -12,7 +12,6 @@ const NAV_ROUTES = [
   { label: 'Events', href: '#events' },
   { label: 'Activities', href: '#activities' },
   { label: 'Team', href: '#team' },
-  { label: 'NISBits', href: '#nisbits' },
   { label: 'Media', href: '#media' },
   { label: 'Contact', href: '#contact' },
 ];

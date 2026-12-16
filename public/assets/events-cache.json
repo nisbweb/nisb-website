@@ -113,7 +113,7 @@
     "id": "evt-11",
     "title": "Wafer Wars",
     "category": "CASS",
-    "date": "Jan 12, 2026",
+    "date": "Nov 12, 2026",
     "image": "/api/events/poster/1tdtSvu3AvSxwYWpvoakE6jCzm4ql1ZP6?v=live-v2",
     "venue": "NIE GJB",
     "description": "Organized by CASS at NIE GJB. Join NISB for hands-on learning, engineering excellence, and networking.",
@@ -123,8 +123,8 @@
     "id": "evt-12",
     "title": "GRSS School",
     "category": "GRSS",
-    "date": "Jan 3, 2026",
-    "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2070&auto=format&fit=crop",
+    "date": "Nov 3, 2026",
+    "image": "/api/events/poster/1ohzPptcofwZ4Hna0PGvMvnOLKZ6__egn?v=live-v2",
     "venue": "NIE Admin",
     "description": "Organized by GRSS  at NIE Admin. Join NISB for hands-on learning, engineering excellence, and networking.",
     "regLink": "https://social.nisb.in"
@@ -134,7 +134,7 @@
     "title": "The 33rd Cycle",
     "category": "NISB",
     "date": "Oct 28, 2026",
-    "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop",
+    "image": "/api/events/poster/1HrAiUOuNSdWCKyqHejg0Iygkhe7Fdg7r?v=live-v2",
     "venue": "NIE GJB",
     "description": "Organized by NISB at NIE GJB. Join NISB for hands-on learning, engineering excellence, and networking.",
     "regLink": "https://social.nisb.in"
@@ -144,7 +144,7 @@
     "title": "Squid Protocol",
     "category": "NISB",
     "date": "Oct 27, 2026",
-    "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop",
+    "image": "/api/events/poster/19LwZeAzigTCk7iOapMi6ewdk6mZQT6NJ?v=live-v2",
     "venue": "NIE GJB",
     "description": "Organized by NISB at NIE GJB. Join NISB for hands-on learning, engineering excellence, and networking.",
     "regLink": "https://social.nisb.in"
@@ -154,7 +154,7 @@
     "title": "Gitverse",
     "category": "NISB",
     "date": "Oct 22, 2026",
-    "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop",
+    "image": "/api/events/poster/1D_7eRQIvE9qdNIszUy7tzdd4uZRyd7Kv?v=live-v2",
     "venue": "Online",
     "description": "Organized by NISB at Online. Join NISB for hands-on learning, engineering excellence, and networking.",
     "regLink": "https://social.nisb.in"
@@ -177,26 +177,6 @@
     "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop",
     "venue": "NIE GJB",
     "description": "Organized by NISB at NIE GJB. Join NISB for hands-on learning, engineering excellence, and networking.",
-    "regLink": "https://social.nisb.in"
-  },
-  {
-    "id": "evt-18",
-    "title": "Hacktoberfest",
-    "category": "NISB",
-    "date": "Sep 5, 2026",
-    "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop",
-    "venue": "Online",
-    "description": "Organized by NISB at Online. Join NISB for hands-on learning, engineering excellence, and networking.",
-    "regLink": "https://social.nisb.in"
-  },
-  {
-    "id": "evt-19",
-    "title": "Cryptic Hunt & Valedictory",
-    "category": "CS",
-    "date": "Sep 1, 206",
-    "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070&auto=format&fit=crop",
-    "venue": "NIE GJB",
-    "description": "Organized by CS at NIE GJB. Join NISB for hands-on learning, engineering excellence, and networking.",
     "regLink": "https://social.nisb.in"
   },
   {
@@ -277,6 +257,26 @@
     "image": "/api/events/poster/1eqs5thcTVfjUr2tMMYgQQ5vN2G2WmhHv?v=live-v2",
     "venue": "NIE GJB",
     "description": "Organized by WIE at NIE GJB. Join NISB for hands-on learning, engineering excellence, and networking.",
+    "regLink": "https://social.nisb.in"
+  },
+  {
+    "id": "evt-18",
+    "title": "Hacktoberfest",
+    "category": "NISB",
+    "date": "Sep 5, 2026",
+    "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop",
+    "venue": "Online",
+    "description": "Organized by NISB at Online. Join NISB for hands-on learning, engineering excellence, and networking.",
+    "regLink": "https://social.nisb.in"
+  },
+  {
+    "id": "evt-19",
+    "title": "Cryptic Hunt & Valedictory",
+    "category": "CS",
+    "date": "Sep 1, 2026",
+    "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070&auto=format&fit=crop",
+    "venue": "NIE GJB",
+    "description": "Organized by CS at NIE GJB. Join NISB for hands-on learning, engineering excellence, and networking.",
     "regLink": "https://social.nisb.in"
   },
   {
@@ -380,6 +380,16 @@
     "regLink": "https://social.nisb.in"
   },
   {
+    "id": "evt-42",
+    "title": "echnical Visit to the Indian Institute of Space Science and Technology and Vikram Sarabhai Space Centre",
+    "category": "GRSS",
+    "date": "May 11, 2026",
+    "image": "/api/events/poster/1eywSB5OHzSRW1jdcoJ78uglIAxot9OO_?v=live-v2",
+    "venue": "",
+    "description": "Organized by GRSS at NIE Mysuru. Join NISB for hands-on learning, engineering excellence, and networking.",
+    "regLink": "https://social.nisb.in"
+  },
+  {
     "id": "evt-38",
     "title": "CrossCurrent & Valedictory",
     "category": "CASS",
@@ -413,20 +423,10 @@
     "id": "evt-41",
     "title": "Illume 26 Inauguration & BuzzCraft",
     "category": "CASS",
-    "date": "May 4, 3036",
+    "date": "May 4, 2026",
     "image": "/api/events/poster/1-Bb2GDU89wVp6brAcrDhwsJ5BUilVnvl?v=live-v2",
     "venue": "NIE NRN",
     "description": "Organized by CASS at NIE NRN. Join NISB for hands-on learning, engineering excellence, and networking.",
-    "regLink": "https://social.nisb.in"
-  },
-  {
-    "id": "evt-42",
-    "title": "echnical Visit to the Indian Institute of Space Science and Technology and Vikram Sarabhai Space Centre",
-    "category": "GRSS",
-    "date": "May 11, 2026",
-    "image": "/api/events/poster/1eywSB5OHzSRW1jdcoJ78uglIAxot9OO_?v=live-v2",
-    "venue": "",
-    "description": "Organized by GRSS at NIE Mysuru. Join NISB for hands-on learning, engineering excellence, and networking.",
     "regLink": "https://social.nisb.in"
   },
   {
@@ -1150,6 +1150,26 @@
     "regLink": "https://social.nisb.in"
   },
   {
+    "id": "evt-125",
+    "title": "Silicon Spectrum",
+    "category": "CASS",
+    "date": "May 8, 2025",
+    "image": "/api/events/poster/1BSfwKjRELwbQTBhS4Lt0s7F1-yFC9Xm1?v=live-v2",
+    "venue": "Online",
+    "description": "Organized by CASS at Online. Join NISB for hands-on learning, engineering excellence, and networking.",
+    "regLink": "https://social.nisb.in"
+  },
+  {
+    "id": "evt-126",
+    "title": "Deep Learning Algorithm",
+    "category": "GRSS",
+    "date": "May 7, 2025",
+    "image": "/api/events/poster/1LadyEjwBNFT_NDFV8ldf6a9kh8WehP3D?v=live-v2",
+    "venue": "NIE Admin",
+    "description": "Organized by GRSS at NIE Admin. Join NISB for hands-on learning, engineering excellence, and networking.",
+    "regLink": "https://social.nisb.in"
+  },
+  {
     "id": "evt-115",
     "title": "Electronics Essentials",
     "category": "CASS",
@@ -1247,26 +1267,6 @@
     "image": "/api/events/poster/1_QqYCy4_OWJIKfdBTPS_7fIzuXTeOU_V?v=live-v2",
     "venue": "Online",
     "description": "Organized by CS at Online. Join NISB for hands-on learning, engineering excellence, and networking.",
-    "regLink": "https://social.nisb.in"
-  },
-  {
-    "id": "evt-125",
-    "title": "Silicon Spectrum",
-    "category": "CASS",
-    "date": "May 8, 2025",
-    "image": "/api/events/poster/1BSfwKjRELwbQTBhS4Lt0s7F1-yFC9Xm1?v=live-v2",
-    "venue": "Online",
-    "description": "Organized by CASS at Online. Join NISB for hands-on learning, engineering excellence, and networking.",
-    "regLink": "https://social.nisb.in"
-  },
-  {
-    "id": "evt-126",
-    "title": "Deep Learning Algorithm",
-    "category": "GRSS",
-    "date": "May 7, 2025",
-    "image": "/api/events/poster/1LadyEjwBNFT_NDFV8ldf6a9kh8WehP3D?v=live-v2",
-    "venue": "NIE Admin",
-    "description": "Organized by GRSS at NIE Admin. Join NISB for hands-on learning, engineering excellence, and networking.",
     "regLink": "https://social.nisb.in"
   },
   {
@@ -1440,6 +1440,16 @@
     "regLink": "https://social.nisb.in"
   },
   {
+    "id": "evt-213",
+    "title": "CommuNIEty Discord Server",
+    "category": "NISB",
+    "date": "2025–2026",
+    "image": "/api/events/poster/1_WeCMbDu4UbzuX5MDj7VXZZB6XppriCc?v=live-v2",
+    "venue": "Online",
+    "description": "Organized by NISB at Online. Join NISB for hands-on learning, engineering excellence, and networking.",
+    "regLink": "https://social.nisb.in"
+  },
+  {
     "id": "evt-144",
     "title": "Silver Jubilee Celebration",
     "category": "NISB",
@@ -1507,26 +1517,6 @@
     "image": "/api/events/poster/1o_6pd5RGjKa4GTjNoR1sa0B7aOxVe7oh?v=live-v2",
     "venue": "NIE GJB",
     "description": "Organized by NISB at NIE GJB. Join NISB for hands-on learning, engineering excellence, and networking.",
-    "regLink": "https://social.nisb.in"
-  },
-  {
-    "id": "evt-151",
-    "title": "Adversarial Dome",
-    "category": "NISB",
-    "date": "Nov 10, 2024",
-    "image": "/api/events/poster/1gAKQuaLT6cd2n6-4k34WxPbcbzkdG-Fx?v=live-v2",
-    "venue": "NIE North Campus - Auditorium",
-    "description": "Organized by NISB at NIE North Campus - Auditorium. Join NISB for hands-on learning, engineering excellence, and networking.",
-    "regLink": "https://social.nisb.in"
-  },
-  {
-    "id": "evt-152",
-    "title": "Authentication 360",
-    "category": "NISB",
-    "date": "Nov 10, 2024",
-    "image": "/api/events/poster/1mQkVbVahBftZZar-N8GuQF3-Oho7HnM5?v=live-v2",
-    "venue": "NIE North Campus - Auditorium",
-    "description": "Organized by NISB at NIE North Campus - Auditorium. Join NISB for hands-on learning, engineering excellence, and networking.",
     "regLink": "https://social.nisb.in"
   },
   {
@@ -1610,6 +1600,26 @@
     "regLink": "https://social.nisb.in"
   },
   {
+    "id": "evt-151",
+    "title": "Adversarial Dome",
+    "category": "NISB",
+    "date": "Nov 10, 2024",
+    "image": "/api/events/poster/1gAKQuaLT6cd2n6-4k34WxPbcbzkdG-Fx?v=live-v2",
+    "venue": "NIE North Campus - Auditorium",
+    "description": "Organized by NISB at NIE North Campus - Auditorium. Join NISB for hands-on learning, engineering excellence, and networking.",
+    "regLink": "https://social.nisb.in"
+  },
+  {
+    "id": "evt-152",
+    "title": "Authentication 360",
+    "category": "NISB",
+    "date": "Nov 10, 2024",
+    "image": "/api/events/poster/1mQkVbVahBftZZar-N8GuQF3-Oho7HnM5?v=live-v2",
+    "venue": "NIE North Campus - Auditorium",
+    "description": "Organized by NISB at NIE North Campus - Auditorium. Join NISB for hands-on learning, engineering excellence, and networking.",
+    "regLink": "https://social.nisb.in"
+  },
+  {
     "id": "evt-161",
     "title": "Technical Workshop on DGPS",
     "category": "CS",
@@ -1650,16 +1660,6 @@
     "regLink": "https://social.nisb.in"
   },
   {
-    "id": "evt-165",
-    "title": "CodeFix",
-    "category": "CS",
-    "date": "Oct 24, 2023",
-    "image": "/api/events/poster/15jfKnsp9PdQta-sKy99HnDQ7jroDfAkG?v=live-v2",
-    "venue": "NIE North Campus - Auditorium",
-    "description": "Organized by CS at NIE North Campus - Auditorium. Join NISB for hands-on learning, engineering excellence, and networking.",
-    "regLink": "https://social.nisb.in"
-  },
-  {
     "id": "evt-166",
     "title": "Reverse Coding",
     "category": "CS",
@@ -1677,16 +1677,6 @@
     "image": "/api/events/poster/1MMerwnVgs5K4TVF5QPdG9qij9cYIXsLg?v=live-v2",
     "venue": "NIE North Campus - Auditorium",
     "description": "Organized by CS at NIE North Campus - Auditorium. Join NISB for hands-on learning, engineering excellence, and networking.",
-    "regLink": "https://social.nisb.in"
-  },
-  {
-    "id": "evt-168",
-    "title": "Logic - Craft",
-    "category": "NISB",
-    "date": "Oct 19, 2023",
-    "image": "/api/events/poster/1XASpjVt88mop2BS2zt6efufNNf1AlbMS?v=live-v2",
-    "venue": "NIE Admin",
-    "description": "Organized by NISB at NIE Admin. Join NISB for hands-on learning, engineering excellence, and networking.",
     "regLink": "https://social.nisb.in"
   },
   {
@@ -1737,16 +1727,6 @@
     "image": "/api/events/poster/163nNXCWDC_lcu9Pzr1Sc_KB_PWZA6nfO?v=live-v2",
     "venue": "NIE Admin",
     "description": "Organized by GRSS at NIE Admin. Join NISB for hands-on learning, engineering excellence, and networking.",
-    "regLink": "https://social.nisb.in"
-  },
-  {
-    "id": "evt-174",
-    "title": "Neuro vision",
-    "category": "NISB",
-    "date": "Aug 26, 2024",
-    "image": "/api/events/poster/1UwMUdUdAhNVVkOSvjqPnTDIYXw1tUlxN?v=live-v2",
-    "venue": "NIE North Campus - Auditorium",
-    "description": "Organized by NISB at NIE North Campus - Auditorium. Join NISB for hands-on learning, engineering excellence, and networking.",
     "regLink": "https://social.nisb.in"
   },
   {
@@ -1837,6 +1817,16 @@
     "image": "/api/events/poster/1rRNMCpgQUXeg88reEnvgeltk5Do7667v?v=live-v2",
     "venue": "Online",
     "description": "Organized by NISB at Online. Join NISB for hands-on learning, engineering excellence, and networking.",
+    "regLink": "https://social.nisb.in"
+  },
+  {
+    "id": "evt-174",
+    "title": "Neuro vision",
+    "category": "NISB",
+    "date": "Aug 26, 2024",
+    "image": "/api/events/poster/1UwMUdUdAhNVVkOSvjqPnTDIYXw1tUlxN?v=live-v2",
+    "venue": "NIE North Campus - Auditorium",
+    "description": "Organized by NISB at NIE North Campus - Auditorium. Join NISB for hands-on learning, engineering excellence, and networking.",
     "regLink": "https://social.nisb.in"
   },
   {
@@ -2130,16 +2120,6 @@
     "regLink": "https://social.nisb.in"
   },
   {
-    "id": "evt-213",
-    "title": "CommuNIEty Discord Server",
-    "category": "NISB",
-    "date": "2025–2026",
-    "image": "/api/events/poster/1_WeCMbDu4UbzuX5MDj7VXZZB6XppriCc?v=live-v2",
-    "venue": "Online",
-    "description": "Organized by NISB at Online. Join NISB for hands-on learning, engineering excellence, and networking.",
-    "regLink": "https://social.nisb.in"
-  },
-  {
     "id": "evt-214",
     "title": "Blood Donation Camp",
     "category": "WIE",
@@ -2287,6 +2267,26 @@
     "image": "/api/events/poster/1ZAf8OOs4fqd-x99BAxTUBga5nWlTbnYp?v=live-v2",
     "venue": "",
     "description": "Organized by NISB at NIE Mysuru. Join NISB for hands-on learning, engineering excellence, and networking.",
+    "regLink": "https://social.nisb.in"
+  },
+  {
+    "id": "evt-165",
+    "title": "CodeFix",
+    "category": "CS",
+    "date": "Oct 24, 2023",
+    "image": "/api/events/poster/15jfKnsp9PdQta-sKy99HnDQ7jroDfAkG?v=live-v2",
+    "venue": "NIE North Campus - Auditorium",
+    "description": "Organized by CS at NIE North Campus - Auditorium. Join NISB for hands-on learning, engineering excellence, and networking.",
+    "regLink": "https://social.nisb.in"
+  },
+  {
+    "id": "evt-168",
+    "title": "Logic - Craft",
+    "category": "NISB",
+    "date": "Oct 19, 2023",
+    "image": "/api/events/poster/1XASpjVt88mop2BS2zt6efufNNf1AlbMS?v=live-v2",
+    "venue": "NIE Admin",
+    "description": "Organized by NISB at NIE Admin. Join NISB for hands-on learning, engineering excellence, and networking.",
     "regLink": "https://social.nisb.in"
   }
 ]

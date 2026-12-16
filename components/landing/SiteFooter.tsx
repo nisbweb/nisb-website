@@ -126,12 +126,7 @@ export default function SiteFooter() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/15">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.28em] text-[var(--text-muted)]">
-              <span className="inline-flex items-center gap-2 text-[var(--accent)] font-semibold">
-                <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" />
-                OPEN FREQUENCY
-              </span>
-              <span className="text-white/25">/</span>
-              <span>12.2995° N, 76.6409° E — MYSURU</span>
+
             </div>
 
             <h2 className="text-4xl sm:text-6xl md:text-7xl font-extrabold uppercase font-syne tracking-tight leading-[0.95] text-white">

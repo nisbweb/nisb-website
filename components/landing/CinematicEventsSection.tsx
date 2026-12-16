@@ -4,9 +4,9 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import {
   EventItem,
-  OFFICIAL_SPREADSHEET_ID,
   fetchLiveEvents,
   sanitizeImageUrl,
+  sortEventsNewestFirst,
 } from '@/lib/events-feed';
 
 // Top 6 Events pre-seeded for instant 0ms initial paint (matching latest Google Sheet updates)
@@ -195,10 +195,12 @@ export default function CinematicEventsSection() {
       }
 
       if (freshEvents.length > 0) {
-        const normalized = freshEvents.map((evt) => ({
-          ...evt,
-          image: sanitizeImageUrl(evt.image, evt.category),
-        }));
+        const normalized = sortEventsNewestFirst(
+          freshEvents.map((evt) => ({
+            ...evt,
+            image: sanitizeImageUrl(evt.image, evt.category),
+          }))
+        );
         setEvents(normalized);
         preloadTopEventImages(normalized, 6);
         try {
@@ -225,10 +227,12 @@ export default function CinematicEventsSection() {
         const parsedCache = JSON.parse(cachedRaw);
         const cachedItems = Array.isArray(parsedCache) ? parsedCache : parsedCache?.data;
         if (Array.isArray(cachedItems) && cachedItems.length > 0) {
-          const normalized = cachedItems.map((evt) => ({
-            ...evt,
-            image: sanitizeImageUrl(evt.image, evt.category),
-          }));
+          const normalized = sortEventsNewestFirst(
+            cachedItems.map((evt) => ({
+              ...evt,
+              image: sanitizeImageUrl(evt.image, evt.category),
+            }))
+          );
           setEvents(normalized);
           preloadTopEventImages(normalized, 6);
         }
@@ -374,14 +378,10 @@ export default function CinematicEventsSection() {
   const safeIndex =
     filteredEvents.length > 0 ? Math.min(currentIndex, filteredEvents.length - 1) : 0;
   const currentEvent = filteredEvents[safeIndex];
-  const prevEvent =
-    filteredEvents.length > 1
-      ? filteredEvents[(safeIndex - 1 + filteredEvents.length) % filteredEvents.length]
-      : null;
+  // Never wrap backward from newest (index 0) into 2023 archive events
+  const prevEvent = safeIndex > 0 ? filteredEvents[safeIndex - 1] : null;
   const nextEvent =
-    filteredEvents.length > 1
-      ? filteredEvents[(safeIndex + 1) % filteredEvents.length]
-      : null;
+    safeIndex < filteredEvents.length - 1 ? filteredEvents[safeIndex + 1] : null;
 
   const currentImgKey = currentEvent ? `${currentEvent.id}:${currentEvent.image}` : '';
   const isStageImgLoaded = currentImgKey ? Boolean(loadedMap[currentImgKey]) : false;
@@ -409,9 +409,9 @@ export default function CinematicEventsSection() {
   const jumpToIndex = useCallback(
     (targetIdx: number) => {
       if (filteredEvents.length === 0) return;
-      const wrapped = (targetIdx + filteredEvents.length) % filteredEvents.length;
-      setSlideDirection(wrapped >= safeIndex ? 1 : -1);
-      setCurrentIndex(wrapped);
+      const clamped = Math.max(0, Math.min(targetIdx, filteredEvents.length - 1));
+      setSlideDirection(clamped >= safeIndex ? 1 : -1);
+      setCurrentIndex(clamped);
     },
     [filteredEvents.length, safeIndex]
   );
@@ -419,13 +419,13 @@ export default function CinematicEventsSection() {
   const handleNext = useCallback(() => {
     if (filteredEvents.length === 0) return;
     setSlideDirection(1);
-    setCurrentIndex((prev) => (prev + 1) % filteredEvents.length);
+    setCurrentIndex((prev) => Math.min(filteredEvents.length - 1, prev + 1));
   }, [filteredEvents.length]);
 
   const handlePrev = useCallback(() => {
     if (filteredEvents.length === 0) return;
     setSlideDirection(-1);
-    setCurrentIndex((prev) => (prev - 1 + filteredEvents.length) % filteredEvents.length);
+    setCurrentIndex((prev) => Math.max(0, prev - 1));
   }, [filteredEvents.length]);
 
   // Escape closes lightbox
@@ -438,19 +438,19 @@ export default function CinematicEventsSection() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectedPosterEvent]);
 
-  // Visible filmstrip window centered on safeIndex: 9 slots on mobile (3x3), 5 on sm, 7 on md+
+  // Clamped chronological filmstrip window (never wraps index 0 backward into 2023 events)
   const filmstripItems = (() => {
     const count = Math.min(9, filteredEvents.length);
     if (count === 0) return [];
     const half = Math.floor(count / 2);
-    const items: { evt: EventItem; index: number }[] = [];
-    for (let offset = -half; offset <= half; offset++) {
-      if (items.length >= count) break;
-      const idx = (safeIndex + offset + filteredEvents.length) % filteredEvents.length;
-      items.push({ evt: filteredEvents[idx], index: idx });
-    }
-    return items;
+    const start = Math.max(0, Math.min(safeIndex - half, filteredEvents.length - count));
+    return filteredEvents.slice(start, start + count).map((evt, pos) => ({
+      evt,
+      index: start + pos,
+      pos,
+    }));
   })();
+  const activeFilmstripPos = filmstripItems.findIndex((item) => item.index === safeIndex);
 
   const handleStagePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return;
@@ -800,7 +800,8 @@ export default function CinematicEventsSection() {
                           <button
                             type="button"
                             onClick={handlePrev}
-                            className="w-10 h-10 rounded-full border border-white/20 hover:border-white text-white flex items-center justify-center text-sm transition-colors"
+                            disabled={safeIndex === 0}
+                            className="w-10 h-10 rounded-full border border-white/20 hover:border-white text-white flex items-center justify-center text-sm transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                             title="Previous Event"
                           >
                             ←
@@ -808,7 +809,8 @@ export default function CinematicEventsSection() {
                           <button
                             type="button"
                             onClick={handleNext}
-                            className="w-10 h-10 rounded-full bg-[var(--accent)] hover:opacity-90 text-[var(--void)] font-bold flex items-center justify-center text-sm transition-all shadow-[0_0_20px_var(--accent-glow)]"
+                            disabled={safeIndex >= filteredEvents.length - 1}
+                            className="w-10 h-10 rounded-full bg-[var(--accent)] hover:opacity-90 text-[var(--void)] font-bold flex items-center justify-center text-sm transition-all shadow-[0_0_20px_var(--accent-glow)] disabled:opacity-30 disabled:cursor-not-allowed"
                             title="Next Event"
                           >
                             →
@@ -826,17 +828,18 @@ export default function CinematicEventsSection() {
                         <span>CLICK ANY FRAME TO JUMP</span>
                       </div>
                       <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-2.5 sm:gap-3">
-                        {filmstripItems.map(({ evt, index }, pos) => {
+                        {filmstripItems.map(({ evt, index, pos }) => {
                           const isCurrent = index === safeIndex;
-                          // Keep 9 (3x3) on mobile, middle 5 on sm, middle 7 on md+
-                          const responsiveVisibility =
-                            filmstripItems.length === 9
-                              ? pos === 0 || pos === 8
-                                ? 'sm:hidden'
-                                : pos === 1 || pos === 7
-                                  ? 'sm:hidden md:block'
-                                  : ''
-                              : '';
+                          const totalSlots = filmstripItems.length;
+                          const centerPos = activeFilmstripPos === -1 ? Math.floor(totalSlots / 2) : activeFilmstripPos;
+                          const smStart = Math.max(0, Math.min(centerPos - 2, Math.max(0, totalSlots - 5)));
+                          const mdStart = Math.max(0, Math.min(centerPos - 3, Math.max(0, totalSlots - 7)));
+                          const inSm = pos >= smStart && pos < smStart + 5;
+                          const inMd = pos >= mdStart && pos < mdStart + 7;
+                          const responsiveVisibility = [
+                            !inSm ? 'sm:hidden' : 'sm:block',
+                            !inMd ? 'md:hidden' : 'md:block',
+                          ].join(' ');
                           return (
                             <button
                               key={`${evt.id}-${index}`}

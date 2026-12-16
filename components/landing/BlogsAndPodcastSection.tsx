@@ -2,6 +2,112 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import type { NisbitShort } from '@/app/api/nisbits/route';
+
+const NISBITS_PLAYLIST_URL = 'https://youtube.com/playlist?list=PLVDx7sfjQxUE&si=GvLNr1WOR9qF9mKk';
+
+const INITIAL_NISBITS: NisbitShort[] = [
+  {
+    id: 'guveAlqzaWI',
+    episode: 'BIT #10',
+    title: 'Turns out, clicking "I\'m not a robot" isn\'t the test',
+    description:
+      'Why modern CAPTCHAs track cursor kinematics, browser signals, and interaction timing rather than just the checkbox click.',
+    published: 'Aug 26, 2026',
+    url: 'https://www.youtube.com/shorts/guveAlqzaWI',
+    thumbnail: 'https://i.ytimg.com/vi/guveAlqzaWI/hqdefault.jpg',
+  },
+  {
+    id: '1lLemI6Qmb0',
+    episode: 'BIT #09',
+    title: 'How exactly battery percentage is calculated',
+    description:
+      'Voltage curves, coulomb counting, and battery management algorithms behind that 1% to 100% readout on your device.',
+    published: 'Aug 20, 2026',
+    url: 'https://www.youtube.com/shorts/1lLemI6Qmb0',
+    thumbnail: 'https://i.ytimg.com/vi/1lLemI6Qmb0/hqdefault.jpg',
+  },
+  {
+    id: 'N_K-FtTkEPA',
+    episode: 'BIT #08',
+    title: 'How does 3D printing work?',
+    description:
+      'From CAD slicing and G-code toolpaths to layer-by-layer additive manufacturing turning digital models into physical hardware.',
+    published: 'Aug 15, 2026',
+    url: 'https://www.youtube.com/shorts/N_K-FtTkEPA',
+    thumbnail: 'https://i.ytimg.com/vi/N_K-FtTkEPA/hqdefault.jpg',
+  },
+  {
+    id: 'DcR2C6HULrI',
+    episode: 'BIT #07',
+    title: 'What if a tiny electrical signal could control something much bigger?',
+    description:
+      'How transistors switch billions of times per second to turn micro-level electrical signals into modern computing power.',
+    published: 'Aug 10, 2026',
+    url: 'https://www.youtube.com/shorts/DcR2C6HULrI',
+    thumbnail: 'https://i.ytimg.com/vi/DcR2C6HULrI/hqdefault.jpg',
+  },
+  {
+    id: 'wRzMmo0qSPA',
+    episode: 'BIT #06',
+    title: 'Blink — Swipe — Wow: How displays refresh',
+    description:
+      'Subpixels, refresh rates, and OLED emission timing working together behind every smooth scroll on your screen.',
+    published: 'Aug 5, 2026',
+    url: 'https://www.youtube.com/shorts/wRzMmo0qSPA',
+    thumbnail: 'https://i.ytimg.com/vi/wRzMmo0qSPA/hqdefault.jpg',
+  },
+  {
+    id: 'k_p13q9S6Sc',
+    episode: 'BIT #05',
+    title: 'The Internet runs under the ocean, not through satellites',
+    description:
+      'Submarine fiber-optic cables carry over 95% of global internet traffic across ocean floors at the speed of light in glass.',
+    published: 'Jul 30, 2026',
+    url: 'https://www.youtube.com/shorts/k_p13q9S6Sc',
+    thumbnail: 'https://i.ytimg.com/vi/k_p13q9S6Sc/hqdefault.jpg',
+  },
+  {
+    id: 'cjv9HTR6taQ',
+    episode: 'BIT #04',
+    title: '2021 Meta Outage: When BGP & DNS vanished',
+    description:
+      'How a single backbone BGP routing withdrawal disconnected billions of users in minutes and locked engineers out of their own tools.',
+    published: 'Jul 25, 2026',
+    url: 'https://www.youtube.com/shorts/cjv9HTR6taQ',
+    thumbnail: 'https://i.ytimg.com/vi/cjv9HTR6taQ/hqdefault.jpg',
+  },
+  {
+    id: 'NN-udganA6Q',
+    episode: 'BIT #03',
+    title: "Why don't birds get electrocuted on power lines?",
+    description:
+      'Electric potential difference, current paths, and why standing on a single high-voltage conductor keeps zero voltage drop across the bird.',
+    published: 'Jul 20, 2026',
+    url: 'https://www.youtube.com/shorts/NN-udganA6Q',
+    thumbnail: 'https://i.ytimg.com/vi/NN-udganA6Q/hqdefault.jpg',
+  },
+  {
+    id: 'Xtwz4ggBjjI',
+    episode: 'BIT #02',
+    title: 'What actually happens when you make a UPI payment?',
+    description:
+      'NPCI switching, PSP routing, cryptographic MPIN verification, and real-time settlement in under two seconds.',
+    published: 'Jul 15, 2026',
+    url: 'https://www.youtube.com/shorts/Xtwz4ggBjjI',
+    thumbnail: 'https://i.ytimg.com/vi/Xtwz4ggBjjI/hqdefault.jpg',
+  },
+  {
+    id: 'fzcbDRkwVFc',
+    episode: 'BIT #01',
+    title: 'How do QR codes actually work?',
+    description:
+      'Finder patterns, binary bit matrices, and Reed–Solomon error correction that let damaged QR codes still scan cleanly.',
+    published: 'Jul 11, 2026',
+    url: 'https://www.youtube.com/shorts/fzcbDRkwVFc',
+    thumbnail: 'https://i.ytimg.com/vi/fzcbDRkwVFc/hqdefault.jpg',
+  },
+];
 
 interface SubstackPost {
   title: string;
@@ -132,9 +238,20 @@ export default function BlogsAndPodcastSection() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('ALL');
   const [selectedPost, setSelectedPost] = useState<SubstackPost | null>(null);
+  const [shorts, setShorts] = useState<NisbitShort[]>(INITIAL_NISBITS);
+  const [selectedShortIndex, setSelectedShortIndex] = useState<number | null>(null);
 
-  // Auto-sync live RSS feed from nisb.substack.com on mount
+  // Auto-sync live RSS feed from nisb.substack.com + NISBits playlist RSS on mount
   useEffect(() => {
+    fetch('/api/nisbits')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.success && Array.isArray(data.shorts) && data.shorts.length > 0) {
+          setShorts(data.shorts);
+        }
+      })
+      .catch(() => { });
+
     fetch('https://api.rss2json.com/v1/api.json?rss_url=https://nisb.substack.com/feed')
       .then(res => res.json())
       .then(data => {
@@ -183,14 +300,14 @@ export default function BlogsAndPodcastSection() {
         {/* ── SECTION HEADER ── */}
         <div className="flex flex-col gap-3 pb-5 border-b border-[var(--border-main)]">
           <span className="text-[10px] font-mono uppercase tracking-[0.4em] text-[var(--accent)] font-bold">
-            OFFICIAL NISB MEDIA &amp; PUBLICATIONS
+            OFFICIAL NISB MEDIA • BLOGS, PODCAST &amp; SHORTS
           </span>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-black uppercase font-display tracking-tight text-[var(--star-white)] leading-tight">
-              BLOGS &amp; <span className="text-[var(--accent)]">PODCAST</span>
+              MEDIA &amp; <span className="text-[var(--accent)]">PUBLICATIONS</span>
             </h2>
             <p className="text-[11px] font-mono text-[var(--text-muted)] max-w-xs">
-              Read NISBlogs on Substack and watch Tech &amp; Tales YouTube episodes.
+              Read NISBlogs on Substack, watch Tech &amp; Tales, and explore 60-second NISBits explainers.
             </p>
           </div>
         </div>
@@ -355,7 +472,167 @@ export default function BlogsAndPodcastSection() {
           </motion.div>
 
         </div>
+
+        {/* ── NISBITS: 60-SECOND TECH EXPLAINER SHORTS (CLUBBED IN MEDIA) ── */}
+        <div className="rounded-xl border border-[var(--border-main)] bg-[var(--card-bg)] p-4 sm:p-6 space-y-5 shadow-xl">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.28em] text-[var(--accent)] font-bold">
+                <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+                <span>NISBITS • 60-SECOND TECH SHORTS</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-extrabold uppercase font-display text-white tracking-tight">
+                Tech in{' '}
+                <span className="font-serif italic font-normal lowercase tracking-normal text-2xl sm:text-3xl text-[var(--accent)]">
+                  60 seconds
+                </span>
+              </h3>
+            </div>
+
+            <a
+              href={NISBITS_PLAYLIST_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="self-start sm:self-auto px-4 py-2 rounded-full border border-white/15 hover:border-[var(--accent)] bg-white/[0.04] hover:bg-[var(--accent)]/15 text-[11px] font-mono font-bold uppercase tracking-wider text-white transition-all flex items-center gap-1.5"
+            >
+              <span>Full Playlist ({shorts.length})</span>
+              <span className="text-[var(--accent)]">↗</span>
+            </a>
+          </div>
+
+          <div className="flex gap-3.5 overflow-x-auto pb-2" style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(6,182,212,0.3) transparent' }}>
+            {shorts.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelectedShortIndex(idx)}
+                className="group w-[168px] sm:w-[185px] shrink-0 rounded-xl border border-white/10 hover:border-[var(--accent)]/60 bg-[#040812] overflow-hidden text-left transition-all duration-300 hover:-translate-y-1"
+              >
+                <div className="relative aspect-[9/14] bg-black overflow-hidden">
+                  <img
+                    src={item.thumbnail}
+                    alt={item.title}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover brightness-90 group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#040812] via-transparent to-black/45" />
+                  <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/75 border border-white/15 text-[9px] font-mono font-bold text-[var(--accent)]">
+                    {item.episode}
+                  </span>
+                  <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-[var(--accent)] text-[var(--void)] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                    <svg className="w-3.5 h-3.5 translate-x-0.5 fill-current" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                </div>
+                <div className="p-3 space-y-1">
+                  <span className="text-[9px] font-mono text-white/45 block">
+                    {item.published}
+                  </span>
+                  <h4 className="text-xs font-display font-bold text-white group-hover:text-[var(--accent)] transition-colors line-clamp-2 leading-snug">
+                    {item.title}
+                  </h4>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
+
+      {/* ── NISBITS 9:16 SHORTS PLAYER MODAL ── */}
+      <AnimatePresence>
+        {selectedShortIndex !== null && shorts[selectedShortIndex] && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedShortIndex(null)}
+            className="fixed inset-0 z-[100000] bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0, y: 16 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 16 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-3xl max-h-[90vh] rounded-2xl bg-[#070b14] border border-white/20 p-5 sm:p-7 shadow-2xl overflow-y-auto flex flex-col md:flex-row gap-6 items-center"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedShortIndex(null)}
+                className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white font-mono text-sm flex items-center justify-center transition-colors"
+              >
+                ✕
+              </button>
+
+              <div className="w-[240px] sm:w-[270px] aspect-[9/16] shrink-0 rounded-xl overflow-hidden border border-white/15 bg-black">
+                <iframe
+                  src={`https://www.youtube.com/embed/${shorts[selectedShortIndex].id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+                  title={shorts[selectedShortIndex].title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="w-full h-full border-0"
+                />
+              </div>
+
+              <div className="flex-1 space-y-4 text-left">
+                <div className="flex items-center gap-2.5">
+                  <span className="px-2.5 py-0.5 rounded bg-[var(--accent)]/15 border border-[var(--accent)]/40 text-[var(--accent)] text-[10px] font-mono font-bold">
+                    {shorts[selectedShortIndex].episode}
+                  </span>
+                  <span className="text-xs font-mono text-white/50">
+                    {shorts[selectedShortIndex].published}
+                  </span>
+                </div>
+
+                <h3 className="text-xl sm:text-2xl font-bold font-display text-white leading-tight">
+                  {shorts[selectedShortIndex].title}
+                </h3>
+
+                <p className="text-sm font-serif italic text-white/75 leading-relaxed">
+                  {shorts[selectedShortIndex].description}
+                </p>
+
+                <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSelectedShortIndex((prev) =>
+                          prev === null ? 0 : (prev - 1 + shorts.length) % shorts.length
+                        )
+                      }
+                      className="px-3.5 py-2 rounded-full border border-white/20 hover:border-white text-xs font-mono text-white transition-colors"
+                    >
+                      ← Prev
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSelectedShortIndex((prev) =>
+                          prev === null ? 0 : (prev + 1) % shorts.length
+                        )
+                      }
+                      className="px-3.5 py-2 rounded-full border border-white/20 hover:border-white text-xs font-mono text-white transition-colors"
+                    >
+                      Next →
+                    </button>
+                  </div>
+
+                  <a
+                    href={shorts[selectedShortIndex].url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 rounded-full bg-[var(--accent)] text-[var(--void)] text-xs font-mono font-bold uppercase tracking-wider"
+                  >
+                    YouTube Shorts ↗
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ── ARTICLE READING MODAL OVERLAY ── */}
       <AnimatePresence>

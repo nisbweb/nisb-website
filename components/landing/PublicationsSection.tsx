@@ -14,7 +14,7 @@ const fadeUp = {
 };
 
 interface ArchiveEdition {
-  year: string;
+  label: string;
   url: string;
 }
 
@@ -24,6 +24,8 @@ interface PublicationItem {
   edition: string;
   cover: string;
   href: string;
+  secondaryHref?: string;
+  secondaryCta?: string;
   desc: string;
   cta: string;
   archives?: ArchiveEdition[];
@@ -32,32 +34,33 @@ interface PublicationItem {
 const PUBLICATIONS: PublicationItem[] = [
   {
     title: 'MANAS',
-    subtitle: 'NISB Half-Yearly Newsletter',
-    edition: 'Volume 12',
+    subtitle: 'Half-Yearly Newsletter',
+    edition: '2026 Edition',
     cover: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/Manas%2026.png',
     href: 'https://drive.google.com/file/d/1IVuRX4ufSidQTY7JNqsXEw8h_bmfeoib/view',
     desc: "A vibrant compilation of NISB's events, industrial visits, technical workshops, social initiatives, member achievements, and memorable moments from the first half of the year.",
     cta: 'Read Newsletter ↗',
     archives: [
-      { year: 'Volume 12', url: 'https://drive.google.com/file/d/1IVuRX4ufSidQTY7JNqsXEw8h_bmfeoib/view' },
-      { year: 'Volume 11', url: 'https://drive.google.com/file/d/1IVuRX4ufSidQTY7JNqsXEw8h_bmfeoib/view' },
-      { year: 'Volume 10', url: 'https://drive.google.com/file/d/1IVuRX4ufSidQTY7JNqsXEw8h_bmfeoib/view' },
-      { year: 'Volume 9', url: 'https://drive.google.com/file/d/1IVuRX4ufSidQTY7JNqsXEw8h_bmfeoib/view' },
+      { label: '2024 (Ed. 2)', url: 'https://drive.google.com/file/d/1ZG9JOIF7PYGPNckzRzu3w4Vf9Ln20XpD/view?usp=sharing' },
+      { label: '2024 (Ed. 1)', url: 'https://drive.google.com/file/d/1S975hHfoUPdhYjNZgHMIAmiD9vuIJuio/view?usp=sharing' },
+      { label: '2023', url: 'https://drive.google.com/file/d/1X_Y8EgUA7FaaZ4YiaG7jz8mgeNJASosf/view?usp=sharing' },
     ],
   },
   {
     title: 'JIJNASA',
-    subtitle: 'NISB Annual Flagship Magazine',
-    edition: 'Jijnasa 26 Flagship',
+    subtitle: 'Annual Flagship Magazine',
+    edition: '2026 Edition',
     cover: 'https://cdnm.heyzine.com/files/r/3a6fd5a234369864efb30380ca1b8fd7a999b978f-thumb.jpg',
     href: 'https://heyzine.com/flip-book/4369864ea1.html',
+    secondaryHref: 'https://drive.google.com/file/d/1Q2Dv9HtEQD5CqyjM-JAUKevBnbc8O89E/view?usp=sharing',
+    secondaryCta: 'Download PDF ↗',
     desc: 'The annual flagship publication celebrating 25+ years of NISB engineering excellence, creative writing, research explorations, and student innovation.',
     cta: 'Read Flipbook ↗',
     archives: [
-      { year: '2026 Flipbook', url: 'https://heyzine.com/flip-book/4369864ea1.html' },
-      { year: '2026 PDF', url: 'https://drive.google.com/file/d/1Q2Dv9HtEQD5CqyjM-JAUKevBnbc8O89E/view?usp=sharing' },
-      { year: 'Volume 11', url: 'https://tinyurl.com/JIJNASA-2025' },
-      { year: 'Volume 10', url: 'https://tinyurl.com/JIJNASA-2025' },
+      { label: '2025 (Flipbook)', url: 'https://tinyurl.com/JIJNASA-2025' },
+      { label: '2025 (PDF)', url: 'https://drive.google.com/file/d/1TDvLes_1qqPScCuo4VGmWwccofT2bV3R/view?usp=sharing' },
+      { label: '2024 (PDF)', url: 'https://drive.google.com/file/d/1h18DkvPuZpl3GFYxeB8Lq_5Q8-lyMmL0/view?usp=sharing' },
+      { label: '2023 (Vol. 9)', url: 'https://drive.google.com/file/d/1j2RivVdt2e9Hqs8nf1i05e4X1s0JxJQX/view?usp=sharing' },
     ],
   },
 ];
@@ -144,22 +147,21 @@ export default function PublicationsSection() {
                     {pub.desc}
                   </p>
 
-                  {/* Previous Editions Archive */}
                   {pub.archives && pub.archives.length > 0 && (
-                    <div className="mt-5 pt-4 border-t border-white/5">
-                      <span className="text-[9px] font-mono text-white/40 uppercase tracking-widest block mb-2 font-medium">
-                        Archive Editions
+                    <div className="mt-5 pt-4 border-t border-white/10">
+                      <span className="text-[9px] font-mono text-white/45 uppercase tracking-widest block mb-2 font-medium">
+                        Previous Editions
                       </span>
                       <div className="flex items-center gap-2 flex-wrap">
                         {pub.archives.map((ed) => (
                           <a
-                            key={ed.year}
+                            key={ed.label}
                             href={ed.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-white/25 text-[10px] font-mono text-white/70 hover:text-white transition-colors"
+                            className="px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-[var(--accent)]/50 text-[10px] font-mono text-white/75 hover:text-white transition-colors"
                           >
-                            {ed.year} ↗
+                            {ed.label} ↗
                           </a>
                         ))}
                       </div>
@@ -167,15 +169,27 @@ export default function PublicationsSection() {
                   )}
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between">
-                  <a
-                    href={pub.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-mono font-bold text-white group-hover:text-[var(--accent)] flex items-center gap-1.5 transition-colors"
-                  >
-                    <span>{pub.cta}</span>
-                  </a>
+                <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3 flex-wrap">
+                  <div className="flex items-center gap-4 flex-wrap">
+                    <a
+                      href={pub.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-mono font-bold text-white group-hover:text-[var(--accent)] flex items-center gap-1.5 transition-colors"
+                    >
+                      <span>{pub.cta}</span>
+                    </a>
+                    {pub.secondaryHref && pub.secondaryCta && (
+                      <a
+                        href={pub.secondaryHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-mono font-semibold text-white/65 hover:text-white transition-colors"
+                      >
+                        {pub.secondaryCta}
+                      </a>
+                    )}
+                  </div>
                   <a
                     href={pub.href}
                     target="_blank"

@@ -21,10 +21,9 @@ const SECTION_META: Record<string, { code: string; label: string }> = {
   '#activities': { code: '06', label: 'ACTIVITIES' },
   '#publications': { code: '07', label: 'PUBLICATIONS' },
   '#media': { code: '08', label: 'MEDIA' },
-  '#nisbits': { code: '09', label: 'NISBITS' },
-  '#team': { code: '10', label: 'CORE TEAM' },
-  '#chapters': { code: '11', label: 'CHAPTERS' },
-  '#contact': { code: '12', label: 'CONTACT' },
+  '#team': { code: '09', label: 'CORE TEAM' },
+  '#chapters': { code: '10', label: 'CHAPTERS' },
+  '#contact': { code: '11', label: 'CONTACT' },
 };
 
 // 5 overlapping organic brush bands spanning 0-100vh with staggered timing
