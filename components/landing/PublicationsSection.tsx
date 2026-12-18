@@ -35,15 +35,14 @@ const PUBLICATIONS: PublicationItem[] = [
   {
     title: 'MANAS',
     subtitle: 'Half-Yearly Newsletter',
-    edition: '2026 Edition',
+    edition: '12th Edition (2026)',
     cover: '/assets/opt/manas-26.webp',
     href: 'https://drive.google.com/file/d/1IVuRX4ufSidQTY7JNqsXEw8h_bmfeoib/view',
     desc: "A vibrant compilation of NISB's events, industrial visits, technical workshops, social initiatives, member achievements, and memorable moments from the first half of the year.",
     cta: 'Read Newsletter ↗',
     archives: [
-      { label: '2024 (Vol. 2)', url: 'https://drive.google.com/file/d/1ZG9JOIF7PYGPNckzRzu3w4Vf9Ln20XpD/view?usp=sharing' },
-      { label: '2024 (Vol. 1)', url: 'https://drive.google.com/file/d/1S975hHfoUPdhYjNZgHMIAmiD9vuIJuio/view?usp=sharing' },
-      { label: '2023', url: 'https://drive.google.com/file/d/1X_Y8EgUA7FaaZ4YiaG7jz8mgeNJASosf/view?usp=sharing' },
+      { label: '10th Edition (2024)', url: 'https://drive.google.com/file/d/1ZG9JOIF7PYGPNckzRzu3w4Vf9Ln20XpD/view?usp=sharing' },
+      { label: '9th Edition (2023)', url: 'https://drive.google.com/file/d/1X_Y8EgUA7FaaZ4YiaG7jz8mgeNJASosf/view?usp=sharing' },
     ],
   },
   {
