@@ -128,17 +128,13 @@ const stagePosterVariants: Variants = {
   }),
 };
 
-function preloadTopEventImages(items: EventItem[], count = 6) {
+function preloadTopEventImages(items: EventItem[], count = 2) {
   if (typeof window === 'undefined') return;
   items.slice(0, count).forEach((evt) => {
     if (!evt.image) return;
     const img = new Image();
     img.src = evt.image;
   });
-}
-
-if (typeof window !== 'undefined') {
-  preloadTopEventImages(INITIAL_TOP_EVENTS, 6);
 }
 
 const SOCIETY_CATEGORIES = ['ALL', 'NISB', 'CS', 'WIE', 'CASS', 'RAS', 'GRSS'];
@@ -241,7 +237,7 @@ export default function CinematicEventsSection() {
       // Ignore parse errors
     }
 
-    preloadTopEventImages(INITIAL_TOP_EVENTS, 6);
+    preloadTopEventImages(INITIAL_TOP_EVENTS, 2);
     fetchLiveSpreadsheet();
 
     const autoSyncInterval = setInterval(() => {
@@ -497,11 +493,8 @@ export default function CinematicEventsSection() {
                   setSearchQuery(e.target.value);
                   setCurrentIndex(0);
                 }}
-                className="w-full pl-8 pr-3 py-2 rounded-full bg-white/[0.03] border border-white/15 text-xs font-mono text-white placeholder-white/40 focus:outline-none focus:border-[var(--accent)] transition-colors"
+                className="w-full px-4 py-2 rounded-full bg-white/[0.03] border border-white/15 text-xs font-mono text-white placeholder-white/40 focus:outline-none focus:border-[var(--accent)] transition-colors"
               />
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-mono text-white/40 pointer-events-none">
-                /
-              </span>
             </div>
 
             {/* Stage vs Grid View Toggle */}

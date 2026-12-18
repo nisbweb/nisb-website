@@ -20,7 +20,7 @@ const ACTIVITIES = [
     category: 'INITIATIVE',
     title: 'Focus Groups',
     desc: 'Hands-on technical incubation where curiosity meets code and circuits. Turning ideas into real-world software applications, AI models, and embedded hardware prototypes.',
-    image: '/image copy 2.png',
+    image: '/assets/opt/activity-focus.webp',
     aspectRatio: '16 / 10',
   },
   {
@@ -29,7 +29,7 @@ const ACTIVITIES = [
     category: 'VISITS',
     title: 'Industrial Visits',
     desc: 'Connecting students directly with premier national research facilities, space launch centers, and advanced manufacturing plants including ISRO, IIST, and IISc.',
-    image: '/WhatsApp Image 2026-08-08 at 22.33.54.jpeg',
+    image: '/assets/opt/activity-visits.webp',
     aspectRatio: '16 / 10',
   },
   {
@@ -38,7 +38,7 @@ const ACTIVITIES = [
     category: 'WORKSHOPS',
     title: 'Weekly Meetups',
     desc: 'Regular interactive sessions where students code together, build algorithmic confidence, and explore Machine Learning, DSA, and modern developer workflows.',
-    image: '/WhatsApp Image 2026-09-10 at 14.28.18.jpeg',
+    image: '/assets/opt/activity-meetups.webp',
     aspectRatio: '1600 / 764',
   },
   {
@@ -47,7 +47,7 @@ const ACTIVITIES = [
     category: 'IMPACT',
     title: 'Social Initiatives',
     desc: 'Stepping beyond engineering to create real community impact — from rural school STEM outreach (Vigyaan) and elder-care companionship to campus blood donation drives.',
-    image: '/image copy.png',
+    image: '/assets/opt/activity-social.webp',
     aspectRatio: '1600 / 764',
   },
 ];

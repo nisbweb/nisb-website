@@ -223,10 +223,9 @@ function TeamGridCard({
           alt={member.name}
           width={600}
           height={750}
-          loading={isPriority ? 'eager' : 'lazy'}
+          loading="lazy"
           decoding="async"
-          // @ts-ignore
-          fetchPriority={isPriority ? 'high' : 'auto'}
+          fetchPriority="low"
           onLoad={() => setIsLoaded(true)}
           onError={() => {
             if (imgSrc !== member.fallback) {

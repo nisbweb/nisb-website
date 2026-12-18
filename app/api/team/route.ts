@@ -38,8 +38,13 @@ export async function GET(request: NextRequest) {
     }
 
     return NextResponse.json(
-      { success: false, error: error instanceof Error ? error.message : 'Unable to retrieve the Team sheet', members: [] },
-      { status: 502, headers: { 'Cache-Control': 'no-store' } }
+      {
+        success: false,
+        source: 'fallback',
+        error: error instanceof Error ? error.message : 'Unable to retrieve the Team sheet',
+        members: [],
+      },
+      { status: 200, headers: { 'Cache-Control': 'public, s-maxage=60, max-age=60' } }
     );
   }
 }

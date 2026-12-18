@@ -19,7 +19,7 @@ export const AWARDS_DATA: AwardItem[] = [
   // 1. PREMIER GLOBAL DISTINCTION
   {
     id: 'merwin',
-    year: '2018–2026',
+    year: '2017–2026',
     specNo: 'SPEC-01 / GLOBAL',
     category: 'HIGHEST GLOBAL SCHOLARSHIP',
     title: 'Richard E. Merwin Global Scholarship',
@@ -27,6 +27,7 @@ export const AWARDS_DATA: AwardItem[] = [
     description:
       'The highest worldwide student distinction awarded by the IEEE Computer Society. Recognizes peerless academic standing, branch stewardship, and technical contribution across international boundaries.',
     honourees: [
+      'Arpana Debnath — CS Chairperson (2017–18)',
       'Sriharsha M — CS Chairperson (2018–19)',
       'Varun Bheemiah — CS Chairperson (2019–20)',
       'Pranav B — CS Chairperson (2020–21)',
@@ -746,7 +747,7 @@ export default function AwardsSection() {
               OFFICIAL LAUREATES
             </span>
             <span className="text-xs font-mono font-bold text-[#f59e0b]">
-              05 HONOUREES
+              {String(award.honourees?.length || 6).padStart(2, '0')} HONOUREES
             </span>
           </div>
 

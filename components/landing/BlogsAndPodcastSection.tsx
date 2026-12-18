@@ -329,8 +329,10 @@ export default function BlogsAndPodcastSection() {
               {/* Tech N Tales Logo & Media Banner (Compact Widescreen) */}
               <div className="relative h-36 sm:h-40 overflow-hidden bg-[#07132a] flex items-center justify-center border-b border-[var(--border-main)]">
                 <img
-                  src="/tech-n-tales.png"
+                  src="/assets/opt/tech-n-tales.webp"
                   alt="Tech N Tales — Official NISB Podcast"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 flex items-center justify-center">
@@ -434,8 +436,12 @@ export default function BlogsAndPodcastSection() {
               </div>
             </div>
 
-            {/* Articles list (Compact Height) */}
-            <div className="space-y-2 max-h-[220px] sm:max-h-[240px] overflow-y-auto pr-1 my-3" style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(6,182,212,0.3) transparent' }}>
+            {/* Articles list (Compact Height, Lenis-isolated for wheel/touch scroll) */}
+            <div
+              data-lenis-prevent
+              className="space-y-2 max-h-[220px] sm:max-h-[240px] overflow-y-auto overscroll-contain pr-1 my-3"
+              style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(6,182,212,0.3) transparent' }}
+            >
               {filteredPosts.map((post, idx) => (
                 <div
                   key={idx}

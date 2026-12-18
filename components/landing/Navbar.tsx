@@ -67,7 +67,7 @@ export default function Navbar() {
           >
             <div className="w-8 h-8 rounded-full overflow-hidden border border-[var(--accent)]/50 group-hover/logo:scale-105 transition-transform bg-transparent flex items-center justify-center">
               <img
-                src="/icon.png"
+                src="/assets/opt/nisb-icon.webp"
                 alt="NISB Logo"
                 className="w-full h-full object-cover rounded-full scale-[1.25]"
               />

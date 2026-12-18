@@ -10,12 +10,12 @@ const fadeUp = {
 };
 
 const SOCIETIES_STRIP = [
-  { num: '01', code: 'CS', name: 'Computer Society', logo: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/cs.png', bg: '#06b6d4' },
-  { num: '02', code: 'WIE', name: 'Women in Engineering', logo: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/wie.png', bg: '#ec4899' },
-  { num: '03', code: 'CASS', name: 'Circuits & Systems', logo: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/cas.png', bg: '#f59e0b' },
-  { num: '04', code: 'RAS', name: 'Robotics & Automation', logo: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/ras.png', bg: '#10b981' },
-  { num: '05', code: 'GRSS', name: 'Geoscience & Remote Sensing', logo: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/grss.png', bg: '#a855f7' },
-  { num: '06', code: 'CEDA', name: 'Design Automation', logo: 'https://ieee-ceda.org/files/ieeeceda/IEEE%20CEDA%20Logo.png', bg: '#3b82f6' },
+  { num: '01', code: 'CS', name: 'Computer Society', logo: '/assets/opt/logo-cs.webp', bg: '#06b6d4' },
+  { num: '02', code: 'WIE', name: 'Women in Engineering', logo: '/assets/opt/logo-wie.webp', bg: '#ec4899' },
+  { num: '03', code: 'CASS', name: 'Circuits & Systems', logo: '/assets/opt/logo-cass.webp', bg: '#f59e0b' },
+  { num: '04', code: 'RAS', name: 'Robotics & Automation', logo: '/assets/opt/logo-ras.webp', bg: '#10b981' },
+  { num: '05', code: 'GRSS', name: 'Geoscience & Remote Sensing', logo: '/assets/opt/logo-grss.webp', bg: '#a855f7' },
+  { num: '06', code: 'CEDA', name: 'Design Automation', logo: '/assets/opt/logo-ceda.webp', bg: '#3b82f6' },
 ];
 
 export default function HeroCinematicHero() {
@@ -51,8 +51,10 @@ export default function HeroCinematicHero() {
       {/* Ambient Tech Circuit Background Image */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-20">
         <img
-          src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop"
+          src="/assets/opt/hero-bg.webp"
           alt=""
+          loading="eager"
+          decoding="async"
           className="w-full h-full object-cover filter saturate(150%) contrast(120%) scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[var(--void)] via-transparent to-[var(--void)]" />
@@ -187,7 +189,7 @@ export default function HeroCinematicHero() {
                 title="NISB Student Branch"
               >
                 <img
-                  src="/icon.png"
+                  src="/assets/opt/nisb-icon.webp"
                   alt="NISB Logo"
                   className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-300"
                 />
@@ -243,7 +245,7 @@ export default function HeroCinematicHero() {
         {/* MOBILE ONLY: visible image banner */}
         <div className="md:hidden relative h-[170px] sm:h-[200px] overflow-hidden rounded-xl mx-2 my-2 border border-white/10">
           <img
-            src="/fonts/image.png"
+            src="/assets/opt/hero-showcase.webp"
             alt="NISB Engineering Showcase"
             loading="lazy"
             decoding="async"
@@ -270,10 +272,11 @@ export default function HeroCinematicHero() {
         {/* DESKTOP md+: overlay layout */}
         <div className="hidden md:block relative md:aspect-[21/8] overflow-hidden group">
           <img
-            src="/fonts/image.png"
+            src="/assets/opt/hero-showcase.webp"
             alt="NISB Engineering Showcase"
-            loading="lazy"
+            loading="eager"
             decoding="async"
+            fetchPriority="high"
             className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 opacity-70 absolute inset-0"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--void)] via-[var(--void)]/40 to-transparent" />

@@ -4,7 +4,7 @@ import { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-const STAR_COUNT = 3000;
+const STAR_COUNT = 1200;
 
 export default function StarfieldBackground() {
   const pointsRef = useRef<THREE.Points>(null);
@@ -24,7 +24,7 @@ export default function StarfieldBackground() {
   }, []);
 
   useFrame((state) => {
-    if (!pointsRef.current) return;
+    if (!pointsRef.current || document.hidden) return;
     pointsRef.current.rotation.y = state.clock.elapsedTime * 0.005;
     pointsRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.003) * 0.05;
   });

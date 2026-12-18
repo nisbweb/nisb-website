@@ -1339,6 +1339,12 @@ body, [data-theme] {
   transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
 }
 
+/* Skip off-screen layout & paint work for faster initial load and smoother scroll */
+.premium-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
 /* ─── Awwwards Kinetic Typography System ─── */
 
 /* Liquid specular sheen across display highlight words */

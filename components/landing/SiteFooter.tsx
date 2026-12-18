@@ -221,9 +221,6 @@ export default function SiteFooter() {
             {/* Top Directory Row: Open Typographic Columns */}
             <div className="grid grid-cols-1 sm:grid-cols-2 border-b border-white/15">
               <div className="p-6 sm:p-8 border-b sm:border-b-0 sm:border-r border-white/15 space-y-2">
-                <span className="text-[10px] font-mono uppercase tracking-[0.28em] text-[var(--accent)] font-bold block">
-                  01 / STUDENT BRANCH
-                </span>
                 <p className="text-lg font-display font-bold text-white">
                   NIE IEEE Student Branch
                 </p>
@@ -241,9 +238,6 @@ export default function SiteFooter() {
               </div>
 
               <div className="p-6 sm:p-8 space-y-2">
-                <span className="text-[10px] font-mono uppercase tracking-[0.28em] text-[var(--accent)] font-bold block">
-                  02 / CHAIRPERSON DESK
-                </span>
                 <p className="text-lg font-display font-bold text-white">
                   Sagar Kumar Singh
                 </p>
@@ -323,57 +317,46 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        {/* ── 3. STREAMLINED IEEE AFFILIATIONS STRIP ── */}
-        <div className="py-6 border-y border-white/10 flex flex-col lg:flex-row items-center justify-between gap-6">
-          <div className="text-center lg:text-left space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[var(--accent)] font-bold">
-              IEEE REGION 10 • BANGALORE SECTION
-            </span>
-            <p className="text-xs font-sans text-white/60 max-w-xl">
-              Established in 1977, IEEE Bangalore Section stands among the most active IEEE sections globally with over 23,000 members.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-7 flex-wrap justify-center">
-            <a
-              href="https://www.ieee.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="opacity-80 hover:opacity-100 hover:scale-105 transition-all"
-              title="IEEE Global"
-            >
-              <img src="/ieee-white.png" alt="IEEE Global" className="h-7 w-auto object-contain brightness-125" />
-            </a>
-            <span className="h-5 w-px bg-white/15 hidden sm:inline-block" />
-            <a
-              href="https://ieeebangalore.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="opacity-80 hover:opacity-100 hover:scale-105 transition-all"
-              title="IEEE Bangalore Section"
-            >
-              <img src="/ieee-bangalore-white.png" alt="IEEE Bangalore Section" className="h-8 w-auto object-contain brightness-125" />
-            </a>
-            <span className="h-5 w-px bg-white/15 hidden sm:inline-block" />
-            <a
-              href="https://ieeebangalore.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="opacity-80 hover:opacity-100 hover:scale-105 transition-all"
-              title="IEEE Mysore Subsection"
-            >
-              <img src="/ieee-mysore-white.png" alt="IEEE Mysore Subsection" className="h-8 w-auto object-contain brightness-125" />
-            </a>
-            <span className="h-5 w-px bg-white/15 hidden sm:inline-block" />
-            <a
-              href="#hero"
-              className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--accent)]/40 bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 transition-all"
-              title="NISB Student Branch"
-            >
-              <img src="/nisb-logo-white.png" alt="NISB Logo" className="h-5 w-auto object-contain" />
-              <span className="text-[11px] font-mono font-bold text-[var(--accent)] tracking-wider">NISB</span>
-            </a>
-          </div>
+        {/* ── 3. CENTERED IEEE AFFILIATIONS STRIP ── */}
+        <div className="py-8 border-y border-white/10 flex items-center justify-center gap-8 sm:gap-12 flex-wrap">
+          <a
+            href="https://www.ieee.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="opacity-85 hover:opacity-100 hover:scale-105 transition-all"
+            title="IEEE Global"
+          >
+            <img src="/assets/opt/ieee-white.webp" alt="IEEE Global" loading="lazy" decoding="async" className="h-10 sm:h-12 w-auto object-contain brightness-125" />
+          </a>
+          <span className="h-7 w-px bg-white/15 hidden sm:inline-block" />
+          <a
+            href="https://ieeebangalore.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="opacity-85 hover:opacity-100 hover:scale-105 transition-all"
+            title="IEEE Bangalore Section"
+          >
+            <img src="/assets/opt/ieee-bangalore-white.webp" alt="IEEE Bangalore Section" loading="lazy" decoding="async" className="h-11 sm:h-14 w-auto object-contain brightness-125" />
+          </a>
+          <span className="h-7 w-px bg-white/15 hidden sm:inline-block" />
+          <a
+            href="https://ieeebangalore.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="opacity-85 hover:opacity-100 hover:scale-105 transition-all"
+            title="IEEE Mysore Subsection"
+          >
+            <img src="/assets/opt/ieee-mysore-white.webp" alt="IEEE Mysore Subsection" loading="lazy" decoding="async" className="h-11 sm:h-14 w-auto object-contain brightness-125" />
+          </a>
+          <span className="h-7 w-px bg-white/15 hidden sm:inline-block" />
+          <a
+            href="#hero"
+            className="flex items-center gap-2.5 px-4 py-2 rounded-full border border-[var(--accent)]/40 bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 transition-all"
+            title="NISB Student Branch"
+          >
+            <img src="/assets/opt/nisb-logo.webp" alt="NISB Logo" loading="lazy" decoding="async" className="h-7 w-auto object-contain" />
+            <span className="text-xs font-mono font-bold text-[var(--accent)] tracking-wider">NISB</span>
+          </a>
         </div>
 
         {/* ── 4. ARCHITECTURAL SIGN-OFF & BACK TO TOP ── */}

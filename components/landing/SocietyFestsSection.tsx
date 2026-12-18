@@ -29,7 +29,7 @@ const SOCIETY_FESTS: SocietyFest[] = [
     accent: '#38bdf8',
     festName: 'NISB • ANKURA & ADROIT',
     festTagline: 'Odd & Even Semester Signature Fests',
-    logo: '/nisb-logo-white.png',
+    logo: '/assets/opt/nisb-logo.webp',
     description:
       'The flagship celebrations of NISB. Ankura and Adroit bring together students through technical learning, competitions, innovation, and a shared enthusiasm for technology. They represent the branch’s spirit of curiosity, collaboration, and building experiences beyond the classroom.',
     flagships: [
@@ -59,7 +59,7 @@ const SOCIETY_FESTS: SocietyFest[] = [
     accent: '#06b6d4',
     festName: 'RUBIX',
     festTagline: 'Code. Compete. Create.',
-    logo: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/cs.png',
+    logo: '/assets/opt/logo-cs.webp',
     description:
       'The Computer Society brings together students passionate about computing through hands-on workshops, weekly meetups, hackathons, coding competitions, technical talks, and project-driven learning. Its flagship fest, Rubix, brings that energy together in one place.',
     flagships: [
@@ -99,7 +99,7 @@ const SOCIETY_FESTS: SocietyFest[] = [
     accent: '#f59e0b',
     festName: 'ILLUME',
     festTagline: 'Where Circuits Meet Creativity!',
-    logo: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/cas.png',
+    logo: '/assets/opt/logo-cass.webp',
     description:
       'CASS is where curiosity meets core electronics. Through workshops, technical events, and industry-oriented initiatives, the society gives students opportunities to explore circuits and systems beyond the textbook. Its flagship event, Illume, brings that spirit to life.',
     flagships: [
@@ -134,7 +134,7 @@ const SOCIETY_FESTS: SocietyFest[] = [
     accent: '#10b981',
     festName: 'RAS',
     festTagline: 'Robotics, Automation & Innovation in Motion',
-    logo: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/ras.png',
+    logo: '/assets/opt/logo-ras.webp',
     description:
       'RAS brings robotics and automation to life through learning, experimentation, and hands-on experiences. From exploring robotics to building confidence through technical activities, the society gives students a space to turn curiosity about machines into practical knowledge.',
     flagships: [
@@ -169,7 +169,7 @@ const SOCIETY_FESTS: SocietyFest[] = [
     accent: '#ec4899',
     festName: 'INSPIRO',
     festTagline: 'Inspiring Ideas. Empowering Futures.',
-    logo: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/wie.png',
+    logo: '/assets/opt/logo-wie.webp',
     description:
       'WIE creates a space where technology, leadership, creativity, and representation come together. Through technical sessions, non-technical initiatives, humanitarian projects, and outreach, WIE encourages students to explore STEM while creating meaningful impact beyond campus.',
     flagships: [
@@ -199,7 +199,7 @@ const SOCIETY_FESTS: SocietyFest[] = [
     accent: '#a855f7',
     festName: 'GRSS',
     festTagline: 'Exploring Earth From Above',
-    logo: 'https://raw.githubusercontent.com/nisbweb/nisbweb.github.io/master/assets/images/grss.png',
+    logo: '/assets/opt/logo-grss.webp',
     description:
       'GRSS opens the door to Earth observation, remote sensing, satellite telemetry, and spatial technologies. In 2026, the chapter hosted GRSS School, the NISAR workshop, National Space Day, and research visits to IIST, VSSC, KSRSAC, and KSNDMC.',
     flagships: [
@@ -249,7 +249,7 @@ const SOCIETY_FESTS: SocietyFest[] = [
     accent: '#3b82f6',
     festName: 'CEDA',
     festTagline: 'A New Chapter in Design Automation',
-    logo: 'https://ieee-ceda.org/files/ieeeceda/IEEE%20CEDA%20Logo.png',
+    logo: '/assets/opt/logo-ceda.webp',
     description:
       'CEDA is the newest addition to the NISB community. Introduced as a newly formed council, it adds a fresh layer of structure and support to the branch’s growing technical ecosystem and ongoing initiatives.',
     flagships: [
@@ -378,13 +378,13 @@ export default function SocietyFestsSection() {
               style={{ transformStyle: 'preserve-3d' }}
               className={`rounded-xl sm:rounded-2xl border border-white/15 bg-gradient-to-br ${current.bgGradient} backdrop-blur-xl p-6 sm:p-8 md:p-12 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] space-y-10 relative overflow-hidden`}
             >
-              {/* Transparent Society Watermark Logo in Background */}
+              {/* Clean Society Watermark Logo in Background */}
               {current.logo && (
                 <img
                   src={current.logo}
                   alt=""
                   aria-hidden="true"
-                  className="absolute -right-8 -bottom-10 sm:right-6 sm:bottom-0 w-64 sm:w-80 md:w-96 max-h-[80%] opacity-[0.07] pointer-events-none select-none object-contain filter brightness-200 contrast-125 transition-all duration-700 -rotate-3"
+                  className="absolute -right-6 -bottom-6 sm:right-8 sm:bottom-4 w-52 sm:w-64 md:w-72 max-h-[75%] opacity-[0.09] pointer-events-none select-none object-contain grayscale contrast-125 brightness-150 transition-all duration-700"
                 />
               )}
 
